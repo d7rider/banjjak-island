@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 02:34"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 03:09"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -679,7 +679,19 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 @media(max-width:600px){#rm{box-shadow:0 0 0 4px #fff,0 0 0 6px #b9d2f0!important}#room .ms{margin-top:2px}}
 @media(max-width:600px) and (orientation:portrait){#room .ownr{justify-content:flex-end}#room .ownr .stat,#room .ownr .shp{margin-left:auto}}
 @media(max-width:400px) and (orientation:portrait){#home h1{font-size:16px;letter-spacing:-.4px;white-space:nowrap}}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 02:34)</div>
+/* ========== 이야기 따라 바뀌는 날씨와 무대 ========== */
+.wx{position:absolute;inset:0;overflow:hidden;pointer-events:none;animation:wxin 1s ease-out}@keyframes wxin{from{opacity:0}}
+.wx.rain{background:linear-gradient(#6f9fc052,#6f9fc01a)}.wx.rain i{position:absolute;top:-12%;width:4px;height:clamp(24px,5vh,42px);border-radius:3px;background:linear-gradient(#fff0,#fff);animation:wrain 1.1s linear infinite}@keyframes wrain{to{transform:translate(-5vh,125vh)}}
+.wx.snow{background:linear-gradient(#8fb6e63d,#fff0)}.wx.snow i{position:absolute;top:-6%;border-radius:50%;background:#fff;animation:wsnow 7s linear infinite}@keyframes wsnow{to{transform:translate(6vw,118vh)}}
+.wx.night{background:radial-gradient(circle at 78% 16%,#fff0b859,#fff0b800 26%),linear-gradient(#1b1f5cad,#2b2f7a80)}.wx.night i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff6c4;animation:fxt 2.8s ease-in-out infinite}
+#sv[data-n="14"][data-t=intro] .hue{opacity:.07}#sv[data-n="14"][data-t=mid] .hue{animation:bloom 3.4s .5s ease-out backwards;opacity:.5}#sv[data-n="14"][data-t=outro] .hue{animation:bloom 2.6s .4s ease-out backwards}@keyframes bloom{from{opacity:.07}}
+#sv[data-n="11"][data-t=intro] .turn{animation-play-state:paused}
+#sv[data-n="4"][data-t=intro] .bow,#sv[data-n="4"][data-t=mid] .bow{opacity:0}#sv[data-n="4"][data-t=outro] .bow{animation:bloom 2.6s .4s ease-out backwards}
+/* 보기 카드: 가로 태블릿에서는 더 크게, 세로 화면에서는 한눈에 */
+@media(orientation:landscape) and (min-height:481px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p{max-width:min(31vh,270px)}#opts.p3{gap:clamp(12px,1.800vw,24px)}#opts.p3 .opt.p{padding:min(3.400vh,26px)}}
+@media(orientation:portrait) and (min-width:700px) and (max-height:1100px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(19.500vh,42vw)}}
+@media(orientation:portrait) and (max-width:600px) and (min-height:701px) and (max-height:745px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(19.500vh,40vw)}}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 03:09)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -895,13 +907,78 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
                         : two((ex, s) => ball(ex, .95) + S(`M${ex - 4} ${y - 10 - s}l8 ${s * 2}`, '#2b2440', 1.8)) + cheek(6.6, .85) + mouth(S(`M${x - 4} ${b + 1}q2 2.500 4 0 2 2.500 4 0`, '#8e3148', 2.2));
     };
     const BANG = {
-        sweep: 'M33 49Q27 15 60 14 93 15 87 49 84 35 73 29 60 39 43 33 36 38 33 49z',
-        flat: 'M32 51Q28 15 60 14 92 15 88 51L85 39Q60 31 35 39z',
-        part: 'M32 53Q26 15 60 14 94 15 88 53 85 34 60 24 35 34 32 53z',
+        sweep: 'M31.500 58Q26 14.500 60 14 94 14.500 88.500 58 88 47 84 41 76 37 71 27.500 62 37.500 44 38.500 35 42 31.500 58z',
+        flat: 'M31.500 57Q27 14.500 60 14 93 14.500 88.500 57 88 46 84.500 39.500 79 39.500 76 36 73 39 67 39 63 38 61 34.500 57 39 50 39 46 38.500 44 36 41 40 35.500 39.500 32 46 31.500 57z',
+        part: 'M31 63Q24 14 60 13.500 96 14 89 63 88.500 51 85 43.500 71 38.500 60 23.500 49 38.500 35 43.500 31.500 51 31 63z',
         side: 'M32 52Q27 15 60 14 93 15 88 52 86 40 78 34 60 36 48 25 46 36 32 52z'
     };
+    /* ---- 인물마다 다른 얼굴. 맑은 눈, 얇은 선, 작은 코와 잔잔한 미소를 바탕으로 합니다.
+       f = { s 얼굴형, e 눈 모양, w H 눈 크기, t 눈꼬리, g 눈 사이, l 속눈썹, b 눈썹, bc 눈썹 색, n 코, m 입, c 볼, k 점이나 주근깨, h 앞머리 결 } ---- */
+    const SHAPE = {
+        round: 'M60 20C78 20 87 31 87 45 87 57.500 76 69.500 60 69.500S33 57.500 33 45C33 31 42 20 60 20z',
+        oval: 'M60 20C77 20 86 31 86 44.500 86 55 78 64 69 68.500Q60 72 51 68.500C42 64 34 55 34 44.500 34 31 43 20 60 20z',
+        heart: 'M60 20C78 20 86.500 30.500 86.500 44 86.500 56 78 65.500 67 69.500Q60 72.500 53 69.500C42 65.500 33.500 56 33.500 44 33.500 30.500 42 20 60 20z',
+        square: 'M60 20C77 20 86.500 30.500 86.500 44.500 86.500 54 83 61.500 75 66 70 69 65 69.800 60 69.800S50 69 45 66C37 61.500 33.500 54 33.500 44.500 33.500 30.500 43 20 60 20z',
+        long: 'M60 19.500C76 19.500 85.500 31 85.500 45 85.500 56 78 65.500 69 69.800Q60 73 51 69.800C42 65.500 34.500 56 34.500 45 34.500 31 44 19.500 60 19.500z'
+    };
+    const mixc = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+    // 눈 모양: [안쪽 꼬리 높이, 바깥 꼬리 높이, 위 곡선, 아래 곡선]
+    const eyeD = { round: [1.6, .2, 1, 1], almond: [1.9, -1, .94, .86], droop: [.9, 1.5, .97, .94], sleepy: [1.4, .5, .8, .98], tall: [1.700, .3, 1.08, 1.04], smile: [1.9, .8, 1, .74] };
+    let fid = 0;
+    const INK = '#3b2a3c';
+    const ball2 = (f, x, y, s, c, c2, k = 1, dy = 0) => {
+        const [a, b, up, lo] = eyeD[f.e], w = (f.w || 6.6) * .98 * k, h = (f.H || 7.8) * 1.06 * k, id = 'f' + (++fid), n = v => +v.toFixed(2), U = h * up * 1.04, D = h * lo * 1.06, lid = f.lc || INK, dk = mixc(c, '#1d1428', .7);
+        const top = `C${n(-w * .86)} ${n(-U)} ${n(w * .56)} ${n(-U * 1.12)} ${n(w)} ${b}`, open = `M${n(-w)} ${a}${top}C${n(w * .92)} ${n(D * .96)} ${n(-w * .7)} ${n(D * 1.04)} ${n(-w)} ${a}z`;
+        const L = `M${n(-w - .1)} ${n(a + .3)}C${n(-w * .9)} ${n(-U * 1.1)} ${n(w * .56)} ${n(-U * 1.4)} ${n(w + .9)} ${n(b - .1)}Q${n(w + .5)} ${n(b + .5)} ${n(w - .1)} ${n(b + .5)}C${n(w * .54)} ${n(-U * .96)} ${n(-w * .8)} ${n(-U * .9)} ${n(-w - .1)} ${n(a + .3)}z`;
+        const q = (X, Y, e, g, W = .75) => S(`M${n(X)} ${n(Y)}q${e} .1 ${g}`, lid, W), l1 = q(w + .5, b - .1, 1.1, '1.700-1', .85), l2 = q(w * .9, b - U * .3, 1, '1.600-1.200'), l3 = q(w * .68, b - U * .55, .7, '1.200-1.300', .65);
+        const lash = { none: '', wing: l1, two: l1 + l2, three: l1 + l2 + l3, low: l1 + l2 }[f.l || 'none'];
+        const ix = n(w * .8), iy = n(h * .8), cy = n(h * .05);
+        const g = `<g class="eye"><clipPath id="${id}"><path d="${open}"/></clipPath><linearGradient id="${id}g" x2="0" y2="1"><stop offset=".15" stop-color="${dk}"/><stop offset=".6" stop-color="${mixc(c, '#1d1428', .3)}"/><stop offset="1" stop-color="${mixc(c, c2, .7)}"/></linearGradient>` +
+            `<path d="${open}" fill="#fff"/><g clip-path="url(#${id})"><ellipse cy="${cy}" rx="${ix}" ry="${iy}" fill="${dk}"/><ellipse cy="${n(cy + .1)}" rx="${n(ix - .5)}" ry="${n(iy - .5)}" fill="url(#${id}g)"/><ellipse cy="${n(cy - .2)}" rx="${n(ix * .5)}" ry="${n(iy * .5)}" fill="#1d1428" opacity=".8"/><path d="M${n(-ix * .62)} ${n(cy + iy * .5)}Q0 ${n(cy + iy * 1.2)} ${n(ix * .62)} ${n(cy + iy * .5)} 0 ${n(cy + iy * .86)} ${n(-ix * .62)} ${n(cy + iy * .5)}z" fill="${c2}" opacity=".9"/><path d="${open}" transform="translate(0 ${n(-h * 1.28)})" fill="#1d1428" opacity=".18"/></g>` +
+            `<path d="${L}" fill="${lid}"/>` + S(`M${n(w * .7)} ${n(D * .5)}Q${n(w * .2)} ${n(D * .84)} ${n(-w * .4)} ${n(D * .74)}`, f.cr || lid, .6) + lash + '</g>' + S(`M${n(-w * .6)} ${n(-U * 1.02)}Q${n(w * .1)} ${n(-U * 1.24)} ${n(w * .8)} ${n(-U * .78)}`, f.cr || '#c98f78', .55);
+        const hi = f.star ? spark(x + 1.5 * k, y + dy - h * .3, 2.5 * k) : C(n(x + 1.5 * k), n(y + dy - h * (f.e === 'sleepy' ? .2 : .28)), n(1.7 * k), '#fff');
+        return `<g transform="translate(${n(x)} ${n(y + dy)})${s < 0 ? ' scale(-1 1)' : ''} rotate(${(f.t || 0) * .45})">${g}</g>` + `<g class="eye">${hi}${C(n(x - 1.7 * k), n(y + dy + h * .3), n(.8 * k), '#fff')}</g>`;
+    };
+    const visage = (o, mood, top) => {
+        var _a, _b, _c;
+        const f = { ...o.f, cr: mixc(o.skinD, '#7a4038', .28) }, x = 60, y = f.y || 49.500, g = (f.g || 12) + 1.100, two = q => q(x - g, -1) + q(x + g, 1), ink = f.bc || INK, lip = f.lip || '#b8505f', b = y + 12.300, id = 'c' + (++fid), line = mixc(o.skinD, '#7a4038', .4);
+        const brow = (up = 0, tl = 0) => two((ex, s) => {
+            const Y = y - (f.by || 10.8) - up, d = { soft: [-3.6, .6, .6, -1.7, 4.2, .9], arch: [-3.6, .5, .8, -1.9, 4, .5], straight: [-3.8, .3, 0, -.7, 4.2, .5], up: [-3.6, .4, .8, -1.7, 4, .1], worry: [-3.8, -.5, 0, -1.5, 4, 1.5], short: [-1.8, .2, .4, -.9, 2.4, .4], none: [0, -90, 0, -90, 0, -90] }[f.b || 'soft'];
+            return S(`M${ex + s * d[0]} ${Y + d[1] - tl}Q${ex + s * d[2]} ${Y + d[3]} ${ex + s * d[4]} ${Y + d[5] + tl}`, ink, Math.min(1.5, (f.bw || 1.7) * .6)).replace('/>', ' opacity=".75"/>');
+        });
+        const cheek = (k = 1) => `<radialGradient id="${id}"><stop stop-color="#ff7f92" stop-opacity="${Math.min(.75, .56 * k)}"/><stop offset=".55" stop-color="#ff8a9c" stop-opacity="${Math.min(.5, .32 * k)}"/><stop offset="1" stop-color="#ff8a9c" stop-opacity="0"/></radialGradient>` + two((ex, s) => `<ellipse cx="${ex + s * 4.6}" cy="${y + 9.4}" rx="${f.c === 'high' ? 7 : 6.4}" ry="${f.c === 'high' ? 3.4 : 4.2}" fill="url(#${id})"/>` + (f.c === 'line' ? S(`M${ex + s * 4.6 - 1.800} ${y + 10}l.900-1.700M${ex + s * 4.6} ${y + 10}l.900-1.700M${ex + s * 4.6 + 1.800} ${y + 10}l.900-1.700`, '#e8707f', .6) : ''));
+        const nose = { dot: C(x, y + 7.2, .75, line), button: C(x - 1.1, y + 7.3, .55, line) + C(x + 1.1, y + 7.3, .55, line), line: S(`M${x + .3} ${y + 5.6}q.900 1.300-.500 1.800`, line, .9), tip: S(`M${x - 1.1} ${y + 7}q1.100.900 2.200 0`, line, .95) }[f.n || 'dot'];
+        const mark = f.k === 'freckle' ? two((ex, s) => [[-1.6, 8.2], [.8, 9.3], [3.2, 8.3]].map(p => C(ex + s * p[0], y + p[1], .6, mixc(o.skinD, '#a85a30', .45))).join('')) : f.k === 'mole' ? C(x + g - .5, y + 9.6, .65, '#5a3a3a') : '';
+        const T = 1.050, under = S(`M${x - 1.2} ${b + 4.2}h2.400`, line, .8).replace('/>', ' opacity=".55"/>');
+        const grin = (w, h) => F(`M${x - w} ${b - .5}Q${x} ${b + 1.3} ${x + w} ${b - .5}Q${x + w * .8} ${b + h} ${x} ${b + h}T${x - w} ${b - .5}z`, '#a63f54') + F(`M${x - w * .62} ${b + h * .72}Q${x} ${b + h * .3} ${x + w * .62} ${b + h * .72}Q${x + w * .3} ${b + h * .97} ${x} ${b + h * .97}T${x - w * .62} ${b + h * .72}z`, '#ff9aa8') + F(`M${x - w * .8} ${b - .1}Q${x} ${b + 1.5} ${x + w * .8} ${b - .1}L${x + w * .7} ${b + 1.1}Q${x} ${b + 2.5} ${x - w * .7} ${b + 1.1}z`, '#fff');
+        const M = { smile: S(`M${x - 4.8} ${b - .6}Q${x} ${b + 3} ${x + 4.8} ${b - .6}`, lip, T) + under, wide: S(`M${x - 5.8} ${b - .9}Q${x} ${b + 3.8} ${x + 5.8} ${b - .9}`, lip, T) + S(`M${x - 6.4} ${b - 1.1}l.900-.500M${x + 6.4} ${b - 1.1}l-.900-.500`, lip, .8), cat: S(`M${x - 4.2} ${b - .3}q2.100 2.700 4.200.300 2.100 2.400 4.200-.300`, lip, T), side: S(`M${x - 3.8} ${b + .4}Q${x + 1} ${b + 2.4} ${x + 4.6} ${b - 1.1}`, lip, T) + under, grin: grin(4.4, 4.9), laugh: grin(5.2, 5.8), gap: grin(4.2, 4.4), lips: S(`M${x - 4.4} ${b - .3}Q${x} ${b + 2.2} ${x + 4.4} ${b - .3}`, lip, T) + F(`M${x - 2.6} ${b + 1.5}Q${x} ${b + 2.2} ${x + 2.6} ${b + 1.5}Q${x} ${b + 4.4} ${x - 2.6} ${b + 1.5}z`, f.lip2 || '#ee8b97'), small: S(`M${x - 3} ${b}Q${x} ${b + 2.3} ${x + 3} ${b}`, lip, T) + under }[f.m || 'smile'];
+        const mouth = d => `<g class="mouth">${d}</g>`, balls = (k, dy) => two((ex, s) => ball2(f, ex, y, s, o.eye, o.eye2, k, dy)), ew = (f.w || 6) * .98, lid = f.lc || INK, lk = f.l && f.l !== 'none';
+        if (top)
+            return (_c = (_b = (_a = { laugh: () => brow(1.4), sad: () => brow(0, 2), wow: () => brow(2), sleep: () => brow(), '': () => brow() })[mood || '']) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : brow(.5, .8);
+        return !mood ? cheek() + nose + mark + balls() + mouth(M)
+            : mood === 'laugh' ? cheek(1.3) + nose + mark + two((ex, s) => S(`M${ex - ew} ${y + 2}Q${ex} ${y - (f.H || 7.8) * .95} ${ex + ew} ${y + 2}`, lid, 1.9) + (lk ? S(`M${ex + s * ew} ${y + 2}l${s * 2}-1.300M${ex + s * ew * .72} ${y - .8}l${s * 1.700}-1.600`, lid, 1) : '')) + mouth(grin(5.4, 6.4))
+                : mood === 'sad' ? cheek(.8) + nose + mark + balls(.96, .6) + mouth(S(`M${x - 3.6} ${b + 2}Q${x} ${b - 1.4} ${x + 3.6} ${b + 2}`, lip, T + .1)) + `<path class="tear" d="M${x + g + 5} ${y + 7}q4 5 0 7-4-2 0-7z" fill="#7cc8f2"/>`
+                    : mood === 'wow' ? cheek(.9) + nose + mark + balls(1.08) + mouth(`<ellipse cx="${x}" cy="${b + 1.4}" rx="2.500" ry="3.200" fill="#a63f54"/><ellipse cx="${x}" cy="${b + 3}" rx="1.600" ry="1.100" fill="#ff9aa8"/>`)
+                        : mood === 'sleep' ? cheek() + nose + mark + two((ex, s) => S(`M${ex - ew} ${y + .5}Q${ex} ${y + 5.6} ${ex + ew} ${y + .5}`, lid, 1.7) + (lk ? S(`M${ex + s * ew * .8} ${y + 2}l${s * 1.700} 1.300M${ex + s * ew * .4} ${y + 3}l${s} 1.700`, lid, .9) : '')) + mouth(`<ellipse cx="${x}" cy="${b + .8}" rx="1.900" ry="1.600" fill="#a63f54"/>`)
+                            : cheek(1.6) + nose + mark + balls(.97) + mouth(S(`M${x - 3} ${b + .6}q1.500 1.800 3 0 1.500 1.800 3 0`, lip, T));
+    };
+    // 얼굴: 은은한 빛과 그늘, 이마에 드리운 머리 그늘, 얇은 얼굴 선
+    const headOf = (o, mid) => {
+        var _a;
+        const id = 'h' + (++fid), d = SHAPE[o.f.s || 'round'], b = BANG[(_a = o.f.h) === null || _a === void 0 ? void 0 : _a[0]], line = mixc(o.skinD, '#8a4a40', .32);
+        return `<clipPath id="${id}"><path d="${d}"/></clipPath><radialGradient id="${id}g" cx=".46" cy=".5" r=".62"><stop stop-color="${mixc(o.skin, '#ffffff', .22)}"/><stop offset=".62" stop-color="${o.skin}"/><stop offset="1" stop-color="${mixc(o.skin, o.skinD, .55)}"/></radialGradient><path d="${d}" fill="url(#${id}g)"/><g clip-path="url(#${id})">` + (b ? `<path d="${b}" fill="${o.skinD}" opacity=".55" transform="translate(0 2.800)"/>` : `<ellipse cx="60" cy="25" rx="27" ry="9.500" fill="${o.skinD}" opacity=".5"/>`) + `</g><path d="${d}" fill="none" stroke="${line}" stroke-width=".9"/>` + mid;
+    };
+    // 머리카락: 가는 결 여러 가닥과 둥근 윤기
+    const gloss = o => {
+        const h = o.f.h;
+        if (!h || !BANG[h[0]])
+            return '';
+        const id = 'g' + (++fid), b = BANG[h[0]];
+        return `<clipPath id="${id}"><path d="${b}"/></clipPath><linearGradient id="${id}g" x2="0" y2="1"><stop stop-color="${h[2]}" stop-opacity=".1"/><stop offset=".5" stop-color="${h[2]}" stop-opacity=".62"/><stop offset="1" stop-color="${h[2]}" stop-opacity="0"/></linearGradient><g clip-path="url(#${id})">` + F('M33 38Q40 21 60 20 80 21 87 38 78 27.500 60 26.500 42 27.500 33 38z', `url(#${id}g)`) +
+            S(h[3] || 'M52 17Q40 25 36.500 41M57 19Q50 31 42 38M68 17Q80 25 83.500 41M63 19Q70 31 78 38', h[1], .55).replace('/>', ' opacity=".7"/>') + `</g><path d="${b}" fill="none" stroke="${h[1]}" stroke-width=".7" stroke-linejoin="round"/>`;
+    };
     const P = o => Object.assign((look = {}) => {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
         const [d, s, t] = ((_a = COLORS[look.c]) === null || _a === void 0 ? void 0 : _a.c) || o.dress, id = 'p' + (++uid), hat = (_b = HATS[look.h]) === null || _b === void 0 ? void 0 : _b.d, item = (_c = ITEMS[look.i]) === null || _c === void 0 ? void 0 : _c.d, pat = (_d = PATTERNS[look.p]) === null || _d === void 0 ? void 0 : _d.d, shoe = ((_e = SHOES[look.s]) === null || _e === void 0 ? void 0 : _e.c) || [o.shoe, o.shoe];
         const sk = o.pants ? 'M46 74Q60 69 74 74 77 88 85 101 87 105 81 106 60 111 39 106 33 105 35 101 43 88 46 74z' : 'M47 74Q60 69 73 74 78 90 97 108 101 115 92 118 60 125 28 118 19 115 23 108 42 90 47 74z';
         return (((_g = (_f = BACKS[look.w]) === null || _f === void 0 ? void 0 : _f.d) === null || _g === void 0 ? void 0 : _g.call(_f)) || '') + (o.back || '') +
@@ -910,96 +987,85 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
             `<clipPath id="${id}"><path d="${sk}"/></clipPath>${F(sk, s)}<g clip-path="url(#${id})"><path d="${sk}" fill="${d}" transform="translate(-6 -3)"/>${pat ? pat(t, s) : o.skirt(t, s, d)}</g>` +
             S('M41 76q-11 5-12 15', o.skin, 6) + S('M79 76q9 6 13 8', o.skin, 6) +
             F('M47 66h26l2 15q-15 6-30 0z', o.top || s) + F('M52 66q8 7 16 0z', o.skin) + C(43, 73, 7, d) + C(77, 73, 7, s) +
-            F('M55 62h10v6q-5 4-10 0z', o.skinD) + F('M60 20c17 0 26 11 26 25 0 15-11 23-26 23S34 60 34 45c0-14 9-25 26-25z', o.skin) +
-            (((_j = (_h = NECKS[look.n]) === null || _h === void 0 ? void 0 : _h.d) === null || _j === void 0 ? void 0 : _j.call(_h)) || '') + eyes(o.eye, o.eye2, o.mouth, !!o.pants) + o.front + (hat ? hat() : o.crown) + (item ? item() : o.item) + C(93, 85, 3.600, o.skin) + (((_k = SHOES[look.s]) === null || _k === void 0 ? void 0 : _k.wg) ? WING : '');
+            F('M55 62h10v6q-5 4-10 0z', o.skinD) + (o.f ? headOf(o, '') : F('M60 20c17 0 26 11 26 25 0 15-11 23-26 23S34 60 34 45c0-14 9-25 26-25z', o.skin)) +
+            (((_j = (_h = NECKS[look.n]) === null || _h === void 0 ? void 0 : _h.d) === null || _j === void 0 ? void 0 : _j.call(_h)) || '') + (o.f ? visage(o, (_k = window.Art) === null || _k === void 0 ? void 0 : _k.mood) : eyes(o.eye, o.eye2, o.mouth, !!o.pants)) + (o.f && gloss(o) ? o.front.replace(/^(<path[^>]*>)(<path[^>]*fill="none"[^>]*>)?/, (m, a) => a + gloss(o)) : o.front) + (o.f ? visage(o, (_l = window.Art) === null || _l === void 0 ? void 0 : _l.mood, 1) : '') + (hat ? hat() : o.crown) + (item ? item() : o.item) + C(93, 85, 3.600, o.skin) + (((_m = SHOES[look.s]) === null || _m === void 0 ? void 0 : _m.wg) ? WING : '');
     }, { item: o.item });
     const LIST = [
-        { id: 'p-dasom', name: '다솜 공주', theme: 'food', starter: true, line: '빵 굽는 성의 공주. 반죽으로 구름을 만들어요', draw: P({
+        { id: 'p-dasom', name: '다솜 공주', theme: 'food', starter: true, line: '빵 굽는 성의 공주. 반죽으로 구름을 만들어요', draw: P({ f: { s: 'round', e: 'droop', w: 7, H: 8, g: 11.6, l: 'low', b: 'soft', bc: '#8a4e2c', n: 'button', m: 'wide', k: 'freckle', h: ['sweep', '#7d4526', '#e9b184'] },
                 skin: '#ffe0c8', skinD: '#f3c3a2', eye: '#b5713a', eye2: '#efb36d', dress: ['#ffe3b3', '#eebf80', '#fffaf0'], top: '#e58f6b', shoe: '#a8643c',
                 back: C(31, 24, 13, '#a8643c') + C(89, 24, 13, '#945430') + S('M31 24q4-4 6 1-1 7-8 6-7-3-5-10 4-7 12-4', '#cf8f5f') + S('M89 24q4-4 6 1-1 7-8 6-7-3-5-10 4-7 12-4', '#cf8f5f') + F('M31 38Q28 12 60 12t29 26q4 20-2 26H33q-6-6-2-26z', '#8a4e2c'),
                 front: F(BANG.sweep, '#a8643c') + S('M44 24q8-6 16-6', '#cf8f5f', 3), skirt: t => S('M20 104q7 8 14 0 7 8 14 0 7 8 14 0 7 8 14 0 7 8 14 0 7 8 14 0', t, 5) + C(44, 94, 2.6, '#e58f6b') + C(62, 90, 2.6, '#e58f6b') + C(76, 98, 2.6, '#e58f6b'),
                 crown: F('M42 20q0-9 7-8 2-7 11-7t11 7q7-1 7 8-18-6-36 0z', '#ffd98f') + S('M50 15l3-4M60 13V8M70 15l-3-4', '#d79a4c', 2.4),
-                item: S('M92 88l6-16', '#c98a4b', 3.6) + S('M98 72q-9-14 4-22M98 72q10-10 4-22M98 72q-1-12 4-22M98 72q-14-10 4-22', '#9aa6bd', 1.8)
-            }) },
-        { id: 'p-nabyeol', name: '나별 공주', theme: 'sky', starter: true, line: '안경 너머로 새 별자리를 찾는 천문대 공주', draw: P({
+                item: S('M92 88l6-16', '#c98a4b', 3.6) + S('M98 72q-9-14 4-22M98 72q10-10 4-22M98 72q-1-12 4-22M98 72q-14-10 4-22', '#9aa6bd', 1.8) }) },
+        { id: 'p-nabyeol', name: '나별 공주', theme: 'sky', starter: true, line: '안경 너머로 새 별자리를 찾는 천문대 공주', draw: P({ f: { s: 'oval', e: 'sleepy', w: 6.4, H: 7.4, g: 11, l: 'none', b: 'straight', bc: '#6f7c9e', bw: 1.8, n: 'dot', m: 'cat', c: 'soft', star: 1 },
                 skin: '#f6cfae', skinD: '#dfa982', eye: '#4d6fd0', eye2: '#a3c4ff', dress: ['#8b92e0', '#656bc0', '#ffe38a'], top: '#4b4f9c', shoe: '#3d4183', mouth: 'cat',
                 back: [[34, 30], [30, 44], [32, 58], [86, 30], [90, 44], [88, 58], [46, 18], [74, 18]].map(p => C(p[0], p[1], 11, '#6f7c9e')).join(''),
                 front: [[38, 30, 9], [48, 24, 9], [59, 21, 9], [70, 23, 9], [80, 30, 9], [35, 40, 6], [86, 41, 6]].map(p => C(...p, '#98a5c4')).join('') + S('M44 22q5-4 9-3M62 18q5-1 8 2', '#c5cfe4', 2.6) + '<g fill="none" stroke="#e0679a" stroke-width="2.200"><circle cx="49" cy="48" r="9.500"/><circle cx="71" cy="48" r="9.500"/><path d="M58.500 47h3"/></g>',
                 skirt: t => S('M34 110L48 94 62 104 82 96', t, 1.6) + C(34, 110, 2.6, t) + C(48, 94, 3, t) + C(62, 104, 2.6, t) + C(82, 96, 3, t) + C(72, 114, 2, t),
                 crown: S('M40 17Q60 2 80 17', '#ffe38a', 3) + C(60, 9, 5.5, '#fff3b8') + S('M50 13q10-9 20-7', '#e7a94b', 2) + C(42, 16, 2.6, '#ffe38a') + C(78, 16, 2.6, '#ffe38a'),
-                item: F('M88 78l20-22 8 7-20 22z', '#e7a94b') + F('M106 53l6-6 11 10-6 6z', '#4b4f9c')
-            }) },
-        { id: 'p-gaon', name: '가온 공주', theme: 'animals', starter: true, line: '방울 소리로 숲속 동물과 이야기하는 한복 공주', draw: P({
+                item: F('M88 78l20-22 8 7-20 22z', '#e7a94b') + F('M106 53l6-6 11 10-6 6z', '#4b4f9c') }) },
+        { id: 'p-gaon', name: '가온 공주', theme: 'animals', starter: true, line: '방울 소리로 숲속 동물과 이야기하는 한복 공주', draw: P({ f: { s: 'heart', e: 'almond', w: 7.2, H: 7.4, t: -5, g: 11.2, l: 'wing', b: 'arch', bc: '#33304f', bw: 1.4, n: 'dot', m: 'small', c: 'high', k: 'mole', h: ['part', '#26233f', '#8d88b8'] },
                 skin: '#ffdcc0', skinD: '#efbd98', eye: '#3f8f7c', eye2: '#9fe3cc', dress: ['#f48fa0', '#d9697f', '#fff3e4'], top: '#fff3e4', shoe: '#5a9c8a',
                 back: F('M33 40Q30 12 60 12t27 28v18H33z', '#33304f') + S('M84 54Q100 66 96 92', '#33304f', 9) + S('M88 62l10 2M91 72l9 1M92 82l8 0', '#56527c', 2) + F('M90 92l12 0-2 14-4-5-5 5z', '#f2c14e'),
                 front: F(BANG.part, '#3e3a60') + S('M44 26q6-6 12-7', '#6c678f', 3), skirt: t => F('M10 109q50 12 100 0v14H10z', '#5fb39c') + [30, 46, 62, 78, 92].map(x => C(x, 106 + Math.abs(60 - x) * -.05, 2.2, t)).join(''),
                 crown: F('M47 18q13-9 26 0l-3 5q-10-5-20 0z', '#5fb39c') + C(60, 12, 4.5, '#f2c14e') + C(51, 15, 2.6, '#f48fa0') + C(69, 15, 2.6, '#f48fa0') + S('M60 67l-8 9M60 67l7 11', '#5fb39c', 3),
-                item: S('M92 86V62', '#9a6434', 3.4) + S('M84 62q8-8 16 0', '#9a6434', 2.6) + [[84, 67], [92, 70], [100, 67]].map(p => C(...p, 4.6, '#f2c14e') + S(`M${p[0] - 2} ${p[1] + 1}h4`, '#a8761d', 1.6)).join('')
-            }) },
-        { id: 'p-moa', name: '모아 공주', theme: 'things', starter: true, line: '조각천과 단추로 무엇이든 고치는 보물섬 공주', draw: P({
+                item: S('M92 86V62', '#9a6434', 3.4) + S('M84 62q8-8 16 0', '#9a6434', 2.6) + [[84, 67], [92, 70], [100, 67]].map(p => C(...p, 4.6, '#f2c14e') + S(`M${p[0] - 2} ${p[1] + 1}h4`, '#a8761d', 1.6)).join('') }) },
+        { id: 'p-moa', name: '모아 공주', theme: 'things', starter: true, line: '조각천과 단추로 무엇이든 고치는 보물섬 공주', draw: P({ f: { s: 'square', e: 'round', w: 7.2, H: 8, g: 11.8, l: 'three', b: 'up', bc: '#3a2022', bw: 2, n: 'tip', m: 'gap', c: 'line', lip: '#8f2c44' },
                 skin: '#a86b45', skinD: '#8a5233', eye: '#d08a2e', eye2: '#ffd98f', dress: ['#7fd0cf', '#55abad', '#fff3c9'], top: '#f4a24c', shoe: '#d9587e', mouth: 'open',
                 back: C(60, 26, 27, '#4a2b2e') + C(35, 34, 15, '#4a2b2e') + C(85, 34, 15, '#4a2b2e') + C(34, 50, 10, '#4a2b2e') + C(86, 50, 10, '#4a2b2e'),
                 front: [[40, 28, 8], [50, 22, 8], [61, 20, 8], [72, 23, 8], [81, 29, 8]].map(p => C(...p, '#5e383a')).join('') + S('M36 30Q60 12 84 30', '#f26f8f', 5) + S('M48 12q6-5 12-5', '#82565a', 3),
                 skirt: t => F('M20 96l20-8 8 16-20 10z', '#ffb3c6') + F('M50 92h20v16H50z', t) + F('M76 92l16 6-4 16-16-4z', '#b9a0ee') + S('M50 92h20v16H50zM76 92l16 6-4 16', '#fff', 1.4) + C(60, 100, 2.6, '#f26f8f'),
                 crown: [[48, 15, '#ffd75e'], [60, 10, '#7fd0cf'], [72, 15, '#ffd75e']].map(([x, y, c]) => C(x, y, 5.6, c) + C(x - 1.6, y, 1.1, '#4a2b2e') + C(x + 1.6, y, 1.1, '#4a2b2e')).join(''),
-                item: S('M92 88l12-26', '#c3cbd9', 3.4) + `<ellipse cx="105" cy="59" rx="2.600" ry="4.600" fill="none" stroke="#c3cbd9" stroke-width="2" transform="rotate(24 105 59)"/>` + S('M105 57q16-8 8 12-8 12 4 20', '#f26f8f', 2)
-            }) },
-        { id: 'p-beodeul', name: '버들 공주', theme: 'animals', line: '장화를 신고 숲에 물을 주는 정원 공주', draw: P({
+                item: S('M92 88l12-26', '#c3cbd9', 3.4) + `<ellipse cx="105" cy="59" rx="2.600" ry="4.600" fill="none" stroke="#c3cbd9" stroke-width="2" transform="rotate(24 105 59)"/>` + S('M105 57q16-8 8 12-8 12 4 20', '#f26f8f', 2) }) },
+        { id: 'p-beodeul', name: '버들 공주', theme: 'animals', line: '장화를 신고 숲에 물을 주는 정원 공주', draw: P({ f: { s: 'oval', e: 'tall', w: 6.2, H: 8.2, g: 11.4, l: 'two', b: 'soft', bc: '#4f9a78', n: 'button', m: 'small', c: 'high', k: 'freckle', h: ['side', '#57a883', '#c6f0d9'] },
                 skin: '#ffe3d0', skinD: '#f1c2a6', eye: '#8a5bc0', eye2: '#d9b8f7', dress: ['#ffd0e2', '#eda0c0', '#8fce86'], top: '#8fce86', shoe: '#f2b932',
                 back: F('M31 40Q28 12 60 12t29 28q2 16 8 28 4 14-4 26-4-8-8-10-2 10-9 14-2-20 0-38H44q2 18 0 38-7-4-9-14-4 2-8 10-8-12-4-26 6-12 8-28z', '#6fbf95'),
                 front: F(BANG.side, '#8ad4ad') + S('M54 21q8-3 15 1', '#c6f0d9', 3) + S('M31 66q-4 10-1 18M89 66q4 10 1 18', '#a7e3c3', 2.4),
                 skirt: t => [0, 1, 2, 3, 4].map(i => F(`M${20 + i * 17} 122q-2-16 8-18 10 2 8 18z`, t)).join('') + C(48, 94, 2.6, '#fff') + C(70, 94, 2.6, '#fff'),
                 crown: F('M60 16Q50 2 60-1 70 2 60 16zM60 17Q44 14 42 5q14 0 18 12zM60 17q16-3 18-12-14 0-18 12z', '#5fae6c') + C(60, 16, 3.4, '#ffd75e'),
-                item: F('M90 74h17l2 17H89z', '#77b2e6') + S('M107 80l10-9', '#5c95cb', 3.4) + S('M92 74q6-10 13 0', '#5c95cb', 2.6) + C(117, 78, 1.6, '#9fd8ff') + C(120, 83, 1.6, '#9fd8ff')
-            }) },
-        { id: 'p-narin', name: '나린 공주', theme: 'food', line: '과일 북을 두드리면 모두 춤추게 되는 공주', draw: P({
+                item: F('M90 74h17l2 17H89z', '#77b2e6') + S('M107 80l10-9', '#5c95cb', 3.4) + S('M92 74q6-10 13 0', '#5c95cb', 2.6) + C(117, 78, 1.6, '#9fd8ff') + C(120, 83, 1.6, '#9fd8ff') }) },
+        { id: 'p-narin', name: '나린 공주', theme: 'food', line: '과일 북을 두드리면 모두 춤추게 되는 공주', draw: P({ f: { s: 'round', e: 'smile', w: 7.4, H: 8.2, t: -2, g: 12, l: 'two', b: 'up', bc: '#8f2c3f', bw: 2.2, n: 'tip', m: 'grin', c: 'soft', lip: '#8f2c44', h: ['flat', '#a83548', '#f59aa6'] },
                 skin: '#d79a6c', skinD: '#b87a4e', eye: '#c4456e', eye2: '#ff9fbd', dress: ['#fff3a8', '#edcf5e', '#ff8f6b'], top: '#ff7f6b', shoe: '#4f9f6c', mouth: 'open',
                 back: F('M34 30Q8 20 8 44q0 18 10 26 0-12 16-22zM86 30q26-10 26 14 0 18-10 26 0-12-16-22z', '#c9485c') + F('M33 40Q30 12 60 12t27 28v16H33z', '#a83548') + C(33, 34, 4.5, '#ffd75e') + C(87, 34, 4.5, '#ffd75e'),
                 front: F(BANG.flat, '#d9596c') + S('M42 24q8-6 16-6', '#f59aa6', 3) + S('M15 40q0 10 4 16M105 40q0 10-4 16', '#f59aa6', 2.4),
                 skirt: t => [24, 38, 52, 66, 80, 94].map((x, i) => F(`M${x - 7} 82h7v44h-7z`, i % 2 ? '#8fd6a0' : t)).join(''),
                 crown: F('M42 20L46 7l7 8 7-11 7 11 7-8 4 13q-18-7-36 0z', '#8fd6a0') + C(46, 7, 2.6, '#ff7f6b') + C(60, 4, 3, '#ff7f6b') + C(74, 7, 2.6, '#ff7f6b'),
-                item: F('M84 82h30l-4 20q-11 5-22 0z', '#f2665a') + `<ellipse cx="99" cy="82" rx="15" ry="5" fill="#fff6e6"/>` + S('M88 88l5 12M98 89v13M109 88l-4 12', '#8fd6a0', 2.4) + S('M93 82l10-16', '#c98a4b', 2.6) + C(104, 65, 3, '#ffd75e')
-            }) },
-        { id: 'p-raon', name: '라온 공주', theme: 'sky', line: '커다란 연을 타고 바람길을 달리는 공주', draw: P({
+                item: F('M84 82h30l-4 20q-11 5-22 0z', '#f2665a') + `<ellipse cx="99" cy="82" rx="15" ry="5" fill="#fff6e6"/>` + S('M88 88l5 12M98 89v13M109 88l-4 12', '#8fd6a0', 2.4) + S('M93 82l10-16', '#c98a4b', 2.6) + C(104, 65, 3, '#ffd75e') }) },
+        { id: 'p-raon', name: '라온 공주', theme: 'sky', line: '커다란 연을 타고 바람길을 달리는 공주', draw: P({ f: { s: 'heart', e: 'round', w: 6.8, H: 7.4, t: -6, g: 11.6, l: 'wing', b: 'up', bc: '#2f7486', bw: 2.2, n: 'dot', m: 'side', c: 'line', h: ['side', '#3c8fa3', '#b9eaf2'] },
                 skin: '#ffd9b8', skinD: '#eab68c', eye: '#2f9fb5', eye2: '#a0ecf2', dress: ['#ffb48a', '#ef8d5f', '#fff6e0'], top: '#3ea6b5', shoe: '#3ea6b5', mouth: 'open',
                 back: F('M32 38Q30 12 60 12t28 26q8 8 6 20-12 8-16 4H42q-10 6-18-6 8-4 8-18z', '#3c8fa3'),
                 front: F(BANG.side, '#58b4c6') + S('M52 21q8-3 15 0', '#a9e0ea', 3) + S('M30 54q-5 2-8-1M90 54q5 3 8 1', '#58b4c6', 4),
                 skirt: t => F('M60 84l16 16-16 20-16-20z', t) + S('M60 84v36M44 100h32', '#ef8d5f', 1.8) + S('M26 112q6-6 12 0M82 112q6-6 12 0', t, 2.6),
                 crown: S('M40 19Q60 8 80 19', '#fff6e0', 4) + F('M82 18L98 6l-3 13 8 7-17-2z', '#ffd75e') + C(83, 19, 3.4, '#ef8d5f'),
-                item: S('M93 84Q108 72 104 48', '#8d83a8', 1.6) + F('M104 18l13 15-13 19-13-19z', '#ff8fb0') + F('M104 18l13 15h-13zM104 33v19L91 33z', '#ffd75e') + S('M104 52q6 6 0 11', '#3ea6b5', 2.4)
-            }) },
-        { id: 'p-bichna', name: '빛나 공주', theme: 'things', line: '조개 등대를 지키며 배들에게 인사하는 공주', draw: P({
+                item: S('M93 84Q108 72 104 48', '#8d83a8', 1.6) + F('M104 18l13 15-13 19-13-19z', '#ff8fb0') + F('M104 18l13 15h-13zM104 33v19L91 33z', '#ffd75e') + S('M104 52q6 6 0 11', '#3ea6b5', 2.4) }) },
+        { id: 'p-bichna', name: '빛나 공주', theme: 'things', line: '조개 등대를 지키며 배들에게 인사하는 공주', draw: P({ f: { s: 'long', e: 'almond', w: 7, H: 7.8, t: 4, g: 11.4, l: 'low', b: 'arch', bc: '#1f1830', bw: 1.6, n: 'tip', m: 'lips', c: 'soft', lip: '#a83f58', lip2: '#d86a80', h: ['part', '#241a38', '#7a6b9e'] },
                 skin: '#8a5638', skinD: '#6d4029', eye: '#4aa3d8', eye2: '#bfe8ff', dress: ['#c9b4f4', '#a18ad8', '#fff'], top: '#ffd0c0', shoe: '#ffd0c0', mouth: 'cat',
                 back: [30, 38, 82, 90].map((x, i) => S(`M${x} 34v${i % 3 ? 54 : 46}`, '#2f2547', 8) + C(x, i % 3 ? 90 : 82, 4, ['#ffd75e', '#ffb3a0', '#ffb3a0', '#ffd75e'][i])).join('') + F('M33 40Q30 12 60 12t27 28v14H33z', '#2f2547'),
                 front: F(BANG.part, '#3d3159') + S('M48 21l-9 14M56 18L45 30M72 21l9 14M64 18l11 12', '#5f5182', 2), skirt: t => S('M20 92q10 7 20 0t20 0 20 0 20 0M14 106q10 7 20 0t20 0 20 0 20 0 14 0', t, 3),
                 crown: F('M60 20Q40 18 42 6 48 2 51 5 54-2 60-1t9 6q3-3 9 1 2 12-18 14z', '#ffb3a0') + S('M60 18V3M60 18L50 7M60 18L70 7', '#fff0ea', 1.8),
-                item: F('M88 88l3-26h12l3 26z', '#fff') + F('M90 70h14l1 8H89z', '#f2748a') + F('M89 62h16l-8-10z', '#a18ad8') + F('M105 56l15-7v14z', '#ffe38a')
-            }) }
+                item: F('M88 88l3-26h12l3 26z', '#fff') + F('M90 70h14l1 8H89z', '#f2748a') + F('M89 62h16l-8-10z', '#a18ad8') + F('M105 56l15-7v14z', '#ffe38a') }) }
     ];
     // 공주의 아이템은 챕터를 끝내면 꾸미기에서 쓸 수 있습니다.
     const GIFTS = { 'p-dasom': '별빛 거품기', 'p-gaon': '방울 지팡이', 'p-nabyeol': '별자리 망원경', 'p-moa': '무지개 실바늘', 'p-beodeul': '새싹 물뿌리개', 'p-narin': '과일 북', 'p-raon': '구름 연', 'p-bichna': '꼬마 등대' };
     const CAST = [
-        { id: 'c-danbi', name: '용사 단비', line: '냄비 뚜껑 방패를 든 씩씩한 꼬마 용사', draw: P({
+        { id: 'c-danbi', name: '용사 단비', line: '냄비 뚜껑 방패를 든 씩씩한 꼬마 용사', draw: P({ f: { s: 'square', e: 'round', w: 6.6, H: 6.8, t: -5, g: 11.6, l: 'none', b: 'straight', bc: '#2f2a33', bw: 2.8, n: 'button', m: 'grin', c: 'line', k: 'freckle', lw: 2.2 },
                 skin: '#f2c295', skinD: '#d99f6e', eye: '#8a5a34', eye2: '#e0ab72', dress: ['#ffd04a', '#e5a628', '#fff6d0'], top: '#4f7fc2', shoe: '#e0573f', mouth: 'open',
                 back: F('M32 42Q28 12 60 12t28 30l4 12-8 2H36l-8-2z', '#2f2a33'),
                 front: F('M33 48Q24 20 44 16L42 7l11 7 5-10 7 9 12-5-1 10Q96 24 87 48L82 34l-9 5-5-10-10 9-6-9-10 9z', '#453c48') + [[43, 54], [47, 56], [73, 56], [77, 54]].map(q => C(...q, 1, '#b9733f')).join(''),
                 skirt: t => S('M60 84v36', t, 2.4) + C(66, 92, 2.2, '#4f7fc2') + C(66, 104, 2.2, '#4f7fc2') + F('M24 102h72v6H24z', '#4f7fc2'), crown: S('M35 31q25-10 50 0', '#e0573f', 5) + F('M84 30l12-3-4 7 7 5-13 0z', '#e0573f'),
-                item: C(20, 92, 15, '#9aa9bd') + C(19, 91, 12, '#c9d4e2') + C(20, 91, 4, '#e0573f') + S('M93 86L108 50', '#4f7fc2', 4) + S('M108 50l3-8', '#9aa9bd', 3) + F('M100 60l8-16 6 18q-7 4-14-2z', '#6fa0e0')
-            }) },
-        { id: 'c-haram', name: '왕자 하람', line: '부끄럼이 많지만 지도를 아주 잘 그리는 왕자', draw: P({
+                item: C(20, 92, 15, '#9aa9bd') + C(19, 91, 12, '#c9d4e2') + C(20, 91, 4, '#e0573f') + S('M93 86L108 50', '#4f7fc2', 4) + S('M108 50l3-8', '#9aa9bd', 3) + F('M100 60l8-16 6 18q-7 4-14-2z', '#6fa0e0') }) },
+        { id: 'c-haram', name: '왕자 하람', line: '부끄럼이 많지만 지도를 아주 잘 그리는 왕자', draw: P({ f: { s: 'long', e: 'droop', w: 6.4, H: 7.4, t: 3, g: 11.2, l: 'none', b: 'worry', bc: '#a8683f', bw: 2, n: 'line', m: 'side', c: 'soft', lw: 2 },
                 skin: '#ffe0c8', skinD: '#efbfa0', eye: '#5f8f4a', eye2: '#b8e09a', dress: ['#bfe3c0', '#85bd8c', '#fffbe8'], top: '#7a5b8f', pants: '#7a5b8f', shoe: '#6b4a3a', mouth: 'cat',
                 back: F('M34 70Q16 92 14 114q10 6 20 2zM86 70q18 22 20 44-10 6-20 2z', '#a98ac4') + F('M33 42Q30 13 60 13t27 29v10H33z', '#a8683f'),
                 front: F('M33 50Q26 15 58 15 92 12 88 50 84 36 78 32 66 42 50 30 44 40 33 50z', '#c98a58') + S('M46 22q8-5 16-4', '#e9b98c', 3),
                 skirt: t => F('M52 84h16l4 40H48z', t) + C(60, 92, 4.5, '#ffd75e') + S('M60 92l2-3', '#7a5b8f', 1.6), crown: F('M44 20l1-9 8 5 7-8 7 8 8-5 1 9q-16-6-32 0z', '#d9e2ee') + C(60, 14, 2.4, '#85bd8c'),
-                item: F('M86 74h28v20H86z', '#fff3d0') + S('M86 74v20M114 74v20', '#c98a58', 3.4) + S('M91 88l6-6 5 4 7-7', '#e0679a', 1.8)
-            }) },
-        { id: 'c-bogeul', name: '보글 마녀', line: '깜박깜박 잊어버리는 주전자 모자 마녀', draw: P({
+                item: F('M86 74h28v20H86z', '#fff3d0') + S('M86 74v20M114 74v20', '#c98a58', 3.4) + S('M91 88l6-6 5 4 7-7', '#e0679a', 1.8) }) },
+        { id: 'c-bogeul', name: '보글 마녀', line: '깜박깜박 잊어버리는 주전자 모자 마녀', draw: P({ f: { s: 'long', e: 'sleepy', w: 7, H: 8.4, g: 11.8, l: 'three', b: 'up', bc: '#b9d6b4', bw: 3, n: 'line', m: 'side', c: 'high', k: 'mole', lip: '#8f4f9a', h: ['part', '#b9d6b4', '#ffffff'] },
                 skin: '#e9d3f0', skinD: '#cbaed8', eye: '#d08a2e', eye2: '#ffe08a', dress: ['#7c5a8c', '#5c3f6c', '#e8c24a'], top: '#e8c24a', shoe: '#3f2d4c',
                 back: F('M34 40Q20 50 24 66q-12 6-6 16 4 8 14 4 8-6 6-18V44zM86 40q14 10 10 26 12 6 6 16-4 8-14 4-8-6-6-18V44z', '#d6ead0'),
                 front: F(BANG.part, '#eef8e6') + S('M44 28q-4 4-6 10M76 28q4 4 6 10', '#b9d6b4', 2), skirt: t => F('M20 114q8-12 16 0 8-12 16 0 8-12 16 0 8-12 16 0 8-12 16 0v12H20z', t) + C(46, 92, 3, t) + C(72, 96, 3, t),
                 crown: F('M40 24Q36 2 60 0q24 2 20 24z', '#4f8f93') + F('M40 24Q37 6 54 1q-8 8-6 23z', '#7fbcbe') + F('M78 14q12 0 12-10l5 2q0 16-16 16z', '#4f8f93') + S('M42 18Q28 16 32 8q3-5 10-2', '#4f8f93', 4) + C(60, -1, 4, '#e8c24a') + F('M30 25q30-9 60 0-2 5-6 4-24-7-48 0-4 1-6-4z', '#3a6f74') + S('M96 2q-4-4 0-8M103 2q-4-4 0-8', '#b9c5d1', 2.4),
-                item: S('M92 92L104 52', '#8a5a34', 3.6) + F('M97 54q-2-12 9-14 10 4 6 17-8 4-15-3z', '#e8c24a') + S('M102 52l2-9M107 54l2-9', '#b98f22', 1.6)
-            }) }
+                item: S('M92 92L104 52', '#8a5a34', 3.6) + F('M97 54q-2-12 9-14 10 4 6 17-8 4-15-3z', '#e8c24a') + S('M102 52l2-9M107 54l2-9', '#b98f22', 1.6) }) }
     ];
     LIST.forEach(f => ITEMS.push({ n: GIFTS[f.id], need: -1, from: f.id, d: () => f.draw.item }));
     /* ---- 꾸미기 더하기. 저장된 꾸미기가 순서 번호를 쓰므로 새 것은 늘 목록 끝에 더합니다. ---- */
@@ -1079,72 +1145,63 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     ];
     // 2부의 새 주인공 8명. 챕터 9~16
     const LIST2 = [
-        { id: 'p-yeoul', name: '여울 공주', theme: 'sky', line: '꿈 기차가 제시간에 떠나게 지키는 역장 공주', draw: P({
+        { id: 'p-yeoul', name: '여울 공주', theme: 'sky', line: '꿈 기차가 제시간에 떠나게 지키는 역장 공주', draw: P({ f: { s: 'oval', e: 'almond', w: 6.8, H: 7, t: -3, g: 11.2, l: 'two', b: 'straight', bc: '#7a62a0', bw: 1.8, n: 'line', m: 'smile', c: 'high', h: ['flat', '#a48bc9', '#efe5fb'] },
                 skin: '#ffe0cc', skinD: '#efbfa2', eye: '#6b62b8', eye2: '#c6bdf5', dress: ['#8fa9d6', '#6883b6', '#ffe08f'], top: '#7a3550', shoe: '#7a3550',
                 back: F('M32 40Q30 12 60 12t28 28l2 34q-8 4-14-2H44q-6 6-14 2z', '#a48bc9'), front: F(BANG.flat, '#c3abdf') + S('M42 24q8-6 18-6', '#e8dcf7', 3),
                 skirt: t => S('M12 102h96M12 110h96', t, 2.6) + [46, 60, 74].map(x => C(x, 90, 2.4, t)).join(''), crown: F('M36 20Q38 2 60 2t24 18q-24-9-48 0z', '#9c4566') + F('M30 23q30-12 60 0-2 5-8 3-22-6-44 0-6 2-8-3z', '#7a3550') + C(60, 11, 4.4, '#ffd34d') + S('M56 11h8', '#7a3550', 1.4),
-                item: S('M92 88V62', '#8a5a34', 3.6) + F('M88 42h16v22H88z', '#ffdf7e') + F('M86 38h20v5H86zM86 63h20v4H86z', '#7a3550')
-            }) },
-        { id: 'p-dodam', name: '도담 왕자', theme: 'food', line: '채소들의 기분을 잘 알아주는 시장 왕자', draw: P({
+                item: S('M92 88V62', '#8a5a34', 3.6) + F('M88 42h16v22H88z', '#ffdf7e') + F('M86 38h20v5H86zM86 63h20v4H86z', '#7a3550') }) },
+        { id: 'p-dodam', name: '도담 왕자', theme: 'food', line: '채소들의 기분을 잘 알아주는 시장 왕자', draw: P({ f: { s: 'square', e: 'smile', w: 6.8, H: 7.4, g: 11.8, l: 'none', b: 'soft', bc: '#9c4a20', bw: 2.6, n: 'button', m: 'gap', c: 'soft', k: 'freckle', lip: '#8f2c44', lw: 2.1 },
                 skin: '#f4c79c', skinD: '#dba574', eye: '#4f8f5a', eye2: '#b9e8a8', dress: ['#fff0d2', '#e9cf9f', '#8fc873'], top: '#d9824a', pants: '#a8683f', shoe: '#6b4226', mouth: 'open',
                 back: [[34, 34], [86, 34], [33, 48], [87, 48], [46, 20], [74, 20]].map(p => C(...p, 10, '#c96a35')).join(''), front: [[38, 30, 8], [47, 23, 9], [58, 20, 9], [69, 22, 9], [80, 29, 8]].map(p => C(...p, '#e58a4c')).join('') + S('M50 18q5-4 9-3', '#ffc191', 2.6),
                 skirt: t => F('M44 78h32l8 44H36z', t) + F('M50 96h20v12q-10 6-20 0z', '#73ad5a'), crown: F('M60 18Q46 8 48-6q10 4 12 14 2-12 12-14 2 16-12 24z', '#73ad5a') + C(60, 18, 5, '#fff') + F('M55 18h10l-2 6h-6z', '#f3b6cf'),
-                item: F('M84 78h32l-4 17q-12 5-24 0z', '#c98a4b') + S('M86 79q14-24 28 0', '#a8713d', 2.6) + F('M92 78l4-16 5 16z', '#ff8a32') + C(107, 74, 5.4, '#ef4b45') + S('M88 86h24', '#e8b77c', 2)
-            }) },
-        { id: 'p-sodam', name: '소담 공주', theme: 'food', line: '따뜻한 차로 마음을 녹이는 버섯 찻집 공주', draw: P({
+                item: F('M84 78h32l-4 17q-12 5-24 0z', '#c98a4b') + S('M86 79q14-24 28 0', '#a8713d', 2.6) + F('M92 78l4-16 5 16z', '#ff8a32') + C(107, 74, 5.4, '#ef4b45') + S('M88 86h24', '#e8b77c', 2) }) },
+        { id: 'p-sodam', name: '소담 공주', theme: 'food', line: '따뜻한 차로 마음을 녹이는 버섯 찻집 공주', draw: P({ f: { s: 'round', e: 'droop', w: 7, H: 6.8, t: 4, g: 12, l: 'low', b: 'short', bc: '#3f5f46', bw: 2.4, n: 'dot', m: 'cat', c: 'soft', h: ['part', '#3f5f46', '#a9c9ac'] },
                 skin: '#e0a878', skinD: '#c28655', eye: '#9a5b34', eye2: '#f0c08f', dress: ['#d9c2e8', '#b595cc', '#fff8ee'], top: '#8f6bb0', shoe: '#5f7f4f',
                 back: C(60, 10, 15, '#3f5f46') + F('M33 40Q30 12 60 12t27 28v16H33z', '#3f5f46'), front: F(BANG.part, '#587f5e') + S('M46 22q6-5 11-6', '#93b896', 2.8),
                 skirt: t => [30, 50, 70, 90].map(x => F(`M${x - 9} 108q0-10 9-10t9 10z`, '#e8705f') + F(`M${x - 3} 108h6v8h-6z`, t) + C(x - 3, 104, 1.4, t) + C(x + 3, 105, 1.2, t)).join(''), crown: F('M40 12Q42-8 60-8t20 20q-20-5-40 0z', '#e8705f') + C(50, 2, 3, '#fff') + C(62, -2, 2.6, '#fff') + C(71, 5, 3, '#fff'),
-                item: F('M86 68h22q0 18-11 18T86 68z', '#fff') + S('M108 71q8 0 5 7-3 4-8 3', '#fff', 3) + F('M86 68h22v4H86z', '#f3b6cf') + S('M93 62q-3-4 0-8M101 62q-3-4 0-8', '#b9a8c9', 2.2) + S('M84 88h26', '#e3d6ee', 3.4)
-            }) },
-        { id: 'p-hangyeol', name: '한결 기사', theme: 'things', line: '시계탑의 톱니를 지키는 느긋한 기사', draw: P({
+                item: F('M86 68h22q0 18-11 18T86 68z', '#fff') + S('M108 71q8 0 5 7-3 4-8 3', '#fff', 3) + F('M86 68h22v4H86z', '#f3b6cf') + S('M93 62q-3-4 0-8M101 62q-3-4 0-8', '#b9a8c9', 2.2) + S('M84 88h26', '#e3d6ee', 3.4) }) },
+        { id: 'p-hangyeol', name: '한결 기사', theme: 'things', line: '시계탑의 톱니를 지키는 느긋한 기사', draw: P({ f: { s: 'square', e: 'sleepy', w: 6.8, H: 7, g: 11.4, l: 'none', b: 'straight', bc: '#c9cfdb', bw: 3, n: 'tip', m: 'side', c: 'line', lw: 2.2 },
                 skin: '#9a6240', skinD: '#7b4a2d', eye: '#3f9fb0', eye2: '#b3eef2', dress: ['#c7d0dc', '#98a5b8', '#e8b04a'], top: '#3f6f8a', pants: '#3f6f8a', shoe: '#4d5a6e', mouth: 'cat',
                 back: F('M34 42Q31 13 60 13t26 29v8H34z', '#d9dde6'), front: F('M34 42Q30 15 60 14t26 28Q82 26 60 25T34 42z', '#f4f6fa') + S('M44 21l4 4M54 18l3 5M66 18l-2 5M76 21l-4 4', '#c9cfdb', 2),
                 skirt: t => [[40, 104, 8], [66, 98, 11], [88, 110, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${t}" stroke-width="4" stroke-dasharray="4 2.600"/>` + C(x, y, 2.4, t)).join(''), crown: `<circle cx="60" cy="9" r="9" fill="none" stroke="#e8b04a" stroke-width="5" stroke-dasharray="4.600 2.400"/>` + C(60, 9, 5, '#fff3cf') + S('M60 9V5M60 9h3', '#4d5a6e', 1.4) + S('M36 23q24-11 48 0', '#e8b04a', 3.4),
-                item: S('M90 90L106 50', '#4d5a6e', 4.4) + F('M104 52l3-18 9 14z', '#4d5a6e') + C(96, 76, 5, '#e8b04a')
-            }) },
-        { id: 'p-haessal', name: '햇살 공주', theme: 'sky', line: '모래바람 속에서도 편지를 꼭 전하는 우체국 공주', draw: P({
+                item: S('M90 90L106 50', '#4d5a6e', 4.4) + F('M104 52l3-18 9 14z', '#4d5a6e') + C(96, 76, 5, '#e8b04a') }) },
+        { id: 'p-haessal', name: '햇살 공주', theme: 'sky', line: '모래바람 속에서도 편지를 꼭 전하는 우체국 공주', draw: P({ f: { s: 'heart', e: 'tall', w: 6.8, H: 8, g: 11.8, l: 'three', b: 'arch', bc: '#8f3f22', bw: 2, n: 'tip', m: 'laugh', c: 'high', k: 'freckle', lip: '#8f2c44', h: ['sweep', '#a9522f', '#ffc09a'] },
                 skin: '#c98658', skinD: '#a9683d', eye: '#c77a1f', eye2: '#ffe08a', dress: ['#ffcf7a', '#e6a645', '#d9593f'], top: '#d9593f', shoe: '#a9522f', mouth: 'open',
                 back: F('M31 40Q28 12 60 12t29 28q10 20 2 48-10 4-14-6l-4-20H46l-4 20q-4 10-14 6-8-28 3-48z', '#b5502f'), front: F(BANG.sweep, '#d66f42') + S('M44 24q8-6 16-6', '#f7ab80', 3),
                 skirt: t => S('M12 100l9-7 9 7 9-7 9 7 9-7 9 7 9-7 9 7 9-7 9 7 9-7', t, 3.4) + S('M12 113h96', t, 3), crown: S('M35 28q25-17 50 0', '#3f8f8a', 7) + C(60, 18, 5, '#ffd34d') + S('M60 9V6M51 11l-2-3M69 11l2-3', '#ffd34d', 2.4),
-                item: F('M84 68h30v21H84z', '#fff8ea') + S('M85 69l14 11 14-11', '#d9593f', 2) + F('M84 70q-10-10-4-16 6 2 8 12zM114 70q10-10 4-16-6 2-8 12z', '#a8e0fb')
-            }) },
-        { id: 'p-mireu', name: '미르 왕자', theme: 'things', line: '물방울 극장에서 인형극을 하는 왕자', draw: P({
+                item: F('M84 68h30v21H84z', '#fff8ea') + S('M85 69l14 11 14-11', '#d9593f', 2) + F('M84 70q-10-10-4-16 6 2 8 12zM114 70q10-10 4-16-6 2-8 12z', '#a8e0fb') }) },
+        { id: 'p-mireu', name: '미르 왕자', theme: 'things', line: '물방울 극장에서 인형극을 하는 왕자', draw: P({ f: { s: 'oval', e: 'almond', w: 6.6, H: 7.2, t: -3, g: 11.2, l: 'none', b: 'up', bc: '#26375c', bw: 2.2, n: 'line', m: 'smile', c: 'soft', k: 'mole', star: 1, lw: 2.2 },
                 skin: '#ffe3d3', skinD: '#eec2ab', eye: '#2f8fa8', eye2: '#a3e8f2', dress: ['#6fc8c4', '#45a09f', '#fff'], top: '#2f5f8a', pants: '#3a5284', shoe: '#26375c',
                 back: F('M33 42Q30 13 60 13t27 29v12q-5 4-9 0H42q-4 4-9 0z', '#26375c'), front: F('M33 50Q26 14 60 13 94 13 87 50 86 38 76 34 54 36 48 24 46 38 33 50z', '#3a5284') + S('M58 19q10-1 16 5', '#7d96c9', 3),
                 skirt: t => [[34, 112], [50, 100], [66, 110], [82, 100], [58, 90]].map(([x, y]) => F(`M${x} ${y - 7}q7 8 4 12-4 4-8 0-3-4 4-12z`, t)).join(''), crown: S('M38 21q22-10 44 0', '#a9dff0', 3.4) + [[48, 10, .8], [60, 3, 1.1], [72, 10, .8]].map(([x, y, k]) => F(`M${x} ${y - 7 * k}q${8 * k} ${9 * k} ${4 * k} ${13 * k}-${4 * k} ${4 * k}-${8 * k} 0-${4 * k}-${4 * k} ${4 * k}-${13 * k}z`, '#57b9ee')).join(''),
-                item: S('M92 90l8-24', '#a8713d', 3.4) + F('M84 54q12-18 26-2l9-7v20l-9-6q-14 14-26-5z', '#ff9f6b') + C(92, 53, 2, '#2b2440') + S('M101 48q4 6 0 12', '#ffd3b5', 2.4)
-            }) },
-        { id: 'p-areum', name: '아름 공주', theme: 'things', line: '비친 모습마다 다른 색을 칠하는 미술관 공주', draw: P({
+                item: S('M92 90l8-24', '#a8713d', 3.4) + F('M84 54q12-18 26-2l9-7v20l-9-6q-14 14-26-5z', '#ff9f6b') + C(92, 53, 2, '#2b2440') + S('M101 48q4 6 0 12', '#ffd3b5', 2.4) }) },
+        { id: 'p-areum', name: '아름 공주', theme: 'things', line: '비친 모습마다 다른 색을 칠하는 미술관 공주', draw: P({ f: { s: 'long', e: 'sleepy', w: 6.8, H: 8.2, t: -4, g: 11.2, l: 'wing', b: 'arch', bc: '#4a4460', bw: 1.5, n: 'line', m: 'small', c: 'high', lip: '#d8425a', h: ['x'] },
                 skin: '#ffd9be', skinD: '#eab392', eye: '#7a8a2f', eye2: '#dbe89a', dress: ['#fffdf6', '#dcd6e6', '#f2748a'], top: '#4a4460', shoe: '#f2748a', mouth: 'cat',
                 back: F('M33 40Q30 12 60 12v52q-16 8-30 2z', '#f3ead2') + F('M87 40Q90 12 60 12v52q16 8 30 2z', '#3b3550'), front: F('M33 52Q27 15 60 14v10Q38 32 33 52z', '#fff8e6') + F('M87 52Q93 15 60 14v10q22 8 27 28z', '#524a70'),
                 skirt: () => [[36, 106, 7, '#f2748a'], [54, 94, 6, '#ffd34d'], [70, 108, 8, '#6fc5e8'], [88, 106, 6, '#8fd08a'], [52, 114, 5, '#b08be0']].map(([x, y, r, c]) => C(x, y, r, c) + C(x + r, y + 2, r * .4, c)).join(''), crown: `<ellipse cx="62" cy="13" rx="24" ry="10" fill="#e0566f" transform="rotate(-10 62 13)"/>` + S('M63 4l3-7', '#e0566f', 3.4) + S('M46 13q8-6 17-6', '#f59aaa', 2.6),
-                item: S('M90 90l14-30', '#c98a4b', 3.6) + F('M100 60l6-16q8 6 4 18z', '#6fc5e8') + `<ellipse cx="22" cy="94" rx="15" ry="11" fill="#e8c292"/>` + C(15, 91, 3, '#f2748a') + C(23, 88, 3, '#ffd34d') + C(30, 93, 3, '#8fd08a') + C(20, 99, 2.6, '#b08be0')
-            }) },
-        { id: 'p-boni', name: '꼬마 마녀 보니', theme: 'sky', line: '보글 마녀에게 마법을 배우는 호기심 많은 제자', draw: P({
+                item: S('M90 90l14-30', '#c98a4b', 3.6) + F('M100 60l6-16q8 6 4 18z', '#6fc5e8') + `<ellipse cx="22" cy="94" rx="15" ry="11" fill="#e8c292"/>` + C(15, 91, 3, '#f2748a') + C(23, 88, 3, '#ffd34d') + C(30, 93, 3, '#8fd08a') + C(20, 99, 2.6, '#b08be0') }) },
+        { id: 'p-boni', name: '꼬마 마녀 보니', theme: 'sky', line: '보글 마녀에게 마법을 배우는 호기심 많은 제자', draw: P({ f: { s: 'round', e: 'round', w: 7.6, H: 8.6, g: 12.2, l: 'two', b: 'worry', bc: '#a8902f', bw: 2, n: 'button', m: 'gap', c: 'line', star: 1, h: ['flat', '#c9ac34', '#fff6cf'] },
                 skin: '#dff0d2', skinD: '#bcd8aa', eye: '#c4559a', eye2: '#ffb9e2', dress: ['#4f5f9a', '#394679', '#9fe3cc'], top: '#9fe3cc', shoe: '#2f3a66', mouth: 'open',
                 back: both(S('M35 50Q20 60 22 84', '#e8cf5a', 9) + S('M27 60l-8 3M24 70l-8 2', '#c9ac34', 2) + C(22, 90, 5, '#9fe3cc')) + F('M33 40Q30 12 60 12t27 28v14H33z', '#d4b840'), front: F(BANG.flat, '#f2dc74') + S('M42 24q8-6 17-6', '#fff3b8', 3),
                 skirt: t => [[38, 96], [60, 104], [82, 98], [46, 114], [74, 115]].map(([x, y]) => F(`M${x + 3} ${y - 6}a7 7 0 1 0 4 10 6 6 0 0 1-4-10z`, t)).join(''), crown: F('M44 20Q40 0 50-8h20q10 8 6 28-16-6-32 0z', '#9fe3cc') + F('M46-9h28v4H46z', '#6fbfa6') + S('M78 0q10 0 7 9-3 5-9 3', '#6fbfa6', 3.4) + S('M34 24q26-10 52 0', '#6fbfa6', 5),
-                item: F('M86 62h24v24q-12 6-24 0z', '#cfe3ff') + F('M88 55h20v8H88z', '#c98a4b') + `<path d="M100 68a8 8 0 1 0 5 11 7 7 0 0 1-5-11z" fill="#ffd34d"/>` + C(105, 70, 1.4, '#fff')
-            }) }
+                item: F('M86 62h24v24q-12 6-24 0z', '#cfe3ff') + F('M88 55h20v8H88z', '#c98a4b') + `<path d="M100 68a8 8 0 1 0 5 11 7 7 0 0 1-5-11z" fill="#ffd34d"/>` + C(105, 70, 1.4, '#fff') }) }
     ];
     Object.assign(GIFTS, { 'p-yeoul': '기차역 신호등', 'p-dodam': '채소 바구니', 'p-sodam': '버섯 찻잔', 'p-hangyeol': '시곗바늘 창', 'p-haessal': '날개 편지', 'p-mireu': '물고기 인형', 'p-areum': '마법 팔레트', 'p-boni': '달빛 유리병' });
     LIST2.forEach(f => ITEMS.push({ n: GIFTS[f.id], need: -1, from: f.id, d: () => f.draw.item }));
     // 숨은 주인공: 7장에 잠깐 나타나고 12장을 끝내면 친구가 됩니다.
     const flake = (x, y, r, c = '#8fd0f5', w = 1.5) => [0, 60, 120].map(a => `<g transform="rotate(${a} ${x} ${y})">${S(`M${x} ${y - r}V${y + r}M${x - r * .32} ${y - r * .85}L${x} ${y - r * .5}L${x + r * .32} ${y - r * .85}M${x - r * .32} ${y + r * .85}L${x} ${y + r * .5}L${x + r * .32} ${y + r * .85}`, c, w)}</g>`).join('');
     const ice = (x, y, a, w, h, c, l) => `<g transform="translate(${x} ${y}) rotate(${a})">${F(`M0 ${-h}l${w} ${h * .32}-${w * .55} ${h * .68}h${-w * .9}L${-w} ${-h * .68}z`, c)}${F(`M0 ${-h}l${w} ${h * .32}-${w * .55} ${h * .68}H0z`, l)}</g>`;
-    const snow = P({
+    const snow = P({ f: { s: 'oval', e: 'round', w: 7.3, H: 8.4, g: 12, l: 'two', b: 'soft', bc: '#3a4f86', bw: 1.8, n: 'button', m: 'smile', c: 'soft', h: ['part', '#4480d0', '#c9e6ff'] },
         skin: '#ffe2cf', skinD: '#f0bfa3', eye: '#4b3f8f', eye2: '#a9b6ff', dress: ['#9a72d2', '#7149ac', '#ffe27a'], top: '#7a55bd', shoe: '#8fd0f5',
         back: F('M42 72Q16 90 5 118q24 9 55 7 31 2 55-7-11-28-37-46z', '#aeeadf') + F('M42 72Q20 90 10 115q23 8 50 6 27 2 50-6-10-25-32-43z', '#b43a78') + F('M78 72q22 18 32 43-10 4-24 5-2-26-14-46z', '#942a62') + flake(20, 106, 5.5, '#bfe6fb') + flake(101, 104, 5.5, '#bfe6fb') + star5(29, 93, 2.6, '#ffe27a') + star5(92, 91, 2.6, '#ffe27a') +
-            F('M33 38Q29 11 60 11t27 27q5 16 11 24 8 12 1 24 3 12-9 15 2-9-4-14 0 8-6 9-4-20-3-40H43q2 20-3 40-6-1-6-9-6 5-4 14-12-3-9-15-7-12 1-24 6-8 11-24z', '#4480d0') + S('M33 56q-9 12-5 28M87 56q9 12 5 28', '#b79be8', 5) + S('M28 64q-7 10-3 20M92 64q7 10 3 20', '#7fb4f0', 2.4),
-        front: F(BANG.part, '#5b9ae2') + S('M43 27q-5 5-7 12M77 27q5 5 7 12', '#a9d2fb', 2.6) + S('M36 40q-2 10 0 18M84 40q2 10 0 18', '#b79be8', 3.4) +
-            S('M37 31Q48 27 60 24.500 72 27 83 31', '#f3c02f', 2.4) + S('M60 25v5', '#f3c02f', 1.8) + F('M60 19.500l4.500 5-4.500 5-4.500-5z', '#f3c02f') + F('M60 21l3 3.500-3 3.500-3-3.500z', '#3fa0ee') + F('M60 29.500l2.400 3-2.400 3.500-2.400-3.500z', '#6cc4f7') +
-            [[40, 55], [43, 57.5], [39, 59], [45, 54.8], [80, 55], [77, 57.5], [81, 59], [75, 54.8]].map(p => C(...p, .9, '#6a5acd')).join('') +
+            F('M33 38Q29 11 60 11t27 27q5 16 11 24 8 12 1 24 3 12-9 15 2-9-4-14 0 8-6 9-4-20-3-40H43q2 20-3 40-6-1-6-9-6 5-4 14-12-3-9-15-7-12 1-24 6-8 11-24z', '#4480d0') + S('M29 72q-4 8-1 16M91 72q4 8 1 16', '#b79be8', 4) + S('M28 64q-7 10-3 20M92 64q7 10 3 20', '#7fb4f0', 2.4),
+        front: F(BANG.part, '#5b9ae2') + S('M43 27q-5 5-7 12', '#a9d2fb', 2.6) + F('M32.500 46Q29 62 31 78 24 66 27.500 50zM87.500 46Q91 62 89 78 96 66 92.500 50z', '#b79be8') +
+            [[35, 29.5], [37, 31.3], [39.3, 32.3], [41.700, 32.400], [44, 31.900], [46.300, 31], [48.500, 29.800], [50.700, 28.400], [52.900, 27], [55, 25.700]].flatMap(([x, y]) => [C(x, y, 1.35, '#f3c02f'), C(120 - x, y, 1.35, '#f3c02f'), C(x - .4, y - .4, .45, '#fff3b8'), C(119.600 - x, y - .4, .45, '#fff3b8')]).join('') + S('M60 25v5', '#f3c02f', 1.8) + F('M60 19.500l4.500 5-4.500 5-4.500-5z', '#f3c02f') + F('M60 21l3 3.500-3 3.500-3-3.500z', '#3fa0ee') + F('M60 29.500l2.400 3-2.400 3.500-2.400-3.500z', '#6cc4f7') +
+            [[39.500, 57.500], [41.800, 59.200], [38.800, 60], [43.500, 58], [80.500, 57.500], [78.200, 59.200], [81.200, 60], [76.500, 58]].map(p => C(...p, .6, '#6a5acd')).join('') +
             F('M34 75q4-9 15-8 11 8 22 0 11-1 15 8 2 5-1 8-25 8-50 0-3-3-1-8z', '#b43a78') + S('M35 82q3 3 6 1t6 1M73 84q3 1 6-1t6-1', '#d86aa4', 2) + F('M60 76Q42 64 38 71q-3 9 4 14 11 0 18-9zM60 76q18-12 22-5 3 9-4 14-11 0-18-9z', '#dd3b52') + F('M58 78l-9 17 7-2 5-14zM62 78l9 17-7-2-5-14z', '#c02c44') + C(60, 77, 6.4, '#fff') + flake(60, 77, 5.6, '#3f9fe6', 1.6),
         skirt: t => F('M36 78q-6 28-28 40l20 12q20-20 24-50z', '#77cda0') + F('M50 78q0 26-16 44l20 6q8-22 8-50z', '#6fb0ee') + S('M52 80q-4 30-24 46M62 80q0 28-8 44', '#aeeadf', 2) + flake(81, 108, 6, '#cfeeff') + flake(42, 112, 4.4, '#fff') + star5(72, 97, 3, t) + star5(68, 116, 3, t) + star5(30, 113, 3, t) + star5(92, 117, 2.6, t),
         crown: S('M37 24q23-13 46 0', '#8a62c8', 4) + ice(41, 21, -34, 4, 13, '#c9a6f2', '#a67de0') + ice(79, 21, 34, 4, 13, '#c9a6f2', '#a67de0') + ice(49, 18, -17, 4.4, 15, '#d5b8f7', '#b189e6') + ice(71, 18, 17, 4.4, 15, '#d5b8f7', '#b189e6') + ice(60, 17, 0, 5.6, 20.5, '#e4cffc', '#b78fec') + ice(54, 17, -8, 2.6, 11, '#f2e6ff', '#cdb0f4') + ice(66, 17, 8, 2.6, 11, '#f2e6ff', '#cdb0f4') + C(60, 15, 2.4, '#fff'),
-        item: S('M88 112L103 52', '#2f62bd', 4.4) + F('M84 110l8 2-5 11z', '#2f62bd') + `<circle cx="106" cy="38" r="13.500" fill="none" stroke="#f5c93a" stroke-width="3"/>` + F('M98 49l9-3 3 9-9 3z', '#2f62bd') + C(104, 52, 2.4, '#a9e0fb') + [0, 60, 120, 180, 240, 300].map(a => ice(105.5, 38.5, a, 3.4, a % 180 ? 12.5 : 16, '#c6ecff', '#67b8f0')).join('') + C(105.5, 38.5, 3.2, '#fff')
-    });
+        item: S('M88 112L103 52', '#2f62bd', 4.4) + F('M84 110l8 2-5 11z', '#2f62bd') + `<circle cx="106" cy="38" r="13.500" fill="none" stroke="#f5c93a" stroke-width="3"/>` + F('M98 49l9-3 3 9-9 3z', '#2f62bd') + C(104, 52, 2.4, '#a9e0fb') + [0, 60, 120, 180, 240, 300].map(a => ice(105.5, 38.5, a, 3.4, a % 180 ? 12.5 : 16, '#c6ecff', '#67b8f0')).join('') + C(105.5, 38.5, 3.2, '#fff') });
     const HERO = { id: 'p-naeun', name: '눈꽃 공주 나은', theme: 'sky', hidden: 1, line: '얼음 지팡이로 눈꽃을 피우는 공주', draw: Object.assign(look => snow(look) + ((look === null || look === void 0 ? void 0 : look.s) ? '' : flake(51, 120, 3.2, '#fff', 1.1) + flake(69, 120, 3.2, '#fff', 1.1)), { item: snow.item }) };
     GIFTS[HERO.id] = '눈꽃 지팡이';
     const { body, face, feet, arms } = window.Art;
@@ -2521,100 +2578,100 @@ var _a;
         { id: 'newton', b: 0, name: '뉴턴', e: 'Isaac Newton', line: '사과를 보고 궁금해한 과학자', o: ['apple', 'tree', 'star'], w: 'apple', x: ['banana', 'carrot'], s: ['I see an apple!', '사과가 보여!'],
             t: [['F/wow/hop', '영국에 사는 뉴턴은 궁금한 게 아주 많았어요. 어느 날 정원에서 {apple}이 툭! 떨어지는 걸 보았지요.'], ['F//sway', '왜 옆도 위도 아니고 아래로만 떨어질까? 오래오래 생각해서, 지구가 {apple}을 당긴다는 걸 알아냈어요.'], ['L/laugh/hop', '{apple}이 머리에 콩! 떨어졌다는 이야기도 있어요. 재미있지만 정말 맞았다는 기록은 없대요.']],
             src: ['https://www.history.com/articles/did-an-apple-really-fall-on-isaac-newtons-head'],
-            draw: P({ skin: '#ffe0cc', skinD: '#efbfa2', eye: '#6b5a8f', eye2: '#c6bdf5', dress: ['#8f5b4a', '#6f4236', '#f3dfc0'], top: '#f8f3ea', pants: '#4d4a63', shoe: '#3b3550',
+            draw: P({ f: { s: 'long', e: 'almond', w: 6.2, H: 6.6, g: 11, l: 'none', b: 'arch', bc: '#9a8fa5', bw: 2.2, n: 'line', m: 'small', c: 'soft', h: ['part', '#cfc8d6', '#ffffff'], lw: 2 }, skin: '#ffe0cc', skinD: '#efbfa2', eye: '#6b5a8f', eye2: '#c6bdf5', dress: ['#8f5b4a', '#6f4236', '#f3dfc0'], top: '#f8f3ea', pants: '#4d4a63', shoe: '#3b3550',
                 back: [[32, 36], [88, 36], [30, 50], [90, 50], [33, 64], [87, 64]].map(p => C(...p, 10, '#d8d3dd')).join('') + cap('#d8d3dd'), front: F(BANG.part, '#ece8f0') + S('M60 15q-2 5 0 9M44 24q-6 6-7 14M76 24q6 6 7 14', '#bdb6c9', 2), skirt: t => F('M52 72h16l-4 52h-8z', t) + [90, 100, 110].map(y => C(60, y, 1.8, '#8f5b4a')).join(''), crown: F('M53 69l7 4 7-4 1 9-8-3-8 3z', '#fff'),
                 item: C(102, 72, 10, '#ef4b45') + S('M102 63q0-5 4-7', '#7a4a2c', 2.6) + F('M105 59q8-6 11 0-6 5-11 0z', '#6db65b') + S('M96 69q1-4 4-5', '#ffb3ab', 2.4) }) },
         { id: 'ungnyeo', b: 1, name: '웅녀', e: 'the bear woman', line: '사람이 되고 싶었던 단군 이야기의 곰', o: ['bear', 'moon', 'lion'], w: 'bear', x: ['rabbit', 'duck'], s: ['I was a bear!', '나는 곰이었어!'],
             t: [['L//sway', '아주 먼 옛날, {bear}와 호랑이가 하늘에서 온 환웅님께 빌었어요. 저희도 사람이 되고 싶어요!'], ['L/sad/shake', '쑥과 마늘만 먹으며 깜깜한 굴에서 지내래요. 호랑이는 뛰쳐나갔지만 {bear}는 꾹 참았어요.'], ['L/laugh/hop', '드디어 사람이 됐어요! 이름은 웅녀. 웅녀의 아들이 우리나라를 처음 세운 단군이래요. {good job}!']],
             src: [E + 'E0040541'],
-            draw: P({ skin: '#f4cba4', skinD: '#dba878', eye: '#7a4a2c', eye2: '#e0ab72', dress: ['#f6ead2', '#dcc8a2', '#a9744a'], top: '#a9744a', shoe: '#8a5a34', mouth: 'smile',
+            draw: P({ f: { s: 'round', e: 'droop', w: 6.6, H: 7.4, g: 11.8, l: 'two', b: 'soft', bc: '#5f3f32', bw: 2.4, n: 'button', m: 'wide', c: 'soft', h: ['part', '#4a2f26', '#a57a66'] }, skin: '#f4cba4', skinD: '#dba878', eye: '#7a4a2c', eye2: '#e0ab72', dress: ['#f6ead2', '#dcc8a2', '#a9744a'], top: '#a9744a', shoe: '#8a5a34', mouth: 'smile',
                 back: F('M32 40Q28 12 60 12t28 28q6 26 2 48-8 2-13-4V60H43v24q-5 6-13 4-4-22 2-48z', '#4a2f26'), front: F(BANG.part, '#5f3f32') + S('M46 22q6-5 11-6', '#8a6250', 2.6) + F('M42 69q18 10 36 0l4 9q-22 11-44 0z', '#8a5a3c') + S('M40 76l3 4 3-3 3 4 4-3 3 4 4-3 4 3 3-4 4 3 3-4 3 3 3-4', '#6f4630', 1.8), skirt: (t, s) => S('M14 112q46 10 92 0', t, 4) + S('M44 84q-4 18-14 38M76 84q4 18 14 38', s, 2),
                 crown: C(39, 15, 8, '#8a5a3c') + C(81, 15, 8, '#8a5a3c') + C(39, 15, 4, '#d9a878') + C(81, 15, 4, '#d9a878') + S('M36 25q24-12 48 0', '#8a5a3c', 5), item: S('M92 88q6-14 14-24M95 80q8 0 12-4M97 76q-6-6-4-12', '#5f9a5a', 3) + C(103, 84, 5, '#fff7ea') + C(109, 87, 4.4, '#f1e3cf') }) },
         { id: 'galileo', b: 2, name: '갈릴레이', e: 'Galileo Galilei', line: '망원경으로 밤하늘을 본 천문학자', o: ['moon', 'star', 'cloud'], w: 'moon', x: ['sun', 'ball'], s: ['Look at the moon!', '달을 봐!'],
             t: [['F//sway', '이탈리아의 갈릴레이는 망원경을 직접 만들었어요. 그리고 {night}마다 하늘을 보았지요.'], ['F/wow/hop', '{moon}은 매끈하지 않고 울퉁불퉁했어요! 목성 곁에는 작은 달이 네 개나 돌고 있었고요.'], ['L/laugh/sway', '높은 탑에서 {ball} 두 개를 떨어뜨려 보았다는 이야기도 있어요. 정말 그랬는지는 알쏭달쏭해요.']],
             src: ['https://education.nationalgeographic.org/resource/galileo-discovers-jupiters-moons/', 'https://www.loc.gov/collections/finding-our-place-in-the-cosmos-with-carl-sagan/articles-and-essays/modeling-the-cosmos/galileo-and-the-telescope/'],
-            draw: P({ skin: '#f7d0ae', skinD: '#dfa982', eye: '#4d5f8f', eye2: '#b3c8f5', dress: ['#4b4470', '#352f55', '#8f86c0'], top: '#f8f3ea', shoe: '#2b2440',
+            draw: P({ f: { s: 'long', e: 'sleepy', w: 6, H: 6.6, g: 11, l: 'none', b: 'straight', bc: '#8a7a70', bw: 3, n: 'line', m: 'smile', c: 'soft', lw: 2 }, skin: '#f7d0ae', skinD: '#dfa982', eye: '#4d5f8f', eye2: '#b3c8f5', dress: ['#4b4470', '#352f55', '#8f86c0'], top: '#f8f3ea', shoe: '#2b2440',
                 back: cap('#8a7a70', 46), front: F('M34 44Q31 15 60 15t26 29Q82 28 74 26 60 20 46 26 38 28 34 44z', '#a39388') + beard('#a39388') + S('M44 68q16 8 32 0', '#fff', 5), skirt: t => S('M60 84v40', t, 2.4) + [92, 102, 112].map(y => C(60, y, 1.8, '#ffe38a')).join(''), crown: F('M38 22Q40 8 60 8t22 14q-22-8-44 0z', '#352f55'),
                 item: F('M84 76l20-26 9 7-20 26z', '#d99a4a') + F('M102 49l6-8 12 9-6 8z', '#8a5a34') + S('M90 72l8 6', '#ffe0a0', 2.4) }) },
         { id: 'munik', b: 3, name: '문익점', e: 'Mun Ik-jeom', line: '폭신한 목화를 키워 낸 고려의 선비', o: ['cloud', 'flower', 'sun'], w: 'cloud', x: ['tree', 'star'], s: ['It is soft like a cloud!', '구름처럼 폭신해!'],
             t: [['F/wow/hop', '고려의 문익점은 먼 나라에서 신기한 {flower}를 보았어요. 하얀 솜이 몽실몽실 열리는 목화였지요.'], ['F//sway', '씨앗을 심었더니 첫해에는 딱 한 그루만 살았어요. 그래도 포기하지 않아, 모두 {cloud}처럼 폭신한 옷을 입게 됐지요.'], ['L/shy/peek', '{small} 씨앗을 붓대 속에 쏙 숨겨 왔다는 이야기도 있어요. 옛 기록에는 주머니에 넣어 왔다고 적혀 있대요.']],
             src: [E + 'E0019627', 'https://itwiki.kr/w/%EB%AC%B8%EC%9D%B5%EC%A0%90'],
-            draw: P({ skin: '#f6cfa8', skinD: '#dba97a', eye: '#4a3a2c', eye2: '#c9a07a', dress: ['#9fc7b4', '#77a690', '#fff'], top: '#fff', shoe: '#3f4a4c',
+            draw: P({ f: { s: 'square', e: 'smile', w: 6, H: 6.8, g: 11, l: 'none', b: 'soft', bc: '#3d384e', bw: 2.4, n: 'line', m: 'smile', c: 'soft', lw: 2 }, skin: '#f6cfa8', skinD: '#dba97a', eye: '#4a3a2c', eye2: '#c9a07a', dress: ['#9fc7b4', '#77a690', '#fff'], top: '#fff', shoe: '#3f4a4c',
                 back: cap('#2f2b3d', 46), front: F('M34 44Q31 16 60 16t26 28Q82 30 60 27T34 44z', '#3d384e') + beard('#3d384e'), skirt: robe, crown: samo(),
                 item: S('M93 90q2-16 8-26M97 76q8-2 12-8', '#7a8f4a', 3) + [[101, 60], [111, 66], [95, 66]].map(([x, y]) => C(x - 3, y, 4.4, '#fff') + C(x + 3, y, 4.4, '#fff') + C(x, y - 4, 4.4, '#fff') + S(`M${x - 4} ${y + 5}h8`, '#a8814a', 2.4)).join('') }) },
         { id: 'seondeok', b: 4, name: '선덕여왕', e: 'Queen Seondeok', line: '꽃을 잘 살펴본 신라의 첫 여왕', o: ['flower', 'star', 'crown'], w: 'flower', x: ['tree', 'carrot'], s: ['What a pretty flower!', '정말 예쁜 꽃이야!'],
             t: [['F//sway', '선덕여왕은 신라의 첫 {queen}이에요. 첨성대라는 돌탑도 이때 세웠다고 전해요. 지금도 경주에 가면 볼 수 있어요.'], ['L/wow/sway', '이웃 나라에서 모란 그림과 씨앗을 보냈대요. 여왕은 가만히 보더니 말했어요. 이 {flower}는 향기가 없겠구나.'], ['L/laugh/hop', '그림 속에 나비가 한 마리도 없었거든요! 심어 보니 정말 향기가 안 났대요. {good job}, 여왕님!']],
             src: [E + 'E0028656'],
-            draw: P({ skin: '#ffe0c8', skinD: '#efbf9c', eye: '#6b3f2a', eye2: '#e0ab72', dress: ['#d8425a', '#a92c46', '#ffd75e'], top: '#ffd75e', shoe: '#8f2c3f', mouth: 'smile',
+            draw: P({ f: { s: 'oval', e: 'almond', w: 6.8, H: 7.2, t: -5, g: 11.2, l: 'wing', b: 'arch', bc: '#3f3248', bw: 1.6, n: 'dot', m: 'lips', c: 'high', lip: '#c23f4f', h: ['part', '#2c2134', '#8a7896'] }, skin: '#ffe0c8', skinD: '#efbf9c', eye: '#6b3f2a', eye2: '#e0ab72', dress: ['#d8425a', '#a92c46', '#ffd75e'], top: '#ffd75e', shoe: '#8f2c3f', mouth: 'smile',
                 back: F('M32 40Q28 12 60 12t28 28l3 26q-8 4-15-2H44q-7 6-15 2z', '#2f2538'), front: F(BANG.part, '#3f3248') + F('M44 69q16 9 32 0l4 8q-20 10-40 0z', '#2f8f8a') + S('M38 46v12M82 46v12', '#ffd75e', 2) + C(38, 60, 2.6, '#3fb58f') + C(82, 60, 2.6, '#3fb58f'), skirt: t => S('M12 112q48 10 96 0', t, 4) + chest('#ffd75e'),
                 crown: S('M38 23q22-10 44 0', '#f3c02f', 5) + S('M60 18V-4M60 2h-7v-6M60 2h7v-6M60 10H51V4M60 10h9V4M45 19V4M45 12h-6V6M45 12h5M75 19V4M75 12h6V6M75 12h-5', '#f3c02f', 2.6) + [[60, 18], [46, 21], [74, 21]].map(p => C(...p, 2, '#3fb58f')).join(''),
                 item: S('M93 88V68', '#5f9a5a', 3.4) + F('M94 80q10-6 12 0-6 6-12 0z', '#7fc77a') + petal(94, 58, 8, '#ff7f9f', '#ffd34d') + petal(94, 58, 4.600, '#ffb3cf', '#ffd34d') }) },
         { id: 'mozart', b: 5, name: '모차르트', e: 'Mozart', line: '여섯 살에 궁전에서 연주한 음악가', o: ['bell', 'star', 'drum'], w: 'bell', x: ['hat', 'cup'], s: ['Ring the bell!', '종을 울려 봐!'],
             t: [['F//sway', '모차르트는 겨우 여섯 살에 궁전에 초대받았어요. 작은 손으로 건반을 치자 아름다운 {song}이 흘러나왔지요.'], ['F/laugh/hop', '연주를 마치고 황후의 무릎에 폴짝 {jump}! 뽀뽀도 했대요. 아빠가 편지에 그렇게 적어 두었어요.'], ['F/laugh/sway', '어른이 되어 마술 피리라는 노래극을 만들었어요. {bell}이 울리면 모두 저절로 {dance}한답니다.']],
             src: ['https://habsburger.net/en/chapter/wolferl-and-nannerl-court'],
-            draw: P({ skin: '#ffe3d3', skinD: '#f0c0aa', eye: '#3f7fb0', eye2: '#b3e0f8', dress: ['#d8506a', '#b0364f', '#ffe08f'], top: '#fff', pants: '#f3e3c4', shoe: '#3b3550', mouth: 'open',
+            draw: P({ f: { s: 'round', e: 'round', w: 6.8, H: 7.6, g: 11.6, l: 'none', b: 'up', bc: '#a89fb5', bw: 2, n: 'button', m: 'grin', c: 'line', star: 1, lw: 2.1 }, skin: '#ffe3d3', skinD: '#f0c0aa', eye: '#3f7fb0', eye2: '#b3e0f8', dress: ['#d8506a', '#b0364f', '#ffe08f'], top: '#fff', pants: '#f3e3c4', shoe: '#3b3550', mouth: 'open',
                 back: cap('#e4dfe8', 46) + C(33, 48, 7, '#e4dfe8') + C(87, 48, 7, '#e4dfe8') + F('M54 62h12l6 24-12-4-12 4z', '#3b3550'), front: F('M34 42Q31 14 60 13t26 29Q82 26 60 25T34 42z', '#f6f3f8') + S('M30 44h8M30 50h8M82 44h8M82 50h8', '#cfc8d6', 2), skirt: t => S('M60 72v52', t, 3) + [[52, 88], [52, 98], [68, 88], [68, 98]].map(p => C(...p, 2, t)).join('') + S('M44 74q-4 20-10 44M76 74q4 20 10 44', t, 2.4), crown: F('M54 68l6 4 6-4 2 12-8-4-8 4z', '#fff') + S('M44 16q8-5 15-5', '#fff', 3),
                 item: S('M92 84L103 66', '#8a5a34', 3.4) + F('M95 56q0-12 10-12t10 12l3 9H92z', '#ffd34d') + C(105, 67, 3, '#d99a2a') + S('M86 50q-4 6 0 12M122 50q3 5 1 10', '#ffb92e', 2.4) }) },
         { id: 'earhart', b: 6, name: '에어하트', e: 'Amelia Earhart', line: '혼자 바다를 건넌 용감한 조종사', o: ['bird', 'cloud', 'sun'], w: 'bird', x: ['fish', 'turtle'], s: ['I can fly like a bird!', '나는 새처럼 날 수 있어!'],
             t: [['F/wow/hop', '미국의 에어하트는 비행기를 처음 탄 날 마음먹었어요. 나도 꼭 하늘을 날 거야! {I can fly}!'], ['F//sway', '빨간 비행기를 혼자 몰고 넓은 {sea}를 건넜어요. 거의 열다섯 시간이나 걸렸지요. {bird}들도 놀랐을 거예요.'], ['F/laugh/hop', '내린 곳은 젖소들이 사는 풀밭! {hello}, 여기가 어디죠? 혼자 대서양을 건넌 첫 번째 여자 조종사예요.']],
             src: ['https://www.smithsonianmag.com/air-space-magazine/amelia-earharts-irish-sojourn-141265587/', 'https://www.nationalgeographic.com/history/article/amelia-earhart-aviation'],
-            draw: P({ skin: '#ffe0cb', skinD: '#eebb9c', eye: '#4f8fa8', eye2: '#bfeaf5', dress: ['#b9814f', '#946138', '#f3dfc0'], top: '#fff3dc', pants: '#8f7a5c', shoe: '#5a3a26', mouth: 'open',
+            draw: P({ f: { s: 'heart', e: 'almond', w: 6.6, H: 7, t: -4, g: 11.4, l: 'two', b: 'straight', bc: '#a8703c', bw: 2, n: 'tip', m: 'side', c: 'soft', k: 'freckle', h: ['sweep', '#b87c42', '#ffe0b3'] }, skin: '#ffe0cb', skinD: '#eebb9c', eye: '#4f8fa8', eye2: '#bfeaf5', dress: ['#b9814f', '#946138', '#f3dfc0'], top: '#fff3dc', pants: '#8f7a5c', shoe: '#5a3a26', mouth: 'open',
                 back: [[35, 38], [85, 38], [34, 50], [86, 50]].map(p => C(...p, 8, '#c98a4f')).join('') + cap('#c98a4f', 46), front: F(BANG.sweep, '#dca065') + F('M44 68q16 9 32 0l2 8q-18 9-36 0z', '#f4f0ff') + F('M72 74l10 18-8 2-7-16z', '#e2dcf5'), skirt: t => S('M60 76v48', t, 2.6) + S('M44 92h10M66 92h10', t, 2.6), crown: F('M34 34Q32 4 60 4t26 30Q82 20 60 19T34 34z', '#8a5a38') + `<rect x="40" y="13" width="18" height="12" rx="6" fill="#c9ecfa" stroke="#4d3526" stroke-width="3"/><rect x="62" y="13" width="18" height="12" rx="6" fill="#c9ecfa" stroke="#4d3526" stroke-width="3"/>`,
                 item: `<g transform="rotate(-18 104 62)">` + F('M88 58h28q5 4 0 8H92q-5-2-4-8z', '#e8434f') + F('M98 46h8v30h-8z', '#ff7a80') + F('M88 52h5v14h-5z', '#c02c3c') + S('M118 54v16', '#8d83a8', 3) + C(110, 61, 2, '#fff') + '</g>' }) },
         { id: 'yisunsin', b: 7, name: '이순신', e: 'Admiral Yi Sun-sin', line: '거북선으로 바다를 지킨 장군', o: ['boat', 'turtle', 'fish'], w: 'turtle', x: ['bird', 'bear'], s: ['My ship is a turtle!', '내 배는 거북이야!'],
             t: [['F//sway', '이순신 장군은 우리 {sea}를 지킨 용감한 장군이에요. 바쁜 날에도 일기를 꼬박꼬박 썼지요.'], ['F/laugh/hop', '거북선은 앞에 {dragon} 머리가 달렸어요. 등에는 뾰족한 못이 있어서 아무도 올라탈 수 없었지요.'], ['L/wow/sway', '거북선이 {fish}처럼 물속으로 다녔다는 이야기도 있어요. 진짜 거북선은 물 위를 씽씽 달린 {boat}였대요.']],
             src: ['https://weekly.khan.co.kr/article/202608141447001'],
-            draw: P({ skin: '#f0c398', skinD: '#d59f6c', eye: '#3a2f2c', eye2: '#b98f6a', dress: ['#c23f46', '#942a34', '#ffd75e'], top: '#3f4f7a', shoe: '#2b2b3d',
+            draw: P({ f: { s: 'square', e: 'almond', w: 6.2, H: 6, t: -4, g: 11, l: 'none', b: 'none', bc: '#2b2440', n: 'line', m: 'small', c: 'soft', lw: 2.2 }, skin: '#f0c398', skinD: '#d59f6c', eye: '#3a2f2c', eye2: '#b98f6a', dress: ['#c23f46', '#942a34', '#ffd75e'], top: '#3f4f7a', shoe: '#2b2b3d',
                 back: F('M34 70Q18 92 14 116q10 6 22 2zM86 70q16 22 20 46-10 6-22 2z', '#3f4f7a') + cap('#2f2b3d', 48), front: beard('#3d384e') + S('M44 38l9 2M76 38l-9 2', '#2b2440', 2.6), skirt: t => [84, 94, 104, 114].map((y, r) => [30, 42, 54, 66, 78, 90].map(x => `<path d="M${x - 5 + r % 2 * 6} ${y}h9v6q-4.500 4-9 0z" fill="${t}"/>`).join('')).join(''),
                 crown: F('M34 34Q32 6 60 4q28 2 26 30-26-12-52 0z', '#3f4f7a') + F('M30 32q30-13 60 0l-2 5q-28-11-56 0z', '#ffd75e') + S('M60 4V-8', '#ffd75e', 3) + C(60, -8, 3.6, '#e8434f') + star5(60, 19, 5, '#ffd75e') + F('M33 36l-4 20 7 3 3-20zM87 36l4 20-7 3-3-20z', '#2f3c5f'),
                 item: F('M84 78q2-16 18-16t18 16q-18 6-36 0z', '#5f9a6a') + S('M90 74l6-10M102 76V63M114 74l-6-10M87 70q15-4 30 0', '#3f7a4c', 2) + F('M82 78h38l-5 10H88z', '#a8713d') + F('M82 78q-9-2-8-10 7-3 11 4z', '#6db65b') + C(78, 71, 1.2, '#2b2440') }) },
         { id: 'bly', b: 8, name: '넬리 블라이', e: 'Nellie Bly', line: '칠십이 일 만에 세계를 돈 기자', o: ['train', 'boat', 'star'], w: 'train', x: ['bed', 'cake'], s: ['Let\'s take the train!', '기차를 타자!'],
             t: [['F//sway', '미국의 기자 넬리 블라이는 {small} 가방 하나만 들고 혼자 세계 여행을 떠났어요.'], ['F/laugh/hop', '{boat}를 타고 {train}을 타고 씽씽! 가다가 원숭이 한 마리도 친구로 데려왔지요.'], ['F/wow/hop', '칠십이 일 만에 지구를 한 바퀴 돌았어요! 책 속 주인공이 팔십 일 걸린 걸 진짜로 이긴 거예요. {good job}!']],
             src: ['https://en.wikipedia.org/wiki/Around_the_World_in_Seventy-Two_Days', 'https://www.smithsonianmag.com/smart-news/nellie-blys-record-breaking-trip-around-world-was-to-her-surprise-race-180957910/'],
-            draw: P({ skin: '#ffe2cf', skinD: '#f0bfa3', eye: '#5a6f3f', eye2: '#cfe3a3', dress: ['#6b86b8', '#4d6796', '#dfe8f7'], top: '#4d6796', shoe: '#3b3550', mouth: 'open',
+            draw: P({ f: { s: 'oval', e: 'tall', w: 6.2, H: 7.6, g: 11.2, l: 'three', b: 'up', bc: '#5f3626', bw: 1.8, n: 'dot', m: 'grin', c: 'high', h: ['part', '#663d2a', '#b98667'] }, skin: '#ffe2cf', skinD: '#f0bfa3', eye: '#5a6f3f', eye2: '#cfe3a3', dress: ['#6b86b8', '#4d6796', '#dfe8f7'], top: '#4d6796', shoe: '#3b3550', mouth: 'open',
                 back: cap('#6b3f2c', 54) + C(60, 10, 9, '#6b3f2c'), front: F(BANG.part, '#84513a') + S('M46 22q6-5 11-6', '#b07a5c', 2.6) + F('M42 69q18 10 36 0l8 16q-26 12-52 0z', '#8fa6d0') + S('M36 84q24 10 48 0', '#dfe8f7', 2), skirt: t => [30, 46, 62, 78, 94].map(x => S(`M${x} 80v46`, t, 1.8)).join('') + [22, 38, 54, 70, 86, 102].map(x => S(`M${x} 80v46`, '#4d6796', 1.8)).join(''), crown: F('M36 24q24-14 48 0l-3 5q-21-9-42 0z', '#4d6796') + F('M40 22Q42 4 60 4t20 18q-20-8-40 0z', '#6b86b8') + S('M41 19q19-7 38 0', '#c9485c', 3.4),
                 item: F('M84 78h28q3 0 3 3v17q0 3-3 3H84q-3 0-3-3V81q0-3 3-3z', '#a8683f') + S('M91 78v-4q0-3 3-3h8q3 0 3 3v4', '#7a4a2c', 3) + S('M81 88h34', '#d99a5a', 2.4) + C(98, 88, 2.6, '#ffd75e') }) },
         { id: 'manduk', b: 9, name: '김만덕', e: 'Kim Man-deok', line: '모은 돈으로 섬사람들을 살린 상인', o: ['boat', 'box', 'sun'], w: 'boat', x: ['car', 'chair'], s: ['The boat is here!', '배가 왔어!'],
             t: [['F//sway', '제주도의 김만덕은 물건을 사고파는 상인이었어요. 부지런히 일해서 돈을 많이 모았지요.'], ['F/sad/sway', '어느 해 섬에 먹을 것이 똑 떨어졌어요. 만덕은 모은 돈으로 쌀을 사서 {boat}에 실어 왔어요. {Here you are}!'], ['F/laugh/hop', '임금님이 소원을 묻자 금강산을 보고 싶다고 했어요. 섬을 떠날 수 없던 때에 꿈을 이뤘지요. {I am happy}!']],
             src: [E + 'E0017566'],
-            draw: P({ skin: '#f6cfa8', skinD: '#dba97a', eye: '#5a3a2a', eye2: '#d9a87c', dress: ['#5f86b8', '#446897', '#fff'], top: '#f7e9c8', shoe: '#8a5a34', mouth: 'smile',
+            draw: P({ f: { s: 'round', e: 'smile', w: 6.6, H: 7.4, g: 11.6, l: 'none', b: 'soft', bc: '#3f3248', bw: 2, n: 'button', m: 'wide', c: 'soft', k: 'mole', h: ['part', '#2c2134', '#8a7896'] }, skin: '#f6cfa8', skinD: '#dba97a', eye: '#5a3a2a', eye2: '#d9a87c', dress: ['#5f86b8', '#446897', '#fff'], top: '#f7e9c8', shoe: '#8a5a34', mouth: 'smile',
                 back: cap('#2f2538', 54) + C(60, 64, 13, '#2f2538') + S('M44 62h32', '#d8425a', 3.4), front: F(BANG.part, '#3f3248') + S('M60 15v9', '#f6cfa8', 1.4) + S('M50 70l10 9 10-9', '#d8425a', 3) + F('M60 78l-9 16 5 1 6-14zM61 79l5 17 5-1-7-16z', '#d8425a'), skirt: t => S('M12 116q48 10 96 0', t, 3) + [34, 50, 66, 82].map(x => S(`M${x} 84q-2 20-${(66 - x) / 6} 40`, '#446897', 1.8)).join(''), crown: F('M42 20Q46 8 60 8t18 12q-18-6-36 0z', '#fff') + S('M41 21q19-8 38 0', '#e9dcc0', 2.4),
                 item: F('M84 72q-5 14 0 24 12 6 26 0 5-10 0-24z', '#e8c98a') + S('M84 72q13 5 26 0', '#a8814a', 3) + F('M88 70q9-9 18 0-9 4-18 0z', '#fff') + [[92, 82], [98, 86], [104, 81]].map(p => C(...p, 1.5, '#fff')).join('') }) },
         { id: 'shennong', b: 10, name: '신농', e: 'the tea king', line: '풀잎을 맛보던 옛이야기 속 임금', o: ['cup', 'tree', 'flower'], w: 'cup', x: ['shoe', 'key'], s: ['A cup of tea, please!', '차 한 잔 주세요!'],
             t: [['L//sway', '옛날 중국에 신농이라는 {king}이 살았대요. 온갖 풀을 직접 먹어 보며 약이 되는 걸 찾았지요.'], ['L/wow/hop', '하루는 나무 아래에서 물을 끓이는데, {wind}가 휘잉! 잎사귀 몇 장이 물에 퐁당 빠졌어요.'], ['L/laugh/sway', '향긋한 냄새에 한 모금 홀짝. {yummy}! 그래서 우리가 마시는 차가 생겼다는 이야기예요.']],
             src: ['https://www.scmp.com/print/magazines/post-magazine/short-reads/article/2153743/how-tea-was-discovered-accident-china', 'https://publicdomainreview.org/essay/the-legend-of-the-divine-farmer/'],
-            draw: P({ skin: '#eec096', skinD: '#d29a68', eye: '#4f7a3f', eye2: '#c3e6a3', dress: ['#8fbf72', '#6a9a52', '#d9efb9'], top: '#a8713d', shoe: '#6b4226', mouth: 'smile',
+            draw: P({ f: { s: 'long', e: 'sleepy', w: 6.2, H: 6.6, g: 11, l: 'none', b: 'soft', bc: '#85786e', bw: 3.2, n: 'tip', m: 'small', c: 'soft', lw: 2 }, skin: '#eec096', skinD: '#d29a68', eye: '#4f7a3f', eye2: '#c3e6a3', dress: ['#8fbf72', '#6a9a52', '#d9efb9'], top: '#a8713d', shoe: '#6b4226', mouth: 'smile',
                 back: F('M32 40Q28 12 60 12t28 28l2 30H30z', '#6b6058'), front: F('M34 44Q31 16 60 16t26 28Q82 30 60 27T34 44z', '#85786e') + F('M48 62q12 6 24 0 4 18-12 30-16-12-12-30z', '#85786e') + S('M51 57.500q4-3 9-.5 5-2.500 9 .5', '#85786e', 2.8) + S('M56.500 62q3.500 2 7 0', '#8e3148', 1.8), skirt: t => [22, 38, 54, 70, 86, 100].map((x, i) => `<path d="M${x} ${104 + i % 2 * 5}q8-14 14 2-4 12-14-2z" fill="${t}"/>`).join(''),
                 crown: [[40, 20, -40], [50, 14, -18], [60, 12, 0], [70, 14, 18], [80, 20, 40]].map(([x, y, a]) => `<path d="M${x} ${y + 4}q-7-9 0-17 7 8 0 17z" fill="#7fc77a" transform="rotate(${a} ${x} ${y})"/>`).join('') + S('M37 24q23-12 46 0', '#5f9a5a', 3.4),
                 item: F('M86 72h24q0 18-12 18T86 72z', '#fff') + `<ellipse cx="98" cy="72" rx="12" ry="3.600" fill="#a9cf6a"/>` + F('M95 71q4-5 7 0-3 3-7 0z', '#5f9a5a') + S('M92 64q-3-4 0-8M100 64q-3-4 0-8', '#b9c5d1', 2.2) + S('M86 92h24', '#d9c2a0', 3) }) },
         { id: 'yeongsil', b: 11, name: '장영실', e: 'Jang Yeong-sil', line: '스스로 울리는 물시계를 만든 발명가', o: ['clock', 'bell', 'star'], w: 'clock', x: ['apple', 'umbrella'], s: ['It is a water clock!', '이건 물시계야!'],
             t: [['F//sway', '장영실은 만들기를 아주 잘했어요. 세종대왕은 그 솜씨를 무척 아꼈지요. {good job}!'], ['F/wow/hop', '물이 차오르면 구슬이 데구루루! 나무 인형이 {bell}을 댕 치는 놀라운 물시계를 만들었어요.'], ['F/laugh/hop', '깜깜한 {night}에도 비 오는 날에도 걱정 없어요. 사람이 없어도 스스로 시간을 알려 주는 {clock}이니까요!']],
             src: [E + 'E0048697', 'https://itwiki.kr/w/자격루'],
-            draw: P({ skin: '#f2c79c', skinD: '#d7a170', eye: '#4a3a2c', eye2: '#c9a07a', dress: ['#4f9f9a', '#37807c', '#fff'], top: '#fff', shoe: '#3f4a4c', mouth: 'open',
+            draw: P({ f: { s: 'oval', e: 'round', w: 6, H: 6.8, g: 11.2, l: 'none', b: 'up', bc: '#3d384e', bw: 2.2, n: 'dot', m: 'smile', c: 'line', lw: 2 }, skin: '#f2c79c', skinD: '#d7a170', eye: '#4a3a2c', eye2: '#c9a07a', dress: ['#4f9f9a', '#37807c', '#fff'], top: '#fff', shoe: '#3f4a4c', mouth: 'open',
                 back: cap('#2f2b3d', 46), front: F('M34 44Q31 16 60 16t26 28Q82 30 60 27T34 44z', '#3d384e') + S('M52 57q4-2 7 0M61 57q4-2 7 0', '#3d384e', 1.8), skirt: robe, crown: samo(),
                 item: F('M85 58h26v12q0 6-5 6H90q-5 0-5-6z', '#c98a4b') + F('M90 80h18v20H90z', '#8a5a34') + `<ellipse cx="98" cy="58" rx="13" ry="3.600" fill="#8fd6fa"/>` + S('M98 76v8', '#6cc4f7', 2.6) + C(95, 87, 3.2, '#f0c48a') + F('M91 99q0-9 4-9t4 9z', '#d8425a') + F('M100 92q0-6 3-6t3 6l1 2h-8z', '#ffd34d') + C(103, 95.5, 1.2, '#d99a2a') }) },
         { id: 'sejong', b: 12, name: '세종대왕', e: 'King Sejong', line: '누구나 읽을 수 있는 한글을 만든 임금', o: ['book', 'letter', 'pencil'], w: 'book', x: ['ball', 'hat'], s: ['Read a book with me!', '나랑 같이 책을 읽자!'],
             t: [['F/sad/sway', '옛날에는 글자가 너무 어려워서 {book}을 못 읽는 사람이 많았어요. 세종대왕은 마음이 아팠지요.'], ['F//sway', '눈이 아픈데도 쉬지 않고 새 글자를 만들었어요. 바로 우리가 쓰는 한글이에요! {Thank you}, 세종대왕님!'], ['L/laugh/hop', '문살을 보고 글자를 만들었다는 이야기도 있어요. 하지만 옛 {book}에는 소리 낼 때의 입 모양을 본떴다고 적혀 있어요.']],
             src: ['https://mobile.newsis.com/view/NISX20181005_0000435197', 'https://www.fnnews.com/news/202610090600481156'],
-            draw: P({ skin: '#f8d2ae', skinD: '#dfab80', eye: '#3a2f2c', eye2: '#b98f6a', dress: ['#dd4450', '#b02c3c', '#ffd75e'], top: '#dd4450', shoe: '#2b2b3d',
+            draw: P({ f: { s: 'round', e: 'droop', w: 6, H: 6.4, g: 11.2, l: 'none', b: 'arch', bc: '#3d384e', bw: 2.2, n: 'line', m: 'smile', c: 'soft', lw: 2 }, skin: '#f8d2ae', skinD: '#dfab80', eye: '#3a2f2c', eye2: '#b98f6a', dress: ['#dd4450', '#b02c3c', '#ffd75e'], top: '#dd4450', shoe: '#2b2b3d',
                 back: cap('#2f2b3d', 46), front: F('M34 44Q31 16 60 16t26 28Q82 30 60 27T34 44z', '#3d384e') + beard('#3d384e'), skirt: (t, s) => C(60, 98, 12, t) + C(60, 98, 9.500, s) + S('M54 100q3-8 6-2t6-3M55 104h10', t, 2), crown: F('M44 4Q34-10 42-12q8 4 9 14zM76 4Q86-10 78-12q-8 4-9 14z', '#4a4560') + F('M37 27Q35 12 45 11 46-3 60-3t15 14q10 1 8 16-23-9-46 0z', '#2f2b3d') + S('M39 22q21-8 42 0', '#4a4560', 2),
                 item: F('M84 66l15 4 15-4v24l-15 4-15-4z', '#3f6fa8') + F('M86 64l13 4v22l-13-4zM112 64l-13 4v22l13-4z', '#fffaf0') + S('M88.500 71h4.500v7M96 69.500v11M96 74.500h2M102 70.500v7h5M109.500 68.500v11M109.500 73.500h2', '#2b2440', 1.7) }) },
         { id: 'andersen', b: 13, name: '안데르센', e: 'Andersen', line: '인어공주를 쓴 이야기꾼', o: ['fish', 'duck', 'star'], w: 'fish', x: ['cat', 'mouse'], s: ['I swim with the fish!', '나는 물고기랑 헤엄쳐!'],
             t: [['F//sway', '덴마크의 안데르센은 어릴 때 아빠가 만들어 준 작은 극장에서 인형 놀이를 했어요. {Let\'s play}!'], ['F/laugh/hop', '어른이 되어 {sea} 속 인어공주 이야기도, 미운 아기 {duck} 이야기도 썼어요. 들어 본 적 있지요?'], ['F/laugh/sway', '이야기를 들려줄 때면 종이를 사각사각 오렸대요. 펼치면 짠! {dance}하는 사람들이 나왔지요.']],
             src: ['https://www.newworldencyclopedia.org/entry/Hans_Christian_Andersen', 'https://meridian.org/wildswans/cutpaper.html'],
-            draw: P({ skin: '#ffe2cf', skinD: '#edb99c', eye: '#3f6f8f', eye2: '#b3dcf2', dress: ['#3f4a6b', '#2c3550', '#fff'], top: '#fff', pants: '#6f7390', shoe: '#2b2440', mouth: 'open',
+            draw: P({ f: { s: 'long', e: 'droop', w: 6.4, H: 7, g: 11.2, l: 'none', b: 'arch', bc: '#6f4a34', bw: 2, n: 'line', m: 'small', c: 'high', h: ['side', '#7a5038', '#c59673'], lw: 2 }, skin: '#ffe2cf', skinD: '#edb99c', eye: '#3f6f8f', eye2: '#b3dcf2', dress: ['#3f4a6b', '#2c3550', '#fff'], top: '#fff', pants: '#6f7390', shoe: '#2b2440', mouth: 'open',
                 back: [[35, 40], [85, 40], [35, 50], [85, 50]].map(p => C(...p, 7, '#7a5238')).join('') + cap('#7a5238', 44), front: F(BANG.side, '#946649') + S('M54 21q8-3 15 1', '#c59673', 2.6), skirt: t => F('M52 72h16l-4 30h-8z', t) + S('M52 72q-2 24 6 32M68 72q2 24-6 32', '#2c3550', 2), crown: F('M41 20L44-8h32l3 28q-19-7-38 0z', '#2c3550') + F('M32 23q28-12 56 0-2 5-7 3-21-7-42 0-5 2-7-3z', '#3f4a6b') + S('M43 13q17-5 34 0', '#c9485c', 3.6) + F('M60 74l-9-5v10zM60 74l9-5v10z', '#c9485c') + C(60, 74, 2, '#9c2f45'),
                 item: F('M84 70h30v24H84z', '#fff') + F('M89 92q-2-10 5-12-2-5 2-5t2 5q6 2 4 12z', '#6cc4f7') + F('M100 92q-2-10 5-12-2-5 2-5t2 5q5 2 4 12z', '#ff9fb8') + S('M84 70h30v24H84z', '#d9d2e6', 1.6) }) },
         { id: 'saimdang', b: 14, name: '신사임당', e: 'Shin Saimdang', line: '풀벌레를 살아 있는 듯 그린 화가', o: ['frog', 'flower', 'pencil'], w: 'frog', x: ['pig', 'lion'], s: ['I draw a little frog!', '나는 작은 개구리를 그려!'],
             t: [['F//sway', '신사임당은 마당의 작은 친구들을 잘 그리는 화가였어요. {frog}도 잠자리도 수박도 그렸다고 해요.'], ['L/wow/hop', '여름날 {sun} 아래에 그림을 말리는데, 닭이 와서 콕콕콕! 진짜 벌레인 줄 알았다는 이야기가 전해요.'], ['F/laugh/sway', '오만 원짜리 돈을 잘 보세요. 신사임당이 그 안에 있어요! {hello} 하고 인사해 볼까요?']],
             src: [E + 'E0033037', E + 'E0033040'],
-            draw: P({ skin: '#ffe0c8', skinD: '#efbf9c', eye: '#4a3a2c', eye2: '#c9a07a', dress: ['#c7b2dd', '#a58dc2', '#fff'], top: '#fbf3df', shoe: '#7a5b8f', mouth: 'smile',
+            draw: P({ f: { s: 'heart', e: 'sleepy', w: 6.6, H: 7.6, g: 11, l: 'wing', b: 'arch', bc: '#3f3248', bw: 1.5, n: 'line', m: 'small', c: 'high', lip: '#c23f4f', h: ['part', '#2c2134', '#8a7896'] }, skin: '#ffe0c8', skinD: '#efbf9c', eye: '#4a3a2c', eye2: '#c9a07a', dress: ['#c7b2dd', '#a58dc2', '#fff'], top: '#fbf3df', shoe: '#7a5b8f', mouth: 'smile',
                 back: cap('#2f2538', 54) + C(60, 64, 14, '#2f2538') + S('M40 64h40', '#4f9f7a', 4) + C(40, 64, 2.8, '#f3c02f'), front: F(BANG.part, '#3f3248') + S('M60 15v9', '#ffe0c8', 1.4) + S('M50 70l10 9 10-9', '#7a5b8f', 3) + F('M60 78l-9 18 5 1 6-16zM61 79l5 19 5-1-7-18z', '#7a5b8f'), skirt: t => S('M12 116q48 10 96 0', t, 3) + petal(38, 104, 3, '#ffb3cf', '#ffd34d') + petal(80, 106, 3, '#ffb3cf', '#ffd34d') + S('M52 84q-4 20-10 40M68 84q4 20 10 40', '#a58dc2', 1.8), crown: '',
                 item: F('M80 78h34v26H80z', '#fffaf0') + S('M80 78h34M80 104h34', '#a8713d', 3) + `<ellipse cx="96" cy="95" rx="7" ry="5" fill="#7fc77a"/>` + C(92, 90, 2.4, '#7fc77a') + C(100, 90, 2.4, '#7fc77a') + C(92, 90, 1, '#2b2440') + C(100, 90, 1, '#2b2440') + S('M94 96q2 1.500 4 0', '#3f7a4c', 1.2) + S('M95 82L108 54', '#8a5a34', 3) + F('M106 56l5-10 2 12-4 3z', '#2b2440') }) },
         { id: 'scheherazade', b: 15, name: '셰에라자드', e: 'Scheherazade', line: '천 하룻밤 동안 이야기를 들려준 사람', o: ['lamp', 'moon', 'star'], w: 'lamp', x: ['train', 'egg'], s: ['This is a magic lamp!', '이건 요술 램프야!'],
             t: [['L//sway', '먼 옛날 사막 나라에 화가 난 {king}이 살았대요. 지혜로운 셰에라자드가 {night}마다 이야기를 들려주었지요.'], ['L/wow/hop', '{lamp} 속 요정, {sea}를 누비는 신드바드! 제일 재미있을 때 뚝. 다음 이야기는 내일 {night}에 해 줄게요.'], ['L/laugh/sway', '천 하룻밤이 지나자 왕의 마음이 사르르 녹았어요. 그 이야기들이 책으로 남았대요. {good night}!']],
             src: ['https://en.wikipedia.org/wiki/One_Thousand_and_One_Nights'],
-            draw: P({ skin: '#d9a273', skinD: '#b98050', eye: '#3f7f6c', eye2: '#a8ecd0', dress: ['#3f8fa8', '#2c6c86', '#ffd75e'], top: '#e8568a', shoe: '#ffd75e', mouth: 'smile',
+            draw: P({ f: { s: 'oval', e: 'almond', w: 7.2, H: 7.8, t: -3, g: 11.4, l: 'three', b: 'arch', bc: '#2f2238', bw: 2, n: 'tip', m: 'lips', c: 'high', k: 'mole', h: ['part', '#33243c', '#8f7a9c'] }, skin: '#d9a273', skinD: '#b98050', eye: '#3f7f6c', eye2: '#a8ecd0', dress: ['#3f8fa8', '#2c6c86', '#ffd75e'], top: '#e8568a', shoe: '#ffd75e', mouth: 'smile',
                 back: F('M30 38Q28 10 60 10t30 28q8 32 6 62-12 4-18-6L76 50H44l-2 44q-6 10-18 6-2-30 6-62z', '#e88ab0') + cap('#33233a', 56), front: F(BANG.part, '#463350') + S('M38 50v8M82 50v8', '#ffd75e', 2) + C(38, 60, 2.4, '#ffd75e') + C(82, 60, 2.4, '#ffd75e'), skirt: t => S('M14 112q46 10 92 0', t, 4) + [[36, 98], [60, 102], [84, 98]].map(p => star5(...p, 4, t)).join(''), crown: S('M36 25q24-14 48 0', '#ffd75e', 3.6) + C(60, 18, 4, '#4fc3c0') + C(47, 20, 2, '#ffd75e') + C(73, 20, 2, '#ffd75e'),
                 item: F('M84 78q2-10 14-10 10 0 12 6 6-2 8-8 2 14-10 18-4 4-12 4-10 0-12-10z', '#f3b92f') + S('M84 78q-7-4-5 4 2 4 7 4', '#d9981f', 2.6) + F('M90 92h14l3 5H87z', '#d9981f') + F('M94 68q4-7 8 0z', '#ffd975') + spark(118, 54, 6, '#fff3b8') }) }
     ];
@@ -2645,7 +2702,7 @@ var _a;
         { k: ['#d3f1d6', '#f4fbe2'], g: ['#a9d98f', '#86c579'], f: 'leaves', a: () => cloud(160, 80, 1) + tree(80, 520, 2) + tree(290, 500, 1.5, '#93d07f', '#6db36a') + tree(930, 505, 1.6, '#93d07f', '#6db36a') + tree(1120, 530, 2.1) + tree(600, 500, 2.5, '#86cb7a', '#61ab63') + [[530, 290], [672, 300], [600, 240]].map(q => `<g class="ring">${s(`M${q[0]} ${q[1]}v34`, '#8a5a34', 4)}<svg x="${q[0] - 24}" y="${q[1] + 28}" width="48" height="48" viewBox="0 0 100 100">${PICS.bell()}</svg></g>`).join('') + put('bird', 470, 210, 64, 'nod') + put('rabbit', 330, 440, 84, 'nod') + put('frog', 800, 470, 76, 'nod') + flowers(560, 9, ['#fff', '#ffb3cf', '#ffe08f']) },
         { k: ['#8e9be8', '#d9d3fb'], g: ['#a5a4e6', '#8785cf'], f: 'stars', n: 1, a: () => stars(22) + p('M980.200 69.900A54 54 0 1 1 919.800 156.100 54 54 0 0 0 980.200 69.900z', '#fff0b8') + r(480, 300, 240, 230, '#c9c3f5', 14) + r(620, 300, 100, 230, '#aea6e6', 14) + p('M460 305q0-140 140-140t140 140z', '#7f78cf') + p('M600 165q140 0 140 140H660q0-110-60-140z', '#6a63b8') + p('M572 190l30-10 60 130h-70z', '#4f4a96') + `<g class="tilt">${p('M590 250l120-130 34 30-120 130z', '#ffd75e')}${p('M700 108l26-24 50 48-24 26z', '#f0ae3c')}</g>` + win(520, 380, 60, 70) + r(630, 420, 56, 110, '#6a63b8', 28) + cloud(140, 300, 1.1, .7) + cloud(860, 300, 1.2, .7) + put('star', 300, 200, 70, 'nod') + put('kite', 850, 160, 80, 'nod') },
         { k: ['#fff0c2', '#fffbe9'], g: ['#ffe09a', '#f2cd70'], f: 'rainbow', a: () => cloud(80, 70, 1) + cloud(960, 90, 1.1) + [[150, '#ffb3c6', '#e98ba6'], [340, '#a9dff0', '#7fc0d8'], [500, '#c9e8a9', '#a3cf7e'], [720, '#d6c2f6', '#b49ce0'], [920, '#ffc79a', '#eaa26a']].map(([x, a, b], i) => r(x, 300 - i % 2 * 50, 180, 230 + i % 2 * 50, a, 10) + p(`M${x - 22} ${306 - i % 2 * 50}l112-90 112 90z`, b) + win(x + 30, 350 - i % 2 * 40, 46, 54) + r(x + 104, 430, 48, 100, b, 20) + s(`M${x + 12} ${330 - i % 2 * 50}v180`, '#fff', 3, 'stroke-dasharray="12 12"')).join('') + flags(150, ['#f48fb5', '#7fd0cf', '#ffd75e', '#b9a0ee']) + [[410, 560, '#f26f8f'], [800, 580, '#7fd0cf'], [250, 590, '#ffb54a']].map(q => c(q[0], q[1], 24, q[2]) + c(q[0] - 7, q[1], 4, '#fff') + c(q[0] + 7, q[1], 4, '#fff')).join('') },
-        { k: ['#d3f2ee', '#f3fbe6'], g: ['#b5e2a0', '#8dcd85'], f: 'petals', a: () => cloud(120, 80, 1.2) + cloud(840, 60, 1.3) + s('M200 520q-20-420 400-400t400 400', '#ffb0c8', 16, 'opacity=".6"') + s('M216 520q-16-404 384-384t384 384', '#ffe08f', 16, 'opacity=".6"') + s('M232 520q-16-388 368-368t368 368', '#aee6c4', 16, 'opacity=".6"') + p('M470 520V330q0-20 20-20h220q20 0 20 20v190z', '#eafcf4') + p('M450 320q150-130 300 0z', '#9fdcc4') + s('M600 262v258M535 310v210M665 310v210M470 410h260', '#9fdcc4', 8) + r(560, 420, 80, 100, '#7cc9ab', 10) + tree(210, 510, 1.7) + tree(980, 510, 1.8, '#93d07f', '#6db36a') + put('flower', 340, 390, 130, 'nod') + put('flower', 750, 410, 120, 'nod') + flowers(545, 16, ['#ff9cc4', '#fff', '#ffd75e', '#c9b0f5']) },
+        { k: ['#d3f2ee', '#f3fbe6'], g: ['#b5e2a0', '#8dcd85'], f: 'petals', a: () => cloud(120, 80, 1.2) + cloud(840, 60, 1.3) + s('M200 520q-20-420 400-400t400 400', '#ffb0c8', 16, 'class="bow" stroke-opacity=".6"') + s('M216 520q-16-404 384-384t384 384', '#ffe08f', 16, 'class="bow" stroke-opacity=".6"') + s('M232 520q-16-388 368-368t368 368', '#aee6c4', 16, 'class="bow" stroke-opacity=".6"') + p('M470 520V330q0-20 20-20h220q20 0 20 20v190z', '#eafcf4') + p('M450 320q150-130 300 0z', '#9fdcc4') + s('M600 262v258M535 310v210M665 310v210M470 410h260', '#9fdcc4', 8) + r(560, 420, 80, 100, '#7cc9ab', 10) + tree(210, 510, 1.7) + tree(980, 510, 1.8, '#93d07f', '#6db36a') + put('flower', 340, 390, 130, 'nod') + put('flower', 750, 410, 120, 'nod') + flowers(545, 16, ['#ff9cc4', '#fff', '#ffd75e', '#c9b0f5']) },
         { k: ['#ffdcd6', '#fff2e4'], g: ['#ffc3b0', '#f2a392'], f: 'notes', a: () => p('M330 530V250q0-110 270-110t270 110v280z', '#fff1e6') + p('M360 530V270q0-90 240-90t240 90v260z', '#ff9f8f') + [0, 1, 2, 3, 4].map(i => p(`M${372 + i * 96} 530V260q24-60 48-64v334z`, '#f48878')).join('') + p('M330 250q120 130 90 280H330zM870 250q-120 130-90 280h90z', '#d9596c') + s('M330 250q270-120 540 0', '#ffd75e', 12) + put('drum', 520, 370, 160, 'nod') + put('apple', 240, 430, 90) + put('banana', 880, 430, 96) + [[120, 210], [200, 150], [1000, 150], [1080, 220]].map(q => c(q[0], q[1], 30, '#fff8') + c(q[0], q[1], 18, '#ffe9a0')).join('') },
         { k: ['#aee0f7', '#eafaff'], g: ['#bfe6a6', '#98d08a'], f: 'sparks', a: () => cloud(60, 120, 1.5) + cloud(480, 250, 1.5, .95) + cloud(900, 100, 1.6) + cloud(260, 330, 1) + put('kite', 540, 80, 150, 'nod') + put('kite', 230, 150, 90, 'nod') + put('kite', 860, 220, 96, 'nod') + s('M600 232q-60 120-10 270', '#fff', 3) + `<g transform="translate(980 400)">${p('M-26 140L-14 0h28l12 140z', '#fff6e0')}<g class="turn">${[0, 90, 180, 270].map(a => p('M-8 0L-20-110h40L8 0z', '#ffb48a', `transform="rotate(${a})"`)).join('')}${c(0, 0, 120, 'none')}</g>${c(0, 0, 10, '#ef8d5f')}</g>` + flowers(570, 8, ['#fff', '#ffe08f']) },
         { k: ['#5c64b0', '#b6a4e4'], g: ['#5f8fd0', '#4a76b8'], f: 'bubbles', n: 1, a: () => stars(18) + c(240, 120, 46, '#fff0b8') + p('M0 470q100-16 200 0t200 0 200 0 200 0 200 0 200 0v330H0z', '#6fa2e0') + p('M440 520q160-90 320 0z', '#e9cfa6') + p('M548 480l18-260h68l18 260z', '#fff6f0') + p('M562 290h76l4 60h-84zM554 410h92l4 60h-100z', '#f2748a') + r(556, 170, 88, 54, '#ffe38a', 8) + p('M544 172q56-70 112 0z', '#a18ad8') + `<g class="beam">${p('M640 196l560-110v220z', '#fff3b0', 'opacity=".45"')}</g>` + p('M560 196L0 90v200z', '#fff3b0', 'opacity=".18"') + put('boat', 200, 390, 120, 'rock') + put('boat', 840, 400, 100, 'rock') + s('M60 560q40-20 80 0t80 0M860 590q40-20 80 0t80 0M420 620q40-20 80 0t80 0', '#fff', 6, 'opacity=".6"') },
@@ -2655,7 +2712,7 @@ var _a;
         { k: ['#e9dcc6', '#faf4e6'], g: ['#d9c19a', '#c0a57c'], f: 'sparks', a: () => [[240, 300, 110], [980, 320, 130], [350, 160, 60], [880, 140, 70]].map(([x, y, q], i) => `<g transform="translate(${x} ${y})"><g class="turn${i % 2 ? ' rev' : ''}">${[0, 45, 90, 135].map(a => r(-q - 14, -16, q * 2 + 28, 32, '#cdb389', 6, `transform="rotate(${a})"`)).join('')}${c(0, 0, q, '#d9c19a')}${c(0, 0, q * .45, '#f3e8d2')}</g></g>`).join('') + p('M470 530V230l130-130 130 130v300z', '#b98f63') + p('M600 100l130 130v300h-60V230z', '#a37b50') + p('M450 240L600 84l150 156z', '#7f9fc0') + c(600, 290, 82, '#fff8e6') + c(600, 290, 68, '#fff') + s('M600 236v10M600 334v10M546 290h10M644 290h10', '#b98f63', 8) + `<g transform="translate(600 290)"><g class="turn">${s('M0 0v-44', '#4a4460', 9)}</g><g class="turn slow1">${s('M0 0h30', '#e0573f', 9)}</g></g>` + c(600, 290, 8, '#4a4460') + r(566, 420, 68, 110, '#7a5535', 34) + put('bell', 560, 384, 1) },
         { k: ['#ffe0ae', '#fff5dd'], g: ['#ffdda0', '#f2c680'], f: 'sparks', a: () => c(950, 130, 60, '#ffd23f') + p('M0 480q200-120 420-30t420-20 360 20v350H0z', '#ffe9bf') + p('M440 530V330q0-20 20-20h280q20 0 20 20v200z', '#f7b66a') + p('M420 320l180-110 180 110z', '#e5734f') + r(540, 350, 120, 64, '#fff8ea', 10) + put('letter', 568, 346, 66) + r(560, 440, 80, 90, '#a8603a', 12) + [[300, '#e0573f'], [860, '#e0573f']].map(([x, a]) => p(`M${x} 530V430q0-44 44-44t44 44v100z`, a) + r(x + 18, 430, 52, 10, '#fff', 4)).join('') + [[160, 220], [330, 140], [800, 90], [1060, 290]].map(([x, y]) => put('letter', x, y, 70, 'nod')).join('') + s('M110 530v-110M110 470h-30v-30M110 450h30v-30', '#7fb36c', 24) },
         { k: ['#8fd3dc', '#e0f8f4'], g: ['#f2c891', '#d9a96c'], f: 'bubbles', a: () => p('M280 530V150h640v380z', '#4a8fb0') + p('M310 530V180h580v350z', '#bfeef2') + p('M310 470q72-20 145 0t145 0 145 0 145 0v60H310z', '#6fc3dc') + put('fish', 400, 290, 100, 'nod') + put('fish', 700, 240, 80, 'nod') + put('star', 560, 200, 60, 'nod') + put('turtle', 620, 400, 80, 'rock') + p('M250 140h170q-10 210-130 400h-40zM950 140H780q10 210 130 400h40z', '#e2607c') + s('M300 150q-4 200-50 370M360 150q-20 200-90 370M900 150q4 200 50 370M840 150q20 200 90 370', '#c2476a', 8) + p('M250 120h700v50q-44 40-88 0-44 40-88 0-44 40-87 0-44 40-87 0-44 40-88 0-44 40-87 0-44 40-87 0-44 40-88 0z', '#ffd75e') + r(230, 520, 740, 26, '#a8713d', 8) },
-        { k: ['#fbe3ef', '#f1edff'], g: ['#d9cdf0', '#c0b2e0'], f: 'rainbow', a: () => r(0, 500, 1200, 12, '#fff') + [[90, 210, 200, 170, 'flower'], [330, 160, 150, 190, 'hat'], [510, 190, 190, 150, 'train'], [730, 150, 160, 190, 'boat'], [930, 200, 190, 170, 'car']].map(([x, y, w, h, k], i) => r(x - 12, y - 12, w + 24, h + 24, ['#ffb3cf', '#a9dff0', '#ffd98f', '#b9a0ee', '#9fdcb4'][i], 12) + r(x, y, w, h, '#fffdf8', 6) + put(k, x + w / 2 - 55, y + h / 2 - 55, 110)).join('') + s('M300 530l50-150 50 150M350 400v130', '#b98250', 10) + r(300, 410, 100, 80, '#fff', 6) + [['#ff8fa8', 330], ['#ffc24d', 350], ['#7fb8f5', 370]].map(q => c(q[1], 450, 12, q[0])).join('') + s('M330 120h40M590 120h40M800 110h40', '#ffe9a0', 14) },
+        { k: ['#fbe3ef', '#f1edff'], g: ['#d9cdf0', '#c0b2e0'], f: 'rainbow', a: () => r(0, 500, 1200, 12, '#fff') + [[90, 210, 200, 170, 'flower'], [330, 160, 150, 190, 'hat'], [510, 190, 190, 150, 'train'], [730, 150, 160, 190, 'boat'], [930, 200, 190, 170, 'car']].map(([x, y, w, h, k], i) => r(x - 12, y - 12, w + 24, h + 24, ['#ffb3cf', '#a9dff0', '#ffd98f', '#b9a0ee', '#9fdcb4'][i], 12) + r(x, y, w, h, '#fffdf8', 6) + put(k, x + w / 2 - 55, y + h / 2 - 55, 110, 'hue')).join('') + s('M300 530l50-150 50 150M350 400v130', '#b98250', 10) + r(300, 410, 100, 80, '#fff', 6) + [['#ff8fa8', 330], ['#ffc24d', 350], ['#7fb8f5', 370]].map(q => c(q[1], 450, 12, q[0])).join('') + s('M330 120h40M590 120h40M800 110h40', '#ffe9a0', 14) },
         { k: ['#7f86d6', '#f0cfe6'], g: ['#ffffff', '#e9e2fb'], f: 'stars', n: 1, a: () => stars(20, '#fff') + p('M839.800 72.900A70 70 0 1 1 770.200 189.100 70 70 0 0 0 839.800 72.900z', '#fff0b8') + cloud(40, 300, 2) + cloud(900, 330, 2) + p('M400 530V300q0-22 22-22h10q22 0 22 22v230zM746 530V360q0-22 22-22h10q22 0 22 22v170z', '#c79be0') + r(430, 400, 340, 130, '#fff', 26) + p('M450 440h310q20 0 20 24v66H440q0-60 10-90z', '#ffb9d2') + [[500, 480], [580, 500], [660, 476], [730, 504]].map(q => heart(q[0], q[1], 9, '#fff')).join('') + r(452, 384, 110, 60, '#fff6da', 26) + s('M600 0v120', '#fff', 4) + `<g class="ring">${put('moon', 565, 110, 70)}</g>` + put('lamp', 300, 400, 96) + p('M0 560q60-50 120 0 60-60 130 0 60-50 120 0 70-60 130 0 60-50 120 0 70-60 130 0 60-50 120 0 70-60 130 0 60-50 200 0v240H0z', '#fff') },
         // 16~21: 자유 모험의 섬
         { k: ['#2c3a78', '#6f8fc0'], g: ['#5fa36f', '#3f7f5d'], f: 'sparks', n: 1, a: () => stars(20) + c(930, 120, 48, '#fff0b8') + tree(150, 520, 2, '#4f9a72', '#3b7c5c') + tree(1050, 520, 2.1, '#4f9a72', '#3b7c5c') + tree(420, 505, 1.2, '#5aa77c', '#438a66') + tree(800, 505, 1.3, '#5aa77c', '#438a66') + `<ellipse cx="600" cy="560" rx="330" ry="86" fill="#6fb4e0"/><ellipse cx="600" cy="550" rx="300" ry="68" fill="#9fd6f2"/>` + [[470, 560, 1], [690, 580, 1.2], [610, 520, .8]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M0-14Q52-12 50 6T0 24-50 6q0-16 42-20l8 18z', '#7cc96f')}${petal(18, -10, 11, '#ffc9dd', '#ffd75e')}</g>`).join('') + put('frog', 430, 488, 74, 'nod') + [[480, 300], [560, 200], [700, 250], [760, 380], [430, 400], [620, 400], [540, 330]].map(q => c(q[0], q[1], 16, '#fff3a0', 'opacity=".35" class="nod"') + c(q[0], q[1], 6, '#ffe97a', 'class="nod"')).join('') },
@@ -4268,6 +4325,23 @@ var _a, _b;
     const later = (f, ms) => timers.push(setTimeout(f, ms)), calm = () => { timers.forEach(clearTimeout); timers = []; for (const e of $('sg').querySelectorAll('.talk'))
         e.classList.remove('talk'); for (const e of $('sx').querySelectorAll('.on'))
         e.classList.remove('on'); };
+    // 글에 비, 눈, 한밤이 나오는 쪽에서는 화면에도 내립니다. [장, 몇 번째 이야기, 때, 첫 쪽, 종류]
+    const WX = [[4, 0, 'mid', 0, 'rain'], [10, 2, '', 0, 'rain'], [6, 0, 'mid', 1, 'snow'], [11, 0, 'mid', 1, 'snow'], [11, 2, '', 0, 'night']];
+    function weather() {
+        const v = $('sv'), { k, i } = G.st, m = G.stage || 0, hit = WX.find(w => w[0] === G.ch && w[1] === m && (!w[2] || w[2] === k) && i >= w[3]), kind = hit ? hit[4] : '', old = v.querySelector('.wx');
+        v.dataset.t = m ? '' : k;
+        if (old && old.dataset.k === kind)
+            return;
+        if (old)
+            old.remove();
+        if (!kind)
+            return;
+        const d = document.createElement('div'), n = { night: 16, snow: 26, rain: 44 }[kind], R = (a, b) => (a * 61.803 + b * 17.3 + a * a * 7.1) % 100;
+        d.className = 'wx ' + kind;
+        d.dataset.k = kind;
+        d.innerHTML = Array.from({ length: n }, (_, j) => kind === 'rain' ? `<i style="left:${(j * 2.6).toFixed(1)}%;animation-delay:-${(R(j, 3) / 90).toFixed(2)}s;opacity:${.6 + j % 4 * .13}"></i>` : kind === 'snow' ? `<i style="left:${R(j, 1) - 4}%;width:${6 + j % 5 * 3}px;height:${6 + j % 5 * 3}px;animation-delay:-${(R(j, 3) / 14).toFixed(2)}s;animation-duration:${6 + j % 4}s;opacity:${.7 + j % 3 * .15}"></i>` : `<i style="left:${R(j, 1)}%;top:${R(j, 5) * .5}%;animation-delay:-${(R(j, 3) / 36).toFixed(2)}s"></i>`).join('');
+        v.append(d);
+    }
     function story() {
         const c = CHAPTERS[G.ch], all = pages(), [pg, id] = all[G.st.i], was = [...$('sg').children].map(e => e.dataset.f), rv = G.rv || (G.rv = []);
         show('story');
@@ -4277,6 +4351,7 @@ var _a, _b;
             $('sf').innerHTML = window.Scene.front(G.ch);
             $('sv').dataset.n = G.ch;
         }
+        weather();
         $('st').textContent = `${G.ch + 1}장 ${c.place}`;
         $('sn2').textContent = G.stage ? `${G.stage + 1}번째 이야기` : '';
         $('se').textContent = c.e;
