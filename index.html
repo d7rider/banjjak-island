@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 03:09"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 09:35"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -691,7 +691,7 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 @media(orientation:landscape) and (min-height:481px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p{max-width:min(31vh,270px)}#opts.p3{gap:clamp(12px,1.800vw,24px)}#opts.p3 .opt.p{padding:min(3.400vh,26px)}}
 @media(orientation:portrait) and (min-width:700px) and (max-height:1100px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(19.500vh,42vw)}}
 @media(orientation:portrait) and (max-width:600px) and (min-height:701px) and (max-height:745px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(19.500vh,40vw)}}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 03:09)</div>
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 09:35)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -740,7 +740,7 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
 //# sourceURL=voice.js
 </script><script>/* art.js */
 /* 그림: 오리지널 요정 친구 12명과 단어 그림 24개. 모두 이 파일에서 직접 그린 SVG입니다. */
-{
+(function () {
     let uid = 0;
     // 몸: 그림자색 위에 같은 모양을 왼쪽 위로 밀어 그려 입체감을 냅니다.
     const body = (d, c, s, dx = -6, dy = -5) => {
@@ -851,12 +851,11 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     };
     const picSVG = w => `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PICS[w]()}</svg>`;
     window.Art = { ln, dot, body, face, feet, arms, FRIENDS, friendSVG, picSVG, PICS };
-}
-
+})();
 //# sourceURL=art.js
 </script><script>/* princess.js */
 /* 그림: 오리지널 공주님 8명과 꾸미기 소품. 모두 이 파일에서 직접 그린 SVG입니다. */
-{
+(function () {
     let uid = 0;
     const S = (d, c, w = 2.4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
     const F = (d, c) => `<path d="${d}" fill="${c}"/>`;
@@ -1221,12 +1220,11 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     window.Art.FRIENDS.forEach(f => f.kind = 'fairy');
     window.Art.FRIENDS.push(...LIST.map(f => ({ ...f, kind: 'princess' })), ...CAST.map(f => ({ ...f, kind: 'cast' })), ...LIST2.map(f => ({ ...f, kind: 'princess' })), ...CAST2.map(f => ({ ...f, kind: 'cast' })), ...FAIRY2.map(f => ({ ...f, kind: 'fairy' })), { ...HERO, kind: 'princess' });
     Object.assign(window.Art, { felt, COLORS, HATS, ITEMS, PATTERNS, SHOES, BACKS, NECKS, BGS, GIFTS, spark, star5, heart, petal, flake, parts: { S, F, C, P, BANG, both, wing1 } });
-}
-
+})();
 //# sourceURL=princess.js
 </script><script>/* talk.js */
 /* 생활 표현: 동작(v), 기분(f), 몸(b), 인사와 부탁(t), 좋아해요(i), 안 좋아해요(j). 그림 속 아이는 직접 그린 것입니다. */
-{
+(function () {
     const P = (d, c, w = 5, f = 'none') => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
     const C = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
     const INK = '#4a3550', SK = '#ffdcc2', SK2 = '#f3b796', HR = '#7a4a35';
@@ -1329,13 +1327,12 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         X[k].pic = a => `<svg width="100" height="100" viewBox="0 0 100 100" overflow="hidden">${p(a)}</svg>`;
     }
     window.Talk = { X, has, keys, near, NEW, ASK, FIRST, RHYME, mate, same, apart, ipa };
-}
-
+})();
 //# sourceURL=talk.js
 </script><script>/* cards.js */
 /* 배우는 내용: 단어(w), 개수(n), 크기(s), 색(c), 위치(p), 가진 것(h), 개수와 색(m).
    카드 하나는 'p:on:cat:car' 같은 글자열이고, 영어 글, 우리말, 그림을 모두 여기서 만듭니다. */
-{
+(function () {
     const Talk = window.Talk, KO = { cat: '고양이', dog: '강아지', bird: '새', fish: '물고기', rabbit: '토끼', bear: '곰', apple: '사과', banana: '바나나', egg: '달걀', milk: '우유', cake: '케이크', carrot: '당근', sun: '해', moon: '달', star: '별', cloud: '구름', tree: '나무', flower: '꽃', ball: '공', book: '책', hat: '모자', cup: '컵', car: '자동차', umbrella: '우산', frog: '개구리', duck: '오리', key: '열쇠', crown: '왕관', drum: '북', bell: '종', kite: '연', boat: '배', train: '기차', clock: '시계', chair: '의자', bed: '침대', lamp: '램프', box: '상자', pig: '돼지', turtle: '거북이', mouse: '생쥐', lion: '사자', shoe: '신발', cookie: '쿠키', lemon: '레몬', pencil: '연필', letter: '편지', cheese: '치즈' };
     const NUM = { 2: ['two', '두'], 3: ['three', '세'], 4: ['four', '네'], 5: ['five', '다섯'] };
     const COL = { red: ['빨간', '#ef4b45', '#c42c35'], blue: ['파란', '#58aef0', '#3585cf'], yellow: ['노란', '#ffd94f', '#e5ae28'], green: ['초록', '#7ccf6c', '#4a9f52'], pink: ['분홍', '#ff9cc4', '#e36a9c'] };
@@ -1471,12 +1468,11 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     CHAPTERS.forEach((c, i) => { c.fresh = Talk.NEW[i]; c.cards.push(...c.fresh); });
     const nouns = t => [...new Set(t.toLowerCase().replace(/[^a-z ]/g, '').split(' ').map(w => NOUN[w]).filter(Boolean))];
     window.Cards = { many, cap, nouns, thing: w => inner(w), KO, en, ko, pic, near, tier, slug, CHAPTERS, ALL: [...new Set([...Object.keys(KO).map(w => 'w:' + w), ...CHAPTERS.flatMap(c => c.cards)])] };
-}
-
+})();
 //# sourceURL=cards.js
 </script><script>/* room.js */
 /* 방 꾸미기에 쓰는 벽, 바닥, 가구 그림 */
-{
+(function () {
     const { ln, body, star5, heart, petal, spark } = window.Art;
     const C = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, F = (d, c) => `<path d="${d}" fill="${c}"/>`, L = ln;
     // z: 방 안에서의 기본 크기(너비의 %). need: 보석 수, ch: 그 장의 두 번째 이야기를 끝내면 받음
@@ -1521,12 +1517,11 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         ['나무 바닥', 0, 'repeating-linear-gradient(90deg,#e3b57e 0 58px,#d6a368 58px 61px)'], ['분홍 카펫', 0, '#f5a9c4'], ['잔디', 20, `${dots('#a8dc92', 30)},#8fcc7d`], ['체크 바닥', 48, 'conic-gradient(#fff 25%,#f3c3d6 0 50%,#fff 0 75%,#f3c3d6 0) 0 0/70px 70px'], ['모래', 85, `${dots('#f0cf94', 24)},#f7dfae`], ['구름 바닥', 125, `${dots('#fff', 34)},#dbeafa`], ['바다', 175, 'repeating-linear-gradient(0deg,#7fc9e6 0 14px,#93d5ee 14px 28px)'], ['별 바닥', 240, `${dots('#ffe08f', 50)},#7a6fc0`]
     ].map(([n, need, bg]) => ({ n, need, bg }));
     Object.assign(window.Art, { FURN, WALLS, FLOORS });
-}
-
+})();
 //# sourceURL=room.js
 </script><script>/* names.js */
 /* 꾸미기, 방, 친구의 영어 이름. 고르면 이 이름을 소리로 들려줍니다. 순서는 각 목록과 같습니다. */
-{
+(function () {
     const A = window.Art, L = t => t.trim().split(/\s*\|\s*/);
     const E = {
         COLORS: 'my own dress | a pink dress | a mint dress | a yellow dress | a purple dress | a light blue dress | a dark blue dress | a peach dress | a turquoise dress | a light purple dress | a red dress | a green dress | a light brown dress | an orange dress | a chocolate brown dress | a white dress | a dark green dress | a hot pink dress | a gold dress',
@@ -1557,13 +1552,12 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     const UI = { c: 'dress', p: 'pattern', h: 'hat', i: 'toy', w: 'wings', n: 'necklace', s: 'shoes', b: 'background', rw: 'things I know', x: 'sets', rx: 'sets', rf: 'furniture', rp: 'friends', ra: 'wall', rl: 'floor', big: 'Bigger!', small: 'Smaller!', flip: 'Turn around!', front: 'Come to the front!', del: 'Put it away!', mix: 'Mix it up!', reset: 'Start again!', got: 'You got', friend: 'You made a new friend!', room: 'my room', dress: 'dress up', book: 'my friends', map: 'the treasure map', adv: 'free adventure', again: 'Let\'s go again!' };
     const key = t => 'i-' + t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
     window.Names = { UI, key, all: () => [...new Set([...(window.Free ? window.Free.SPOTS.map(s => s.e) : []), ...Object.keys(E).flatMap(k => A[k].map(x => x.e)), ...A.FRIENDS.map(f => f.e), ...P, ...Object.values(UI)])] };
-}
-
+})();
 //# sourceURL=names.js
 </script><script>/* free.js */
 /* 자유 모험: 모험 섬 여섯 곳, 거기서만 나오는 물건 120개, 확률과 보장, 오늘의 부탁. 모두 새로 지은 내용입니다.
    names.js 다음, sets.js 앞에서 읽습니다. 물건은 모든 목록의 끝에만 더합니다. 저장된 값이 순서 번호이기 때문입니다. */
-{
+(function () {
     const A = window.Art, { star5, heart, petal, spark } = A;
     const F = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, C = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
     const S = (d, c, w = 3, e = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
@@ -1891,13 +1885,12 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     const top = (a, t) => [...a].sort((x, y) => hash(t + (x.id || x)) - hash(t + (y.id || y)));
     const asks = (day, fairies, words) => { const s = top(SPOTS, day), f = top(fairies, day + 'f'), w = top(words, day + 'w'); return Object.fromEntries([0, 1, 2].filter(i => w[i]).map(i => [s[i].id, { f: f[i % f.length], w: w[i] }])); };
     window.Free = { H: { F, C, S, E, box, two, cord, W, face, spark, star5, dots }, SPOTS, ALL, ODDS, WILD, JAR, DUP, GEMS, roll, wild, asks };
-}
-
+})();
 //# sourceURL=free.js
 </script><script>/* world.js */
 /* 자유 모험의 걸어 다니는 섬: 바닥 그림, 만질 수 있는 것, 밟으면 움직임이 생기는 곳, 영어 말. 모두 새로 그리고 지은 것입니다.
    섬 하나는 가로 1700, 세로 1150입니다. app.js의 걷기 부분이 이 값을 씁니다. */
-{
+(function () {
     const A = window.Art, { star5, petal, heart, spark } = A, W = 1700, H = 1150;
     const p = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, c = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`, el = (x, y, a, b, f, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
     const s = (d, k, w = 6, e = '') => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
@@ -1969,12 +1962,11 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     const key = t => 'k-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const C = window.Cards, FINDS = ['w', 'c', 's', 'n', 'm'], canFind = x => FINDS.includes(x[0]), find = x => { const t = C.en(x); return `Find ${x[0] === 'w' ? 'the ' + t : /^an? /.test(t) ? t.replace(/^an? /, 'the ') : t}!`; };
     window.World = { W, H, T, Z, G, ground, slots, SAY, key, canFind, find, all: () => [...new Set([...Object.values(SAY), ...Object.values(T).map(t => t[0]), ...C.ALL.filter(canFind).map(find)])] };
-}
-
+})();
 //# sourceURL=world.js
 </script><script>/* sets.js */
 /* 아이템 등급, 특별 소개, 세트. 모두 새로 지은 내용입니다. */
-{
+(function () {
     const A = window.Art, C = window.Cards;
     const LISTS = { c: A.COLORS, p: A.PATTERNS, h: A.HATS, i: A.ITEMS, w: A.BACKS, n: A.NECKS, s: A.SHOES, b: A.BGS, wall: A.WALLS, floor: A.FLOORS, furn: A.FURN };
     // 등급 0 노멀, 1 레어, 2 유니크, 3 레전드. 모으는 데 드는 공부의 양으로 정합니다.
@@ -2141,13 +2133,12 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
     const key = t => 'j-' + t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
     const inSet = s => `It is part of ${s.tag}!`, made = s => `You made ${s.tag}!`;
     window.Sets = { RANKS, LISTS, SETS, key, inSet, made, all: () => [...new Set([...RANKS.slice(2).map(r => r[0] + '!'), ...Object.values(LISTS).flat().filter(x => x.say).map(x => x.say[0]), ...SETS.flatMap(s => [s.en, inSet(s), made(s)])])] };
-}
-
+})();
 //# sourceURL=sets.js
 </script><script>/* shop.js */
 /* 보석 상점에서만 파는 아이템과 가격. 모두 새로 그린 그림입니다.
    저장된 번호가 밀리지 않게, 나중에 아이템을 더할 때는 이 파일의 맨 끝에만 더합니다(모험 아이템도 마찬가지). */
-{
+(function () {
     const A = window.Art, { F, C, S, E, box, two, cord, W, face, spark, star5, dots } = window.Free.H;
     const wheel = (n, f) => [...Array(n)].map((_, i) => f(i * 360 / n, i)).join('');
     const I = [
@@ -2263,14 +2254,13 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
             LISTS[k].forEach((x, i) => { if (x.drop || x.from || x.ch || !x.need)
                 return; x.bid = k === 'furn' ? 'furn-' + x.id : `${k}-${i}`; x.price = PRICE[x.r]; x.bk = k; x.bv = i; ALL[x.bid] = x; }); return ALL; } };
     window.Shop.index();
-}
-
+})();
 //# sourceURL=shop.js
 </script><script>/* story.js */
 /* 이야기: 우리말에 쉬운 영어 단어를 섞은 새 글입니다. 모두 직접 지은 이야기입니다.
    한 쪽은 [등장인물, 글]. 등장인물은 '누구/표정/움직임', 글 안의 {word}는 영어 단어, «B:…»는 그 인물의 말입니다.
    장마다 순서는 시작 셋, 가운데, 끝, 두 번째 이야기 둘, 세 번째 이야기 둘입니다. 글을 바꾸면 story-*.json 음성도 다시 만들어야 합니다. */
-{
+(function () {
     const WHO = { D: 'c-danbi', H: 'c-haram', B: 'c-bogeul', G: 'c-pogeun', N: 'p-boni' };
     const T = [
         [['B//sway', '반짝섬에는 주전자 모자를 쓴 보글 마녀가 살아요. {magic}을 잘 부리지만 뭐든지 깜박깜박 잊어버려요.'], ['B/wow/shake', '어느 날 모자가 간질간질… 에취! {big} 재채기에 섬의 {name tag}가 몽땅 날아갔어요.'], ['p-dasom/sad/shake D//run', '«P:{cake} 이름이 생각 안 나!» 다솜 공주는 {sad}해요. 용사 단비가 {run}해서 왔어요.'],
@@ -2368,15 +2358,14 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
         return out;
     }
     window.Story = { CH: T.map(c => c.map(page)), CHEER: CHEER.map(page), MORE, parts, plain: t => t.replace(/«\w:/g, '“').replace(/»/g, '”').replace(/[{}]/g, ''), words: t => [...new Set([...t.matchAll(/\{([^}]+)\}/g)].map(m => m[1]))] };
-}
-
+})();
 //# sourceURL=story.js
 </script><script>/* lore.js */
 var _a;
 /* 모험에서 발견하는 보물의 이야기. 글은 모두 새로 썼습니다.
    o가 있으면 실제로 전해 오는 전설이고, 없으면 이 앱에서 지은 이야기입니다. q는 이야기에 나온 영어로 내는 문제입니다.
    글을 바꾸면 lore-*.json 음성도 다시 만들어야 합니다(english-quiz-tools/lore.js). */
-{
+(function () {
     const W = 'https://en.wikipedia.org/wiki/', E = 'https://encykorea.aks.ac.kr/Article/';
     const more = { king: '왕', sword: '검', gold: '황금', horse: '말', river: '강', bridge: '다리', snow: '눈', light: '빛', yes: '네, 맞아요', no: '아니요' };
     const T = {
@@ -2502,14 +2491,13 @@ var _a;
     Object.assign(S.MORE, more);
     const gloss = w => C.KO[w] || S.MORE[w] || by[flat(w)] || '';
     window.Lore = { L, gloss, flat };
-}
-
+})();
 //# sourceURL=lore.js
 </script><script>/* meet.js */
 /* 친구 소개: 챕터를 끝내고 처음 만난 친구가 어떤 친구인지 짧은 장면으로 보여 줍니다. 모두 직접 지은 이야기입니다.
    b 배경(장 번호, 0부터), o 떠다니는 그림(단어), t 쪽마다 [표정/움직임, 글], s [영어 한마디, 우리말].
    주인공은 세 쪽, 요정은 두 쪽. 글을 바꾸면 meet.json 음성도 다시 만들어야 합니다(english-quiz-tools/meetchk.js, gs.py, pack10.py). */
-{
+(function () {
     const M = {
         'p-dasom': { b: 0, o: ['cake', 'cookie', 'egg'], t: [['/sway', '옛날 반짝섬에 아무도 웃지 않는 추운 겨울이 왔어요. 빵 굽는 성의 어린 공주가 오븐에 불을 켰지요.'], ['wow/hop', '공주는 밤새 반죽을 조물조물. 그러자 반죽이 {cloud}처럼 둥실 떠올랐어요!'], ['laugh/hop', '따끈한 {cake} 냄새에 온 섬이 {happy}해졌어요. 그날부터 모두 공주를 빵의 공주라고 불러요.']], s: ['I can bake a cloud!', '나는 구름을 구울 수 있어!'] },
         'p-gaon': { b: 1, o: ['bell', 'bird', 'tree'], t: [['/sway', '방울 숲에는 사람이 알아듣지 못하는 말이 있어요. 바로 동물들의 말이에요.'], ['wow/hop', '길 잃은 아기 {bear}를 만난 날, 가온 공주가 할머니의 {bell}을 딸랑 흔들었어요. 그러자 곰의 말이 들렸어요!'], ['laugh/hop', '공주는 밤새 걸어 아기 곰을 집에 데려다주었어요. 이제 숲속 동물은 모두 공주의 {friend}예요.']], s: ['I can talk to the bears!', '나는 곰과 이야기할 수 있어!'] },
@@ -2560,14 +2548,13 @@ var _a;
         ],
         s: ["Let's play in the snow!", '우리 같이 눈밭에서 놀자!'] };
     window.Meet = { M };
-}
-
+})();
 //# sourceURL=meet.js
 </script><script>/* guest.js */
 /* 전설의 손님: 장마다 한 명씩 찾아오는 위인과 옛이야기의 주인공. 글과 그림은 모두 새로 만들었습니다.
    t의 첫 글자 F는 진짜 있었던 일, L은 전해 오는 이야기입니다. s는 영어 한마디와 뜻, w는 그 말에 나온 낱말(그림 문제의 답), x는 다른 그림입니다.
    src는 사실을 확인한 자료입니다. 글을 바꾸면 guest-*.json 음성도 다시 만들어야 합니다(english-quiz-tools/guesttxt.js). */
-{
+(function () {
     const A = window.Art, { S, F, C, P, BANG } = A.parts, { star5, petal, spark } = A, E = 'https://encykorea.aks.ac.kr/Article/';
     const cap = (c, b = 52) => F(`M33 42Q30 13 60 13t27 29v${b - 42}H33z`, c);
     const samo = (c = '#2f2b3d', l = '#4a4560') => `<ellipse cx="29" cy="20" rx="10" ry="4" fill="${c}" transform="rotate(8 29 20)"/><ellipse cx="91" cy="20" rx="10" ry="4" fill="${c}" transform="rotate(-8 91 20)"/>` + F('M37 27Q35 12 45 11 46-3 60-3t15 14q10 1 8 16-23-9-46 0z', c) + S('M39 22q21-8 42 0', l, 2);
@@ -2678,13 +2665,12 @@ var _a;
     const svg = (id, locked) => { const g = G.find(x => x.id === id); return `<svg class="fr${locked ? ' locked' : ''}" viewBox="-2 -2 124 130" role="img" aria-label="${locked ? '아직 만나지 못한 손님' : g.name}"><ellipse class="shw" cx="60" cy="122" rx="37" ry="5.500" fill="#1d2b45" opacity=".24"/><g class="bd">${g.draw()}</g></svg>`; };
     Object.assign(window.Story.MORE, { queen: '여왕' });
     window.Guest = { G, svg, tag: { F: '진짜 있었던 일', L: '전해 오는 이야기' } };
-}
-
+})();
 //# sourceURL=guest.js
 </script><script>/* scene.js */
 /* 이야기 배경 16곳, 자유 모험 섬 6곳과 뜻 그림. 모두 이 파일에서 직접 그린 SVG입니다.
    가로 1200, 세로 800이고 휴대폰 세로 화면에서는 가운데 400쯤만 보이므로 중요한 것은 x 400~800에 둡니다. */
-{
+(function () {
     const { friendSVG, star5, heart, petal, spark, PICS, ln } = window.Art;
     const p = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, c = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`, r = (x, y, w, h, f, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;
     const s = (d, k, w = 6, e = '') => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
@@ -2804,13 +2790,12 @@ var _a;
     EX['name tag'] = EX.name;
     const word = w => EX[w] ? EX[w]() : box(window.Cards.thing(w));
     window.Scene = { scene, front, word, fx: i => SC[i].f, EX };
-}
-
+})();
 //# sourceURL=scene.js
 </script><script>/* parent.js */
 // 부모용 학습 기록 화면. ParentView.mount(el, { sessions })
 // sessions: db "sessions" 컬렉션 문서들의 data() 배열(v1). 데이터가 바뀌면 같은 el로 다시 부른다.
-{
+(function () {
     const valid = s => !!s && /^\d{4}-\d\d-\d\d$/.test(s.day) && Array.isArray(s.answers);
     const CSS = `.pv{--bg:light-dark(#fff,#11162a);--ink:light-dark(#171a2b,#f3f1e6);--soft:light-dark(#565b70,#b3b8cc);--line:light-dark(#dcdfe8,#333c5c);--sun:light-dark(#ffd84a,#1c2340);--sunink:light-dark(#3f3710,#c9cde0);--ok:light-dark(#2456d6,#4f86ee);--no:light-dark(#e0431f,#e8663c);--pick:light-dark(#fff3b8,#2b3560)}
 .pv *{box-sizing:border-box;min-width:0}
@@ -3033,12 +3018,11 @@ var _a;
             v.update(sessions, cards);
             return v;
         } };
-}
-
+})();
 //# sourceURL=parent.js
 </script><script>/* land.js */
 /* 지도의 섬 16곳과 첫 화면 바다 풍경. 모두 새로 그린 SVG입니다. 섬 그림은 200x200, 땅 윗면 가운데는 (100,152)입니다. */
-{
+(function () {
     const p = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, c = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`, r = (x, y, w, h, f, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;
     const s = (d, k, w = 4, e = '') => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
     const { star5, petal, heart } = window.Art;
@@ -3080,13 +3064,12 @@ var _a;
     const boat = `<i class="hboat"><svg viewBox="0 0 90 80" aria-hidden="true">${s('M44 54V8', '#8a5a34', 3)}${p('M47 8l30 40H47z', '#ff9fbb')}${p('M41 16L16 48h25z', '#ffe08f')}${p('M8 54h74q-8 20-24 20H32Q14 74 8 54z', '#fff')}${p('M14 64q4 10 18 10h26q12 0 20-10z', '#e8a0b8')}${p('M44 8l14-5v9z', '#ef5f6f')}</svg></i>`;
     const whale = `<i class="hwhale"><svg viewBox="0 0 120 80" aria-hidden="true">${s('M48 20V8M48 8q-10-10-16 2M48 8q10-10 16 2', '#fff', 4)}${p('M8 54q4-32 42-32 34 0 44 28 8-2 10-14-12-4-10-16 12 0 16 10 6-8 12-4 0 14-12 18-4 22-28 22H34Q10 66 8 54z', '#5f8fd8')}${p('M10 56q24 8 62 8-14 6-38 4-20 0-24-12z', '#dff0ff')}${c(28, 46, 3.4, '#1d2b45')}${s('M18 54q5 4 10 1', '#1d2b45', 2.4)}${c(36, 52, 4, '#ffb3cf')}</svg></i>`;
     window.Land = { isle, home: sky + castle + sea + boat + whale };
-}
-
+})();
 //# sourceURL=land.js
 </script><script>/* app.js */
 var _a, _b;
 /* 반짝섬 영어 놀이: 문제 진행, 소리, 보상, 기록 저장 */
-{
+(function () {
     const $ = id => document.getElementById(id);
     const { FRIENDS, friendSVG, COLORS, HATS, ITEMS, PATTERNS, SHOES, BACKS, NECKS, BGS, GIFTS, FURN, WALLS, FLOORS, spark } = window.Art;
     const { KO, en, ko, pic, near, tier, slug, CHAPTERS, ALL, nouns, thing } = window.Cards;
@@ -6543,7 +6526,7 @@ var _a, _b;
     // 오래된 브라우저에서는 준비 신호가 오지 않기도 합니다. 1.5초를 기다리고 그냥 시작합니다.
     let up = false;
     const go1 = d => { var _a, _b; if (up)
-        return; up = true; window.__up = 1; (_a = window.__bad) === null || _a === void 0 ? void 0 : _a.remove(); (_b = $('wait0')) === null || _b === void 0 ? void 0 : _b.remove(); boot(d); };
+        return; up = true; window.__up = 1; (_a = window.__bad) === null || _a === void 0 ? void 0 : _a.remove(); (_b = $('wait0')) === null || _b === void 0 ? void 0 : _b.remove(); try { boot(d); } catch (e) { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:96px;z-index:9999;background:#fff;color:#1d2b45;border-radius:16px;padding:12px 16px;font:700 16px/1.5 sans-serif;word-break:break-all'; b.textContent = '앱을 시작하지 못했어요. 이 화면을 사진으로 보내 주세요. (' + window.__ver + ') ' + e + ' ' + (e && e.line || ''); document.body.appendChild(b); throw e; } };
     try {
         (hot === null || hot === void 0 ? void 0 : hot.ready) ? hot.ready(go1) : go1(hot === null || hot === void 0 ? void 0 : hot.data);
     }
@@ -6551,8 +6534,7 @@ var _a, _b;
         go1();
     }
     setTimeout(() => go1(), 1500);
-}
-
+})();
 //# sourceURL=app.js
 </script>
 </body></html>
