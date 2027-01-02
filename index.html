@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 09:53"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 10:18"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -707,7 +707,25 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 .again,.sh,.ew,#se,#dsE,#rgS,#dSw button,#dMix,#dReset,#dg3{position:relative}
 .again::after,.sh::after,.ew::after,#se::after,#dsE::after,#rgS::after,#dSw button::after,#dMix::after,#dReset::after,#dg3::after{content:"";position:absolute;inset:-6px -3px;border-radius:inherit}
 #parts button,#dTabs button,#rTabs button,.tabs button{min-height:44px;min-width:44px}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 09:53)</div>
+/* ========== 숨은 주인공: 위기, 등장, 얼음 다리, 퇴장 ========== */
+.wx.storm{background:linear-gradient(#232a55d9,#3c4a7a99 60%,#3c4a7a33)}.wx.storm i{position:absolute;left:0;height:5px;border-radius:4px;background:linear-gradient(90deg,#fff0,#fff)}.wx.storm i{animation:wstorm 1.7s linear infinite}@keyframes wstorm{from{transform:translateX(-40vw)}to{transform:translateX(120vw)}}
+.ch.fall .mv{animation:fall 2.4s ease-in-out infinite alternate}@keyframes fall{from{transform:translateY(-16%) rotate(-13deg)}to{transform:translateY(-2%) rotate(15deg)}}.ch.fall:nth-child(2) .mv{animation-delay:-1.1s}
+#sg .hray,#sg .hring,#sg .hfl,#sg .ibr,#sg .left1{position:absolute;pointer-events:none;display:block}#sg .ch{z-index:1}
+.hray{left:50%;bottom:36%;width:150vmax;height:150vmax;margin:0 0 -75vmax -75vmax;background:repeating-conic-gradient(#ffffff8c 0 9deg,#fff0 9deg 22.500deg);-webkit-mask-image:radial-gradient(#000,transparent 46%);mask-image:radial-gradient(#000,transparent 46%);animation:hray 26s linear infinite,wxin .7s .5s ease-out backwards}@keyframes hray{to{transform:rotate(360deg)}}
+.hring{left:50%;bottom:0;width:calc(var(--cqh)*60);height:calc(var(--cqh)*18);margin-left:calc(var(--cqh)*-30);border-radius:50%;border:6px solid #e6f7ff;animation:hring 1.1s .55s ease-out both}@keyframes hring{from{transform:scale(.1);opacity:1}to{transform:scale(2.2);opacity:0}}
+.hfl{left:50%;bottom:40%;width:34px;height:34px;margin:-17px;animation:hfl 1.5s .5s cubic-bezier(.1,.7,.3,1) both}@keyframes hfl{from{transform:rotate(var(--a)) translateY(0) scale(.2);opacity:0}30%{opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--cqh)*-34)) scale(1.1);opacity:0}}
+.ch.hero{animation:hero .95s cubic-bezier(.2,.9,.3,1.15) backwards!important}@keyframes hero{from{transform:translateY(-130%) scale(.55) rotate(-10deg);opacity:0}60%{opacity:1}}.ch.hero{width:min(calc(var(--cqw)*74),calc(var(--cqh)*158),470px)!important}#ss[data-x=storm] #sg .ch{margin-bottom:calc(var(--cqh)*26)}.ch.hero .mv{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 5px #bfe6ff);animation:sway 3.4s 1s ease-in-out infinite}
+#sg .ibr{left:-4%;right:-4%;bottom:calc(var(--cqh)*6);animation:ibr 1s ease-out backwards}.ibr svg{display:block;width:100%;height:auto;overflow:visible}@keyframes ibr{from{clip-path:inset(-40% 100% -40% 0);opacity:.3}to{clip-path:inset(-40% 0 -40% 0)}}#ss[data-x=bridge] #sg .ch{margin-bottom:calc(calc(var(--cqh)*5) + calc(var(--cqw)*11))}#ss[data-x=bridge] #sg .ch:nth-child(2){margin-bottom:calc(calc(var(--cqh)*5) + calc(var(--cqw)*15));width:min(calc(var(--cqw)*46),calc(var(--cqh)*104),380px)}
+.ch.leave{animation:leave 2.6s 3.6s cubic-bezier(.5,0,.8,.5) forwards}@keyframes leave{0%{transform:none}14%{transform:translateY(4%) scale(1.04,.95)}100%{transform:translate(calc(var(--cqw)*60),-150%) scale(.35) rotate(16deg);opacity:0}}.ch.leave .mv{filter:drop-shadow(0 0 9px #fff)}
+.left1{right:24%;bottom:12%;width:46px;height:46px;animation:left1 4s 6s ease-in-out infinite both}@keyframes left1{0%{transform:translateY(-20px) rotate(0);opacity:0}20%,80%{opacity:1}100%{transform:translateY(14px) rotate(120deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hray,.hring,.hfl,.wx.storm i,.ch.fall .mv{animation:none}.hring,.hfl{opacity:0}.ch.leave{animation-duration:.01s}}
+/* 휴대폰 세로: 모험 섬 그림을 크게, 부탁 풍선은 섬 옆에. 방 탭은 한 줄에 */
+@media(max-width:600px) and (orientation:portrait){#advM{display:none}#isl2{gap:10px 4px;padding-top:4px}.ai .land{flex:0 1 auto;width:min(36vw,20vh);margin:0 auto}.ai>em{margin-top:12px;padding:3px 9px}
+.ai:has(.rq) .land{margin-left:4px;margin-right:auto}
+.ai.hs18 .land{margin-left:4px;margin-right:auto}.ai:has(.rq)>b{margin-left:4px;align-self:flex-start;left:calc(min(36vw,20vh)/2);transform:translateX(-50%);position:relative}.ai:has(.rq)>em{margin-left:4px;align-self:flex-start;left:calc(min(36vw,20vh)/2);transform:translateX(-50%);position:relative}.ai.hs18>b,.ai.hs18>em{margin-left:4px;align-self:flex-start;left:calc(min(36vw,20vh)/2);transform:translateX(-50%);position:relative}
+.rq{top:8%;right:0;transform:none;flex-direction:column;padding:4px 5px;gap:0;border-radius:20px}.ai .fy{width:40px;height:40px}.ai .wd1{width:34px;height:34px}
+#rTabs{flex-wrap:nowrap;gap:4px}#rTabs button{min-width:0;padding:3px 8px;font-size:15px;flex:1 1 auto;white-space:nowrap}}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 10:18)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -749,7 +767,7 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 <dialog id="dc" aria-labelledby="dcT"><div id="dcF" class="live"></div><h2 id="dcT">이어서 풀까?</h2><p id="dcP"></p><div class="row"><button class="big" id="dcGo" autofocus>이어서 풀기</button><button class="big alt" id="dcRe">이야기부터 다시 보기</button></div><button class="re0" id="dcX">닫기</button></dialog>
 <dialog id="dr" aria-labelledby="drT"><div id="drF" class="live"></div><h2 id="drT">벌써 절반 왔어!</h2><p>쉬었다 해도 여기서부터 이어 할 수 있어.</p><div class="row"><button class="big" id="drGo" autofocus>더 할래!</button><button class="big alt" id="drX">쉬었다 할래</button></div></dialog>
 <dialog id="dg"><form id="gate"><h2>어른만 들어갈 수 있어요</h2><p class="jua" style="font-size:30px"><label for="ans" id="mul"></label></p><input id="ans" inputmode="numeric" autocomplete="off" maxlength="3"><p id="gmsg" role="status"></p><div class="row"><button class="big" type="submit">확인</button><button class="big alt" type="button" id="gx">닫기</button></div></form></dialog>
-<script>window.__dlg&&__dlg();window.__old&&__old([["#ss",".wb:nth-child(3)","hs0"],["#endS",".adv1","hs1"],[".sw.need","em","hs2"],["#foot","#go","hs3"],["#clue",".qt","hs4"],["#quiz",".qt","hs5"],[".opt.p",".many","hs6"],["#wqL",".cnt","hs7"],["#clue",".cnt","hs8"],["#ask",".cnt","hs9"],["#grid button",".locked","hs10"],["#end",".one","hs11"],["#dress .two","#dMsg.lng:not(.shut)","hs12"],["#room .ownr",".own[hidden]","hs13"],["#room .ms",".own[hidden]","hs14"],["#rSw .sw.need","em","hs15"],["#mtO.o1","i:nth-child(9)","hs16"],["#mt.gst #mtB",".pk4","hs17"]])</script><script>/* voice.js */
+<script>window.__dlg&&__dlg();window.__old&&__old([["#ss",".wb:nth-child(3)","hs0"],["#endS",".adv1","hs1"],[".sw.need","em","hs2"],["#foot","#go","hs3"],["#clue",".qt","hs4"],["#quiz",".qt","hs5"],[".opt.p",".many","hs6"],["#wqL",".cnt","hs7"],["#clue",".cnt","hs8"],["#ask",".cnt","hs9"],["#grid button",".locked","hs10"],["#end",".one","hs11"],["#dress .two","#dMsg.lng:not(.shut)","hs12"],["#room .ownr",".own[hidden]","hs13"],["#room .ms",".own[hidden]","hs14"],["#rSw .sw.need","em","hs15"],["#mtO.o1","i:nth-child(9)","hs16"],["#mt.gst #mtB",".pk4","hs17"],[".ai",".rq","hs18"]])</script><script>/* voice.js */
 /* 음성 파일을 받지 못할 때 기기 목소리로 읽을 글 (english-quiz-tools/saytext.py가 만듭니다) */
 window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order.", "q-pop": "Pop the bubble!", "q-read": "Find the right words.", "q-same": "Same, or different?", "q-spell": "Spell the word.", "w1": "The witch has a riddle!", "i-a-bird-s-nest": "a bird's nest", "i-a-chef-s-hat": "a chef's hat", "i-a-merry-go-round": "a merry-go-round", "i-let-s-go-again": "Let's go again!", "i-mun-ik-jeom": "Mun Ik-jeom", "i-admiral-yi-sun-sin": "Admiral Yi Sun-sin", "i-kim-man-deok": "Kim Man-deok", "i-jang-yeong-sil": "Jang Yeong-sil", "j-all-aboard-next-stop-dreamland": "All aboard! Next stop, dreamland.", "j-all-aboard-this-boat-sails-on-the-sky": "All aboard! This boat sails on the sky.", "j-all-aboard-your-toys-can-ride-too": "All aboard! Your toys can ride too.", "j-boom-boom-ding-let-s-play-a-song": "Boom, boom, ding! Let's play a song.", "j-boom-boom-everyone-starts-to-dance": "Boom, boom! Everyone starts to dance.", "j-by-car-by-boat-by-train-where-will-you-go": "By car, by boat, by train! Where will you go?", "j-can-you-hear-it-the-music-is-everywhere": "Can you hear it? The music is everywhere.", "j-careful-this-hat-looks-yummy": "Careful! This hat looks yummy.", "j-choo-choo-the-night-train-goes-by": "Choo, choo! The night train goes by.", "j-close-your-eyes-the-dragon-is-sleeping-too": "Close your eyes. The dragon is sleeping too.", "j-come-inside-it-is-warm-in-the-tent": "Come inside! It is warm in the tent.", "j-ding-ding-here-comes-a-good-friend": "Ding, ding! Here comes a good friend.", "j-ding-dong-it-tells-very-old-stories": "Ding, dong! It tells very old stories.", "j-do-not-eat-the-wall-it-is-only-a-picture": "Do not eat the wall! It is only a picture.", "j-draw-a-picture-it-is-your-very-own": "Draw a picture. It is your very own!", "j-drip-drop-the-frog-loves-the-rain": "Drip, drop! The frog loves the rain.", "j-drip-drop-your-dress-is-playing-in-the-rain": "Drip, drop! Your dress is playing in the rain.", "j-fly-and-a-rainbow-follows-you": "Fly, and a rainbow follows you!", "j-fresh-and-yummy-good-morning-market": "Fresh and yummy! Good morning, market.", "j-good-morning-breakfast-is-ready": "Good morning! Breakfast is ready.", "j-green-light-the-dream-train-can-go": "Green light! The dream train can go.", "j-hold-on-tight-up-up-and-away": "Hold on tight! Up, up, and away!", "j-hold-on-we-are-riding-on-a-rainbow": "Hold on! We are riding on a rainbow.", "j-hooray-let-s-have-a-party": "Hooray! Let's have a party!", "j-hop-hop-hop-spring-is-here": "Hop, hop, hop! Spring is here.", "j-hop-on-a-button-tap-tap-tap": "Hop on a button! Tap, tap, tap.", "j-hop-on-we-can-gallop-over-the-clouds": "Hop on! We can gallop over the clouds.", "j-hush-the-fireflies-are-lighting-the-way": "Hush! The fireflies are lighting the way.", "j-it-is-cold-outside-but-you-are-warm": "It is cold outside, but you are warm.", "j-it-is-part-of-bear-s-picnic-set": "It is part of Bear's Picnic set!", "j-it-is-part-of-let-s-go-set": "It is part of Let's Go set!", "j-it-is-soft-warm-and-smells-like-bread": "It is soft, warm, and smells like bread.", "j-it-is-time-for-bed-sweet-dreams": "It is time for bed. Sweet dreams!", "j-jump-high-you-are-playing-on-the-moon": "Jump high! You are playing on the moon.", "j-listen-the-leaves-are-whispering": "Listen! The leaves are whispering.", "j-look-inside-you-have-a-letter": "Look inside! You have a letter.", "j-look-up-the-stars-are-shining-for-you": "Look up! The stars are shining for you.", "j-make-a-wish-happy-birthday": "Make a wish! Happy birthday!", "j-make-a-wish-the-stars-are-flying-by": "Make a wish! The stars are flying by.", "j-meow-what-a-cute-little-cat": "Meow! What a cute little cat!", "j-mix-mix-mix-the-cake-is-ready": "Mix, mix, mix! The cake is ready.", "j-one-two-three-the-magic-begins": "One, two, three! The magic begins.", "j-open-the-curtain-the-show-begins": "Open the curtain. The show begins!", "j-pop-pop-the-bubbles-never-end": "Pop, pop! The bubbles never end.", "j-pull-one-up-it-is-a-carrot": "Pull one up! It is a carrot.", "j-ready-set-go-slide-down-the-rainbow": "Ready, set, go! Slide down the rainbow.", "j-red-yellow-green-and-blue-what-a-bright-rainbow": "Red, yellow, green, and blue! What a bright rainbow!", "j-red-yellow-yummy-fruit-is-good-for-you": "Red, yellow, yummy! Fruit is good for you.", "j-ribbit-quack-splash-the-pond-is-busy": "Ribbit, quack, splash! The pond is busy.", "j-round-and-round-pick-your-horse": "Round and round! Pick your horse.", "j-say-hello-this-little-fish-can-talk": "Say hello! This little fish can talk.", "j-shake-it-and-the-animals-will-come": "Shake it, and the animals will come.", "j-shake-shake-sweet-colors-everywhere": "Shake, shake! Sweet colors everywhere.", "j-shh-an-ice-flower-is-opening": "Shh! An ice flower is opening.", "j-shh-the-forest-is-waking-up": "Shh! The forest is waking up.", "j-sit-down-and-open-a-book-a-story-is-waiting": "Sit down and open a book. A story is waiting.", "j-so-many-stars-can-you-count-them-all": "So many stars! Can you count them all?", "j-splash-this-whale-loves-to-say-hello": "Splash! This whale loves to say hello.", "j-splash-you-can-swim-with-the-fish": "Splash! You can swim with the fish.", "j-splash-your-floor-is-a-little-sea": "Splash! Your floor is a little sea.", "j-the-bear-has-cake-do-you-want-some": "The bear has cake. Do you want some?", "j-the-lights-are-on-it-is-your-turn": "The lights are on. It is your turn!", "j-the-show-is-starting-clap-your-hands": "The show is starting. Clap your hands!", "j-the-sun-is-warm-and-the-flowers-are-growing": "The sun is warm, and the flowers are growing.", "j-the-sun-says-see-you-tomorrow": "The sun says, see you tomorrow!", "j-three-two-one-blast-off": "Three, two, one, blast off!", "j-three-two-one-where-shall-we-go": "Three, two, one! Where shall we go?", "j-tick-tock-the-clock-is-happy-again": "Tick, tock! The clock is happy again.", "j-tick-tock-time-is-on-your-side": "Tick, tock! Time is on your side.", "j-ting-these-wings-ring-like-glass-bells": "Ting! These wings ring like glass bells.", "j-walk-softly-you-are-on-a-cloud": "Walk softly. You are on a cloud!", "j-warm-bread-for-everyone-come-and-eat": "Warm bread for everyone! Come and eat.", "j-wave-it-and-color-fills-the-sky": "Wave it, and color fills the sky.", "j-whoosh-the-wind-is-painting": "Whoosh! The wind is painting.", "j-wiggle-wiggle-the-hill-is-dancing": "Wiggle, wiggle! The hill is dancing.", "j-you-have-a-big-warm-heart": "You have a big, warm heart.", "j-you-made-bear-s-picnic-set": "You made Bear's Picnic set!", "j-you-made-let-s-go-set": "You made Let's Go set!", "j-yum-everything-smells-so-sweet": "Yum! Everything smells so sweet.", "j-zap-but-it-only-tickles-a-little": "Zap! But it only tickles a little.", "j-let-s-take-the-train": "Let's take the train!", "j-a-cup-of-tea-please": "A cup of tea, please!", "~u-errand": "잘 듣고, 어떤 건지 찾아봐!", "~u-ask": "친구가 물어봐! 뭐라고 대답할까?", "~u-rest": "벌써 절반 왔어! 더 할까, 쉬었다 할까?", "~u-thanks": "찾아 줘서 고마워!", "~u-first": "첫소리가 같은 말은 뭘까?", "~u-ways": "위로도, 아래로도, 옆으로도 갈 수 있어!", "~u-new": "새 보물을 찾았어!", "~u-back": "풀던 문제가 남아 있어! 이어서 풀까, 이야기부터 다시 볼까?", "~u-hi": "반짝섬에 온 걸 환영해! 섬을 하나 골라 봐!", "~u-find": "이거 찾아 줄래?", "~u-jar": "별 항아리가 가득 찼어! 가장 반짝이는 보물이야!", "~u-turn": "이제 네 차례야! 큰 소리로 말해 봐!", "~u-same": "글자는 달라도, 같은 소리야!", "~u-walk": "가고 싶은 곳을 누르면, 공주님이 걸어가!", "~u-need": "문제를 더 풀면 가질 수 있어!", "~u-what": "이게 뭘까? 톡 눌러 봐!", "~u-room": "물건을 누르면, 옮기거나 치울 수 있어!", "~u-dup": "똑같은 보물이 보석으로 변했어!", "~u-hide": "어디에 숨었을까? 찾아봐!", "~u-rhyme": "끝소리가 비슷한 말은 뭘까?", "~u-open": "새 물건이 열렸어!", "~u-box": "선물 상자를 톡, 톡, 톡 눌러 봐!", "~u-lock": "앞 이야기를 먼저 끝내면 열려!", "~u-all3": "오늘 부탁을 모두 들어줬어! 정말 멋져!", "~u-tre": "보물 상자를 톡, 톡, 톡 눌러 봐!", "~u-map": "그림을 누르면, 보물이 있는 곳으로 갈 수 있어!", "~u-adv": "자유 모험이야! 가고 싶은 섬을 골라 봐!", "~u-boxq": "어느 상자를 열까? 잘 들어 봐!", "~u-trt": "이 그림은 영어로 뭘까?", "~u-tr1": "어디선가 반짝이는 소리가 나! 가까이 가 볼까?", "~u-trg": "정말 잘했어! 이제 이 보물은 네 거야!", "~u-trq": "이야기에 나온 영어야! 잘 듣고 찾아봐!", "~u-tr3": "세상에, 가장 반짝이는 보물이야! 전설을 들어 볼까?", "~u-trw": "괜찮아! 다시 듣고 해 보자!", "~u-tr2": "우아, 특별한 보물을 발견했어! 이야기를 들어 볼까?", "~u-trk": "보물은 여기서 기다리고 있을게!", "~u-gst": "전설의 손님이 찾아왔어!", "~u-gsq": "손님이 말한 건 어떤 그림일까?", "p1": "Great job!", "p2": "Well done!", "p3": "Wonderful!", "p4": "You did it!", "p5": "Super!", "q-letter": "Find the first letter.", "q-listen": "Listen and find!", "t1": "Try again!", "t2": "One more time!", "q-what": "What is it?", "q-see": "What do you see?", "q-many": "How many?", "q-where": "Where is it?", "q-where2": "Where are they?", "q-doing": "What is it doing?", "q-have": "What does it have?", "q-how": "How are you?", "q-can": "What can you do?", "q-like": "Do you like it?", "k-turn": "Your turn!", "k-say": "Say it!", "k-find": "Can you find it?", "k-pretty": "So pretty!", "k-like": "I like it!", "k-put": "Put it here!", "k-isred": "It is red.", "k-isblue": "It is blue.", "k-isyellow": "It is yellow." };
 
@@ -758,22 +776,26 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
 /* 그림: 오리지널 요정 친구 12명과 단어 그림 24개. 모두 이 파일에서 직접 그린 SVG입니다. */
 (function () {
     let uid = 0;
-    // 몸: 그림자색 위에 같은 모양을 왼쪽 위로 밀어 그려 입체감을 냅니다.
+    // 색 섞기(#rrggbb)
+    const mixh = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), y = p(b); return '#' + p(a).map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+    // 몸: 그림자색 위에 같은 모양을 왼쪽 위로 밀어 그리고, 왼쪽 위에서 오는 은은한 빛과 얇은 테두리로 둥글게 보이게 합니다.
     const body = (d, c, s, dx = -6, dy = -5) => {
         const id = 'b' + (++uid);
-        return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${s}"/><g clip-path="url(#${id})"><path d="${d}" fill="${c}" transform="translate(${dx} ${dy})"/></g>`;
+        return `<clipPath id="${id}"><path d="${d}"/></clipPath><radialGradient id="${id}g" cx=".34" cy=".24" r=".9"><stop stop-color="${mixh(c, '#ffffff', .42)}"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="${mixh(c, s, .55)}"/></radialGradient><path d="${d}" fill="${s}"/><g clip-path="url(#${id})"><path d="${d}" fill="url(#${id}g)" transform="translate(${dx} ${dy})"/></g><path d="${d}" fill="none" stroke="${mixh(s, '#3b2a3c', .22)}" stroke-width="1" stroke-linejoin="round" opacity=".55"/>`;
     };
+    // 요정 얼굴: 맑은 눈(아래쪽에 비친 빛, 큰 반짝임과 작은 반짝임), 얇은 입, 번지는 볼
+    const blush = (x, y, g) => { const id = 'k' + (++uid); return `<radialGradient id="${id}"><stop stop-color="#ff6f86" stop-opacity=".62"/><stop offset=".55" stop-color="#ff7f92" stop-opacity=".32"/><stop offset="1" stop-color="#ff7f92" stop-opacity="0"/></radialGradient><ellipse cx="${x - g - 7}" cy="${y + 8.600}" rx="7" ry="5" fill="url(#${id})"/><ellipse cx="${x + g + 7}" cy="${y + 8.600}" rx="7" ry="5" fill="url(#${id})"/>`; };
+    const gem = (x, y, k = 1, lash = 0) => `<g class="eye"><ellipse cx="${x}" cy="${y}" rx="${5.2 * k}" ry="${6.9 * k}" fill="#2a1f3d"/><path d="M${x - 3.900 * k} ${y + 2.200 * k}Q${x} ${y + 9.400 * k} ${x + 3.900 * k} ${y + 2.200 * k} ${x} ${y + 5 * k} ${x - 3.900 * k} ${y + 2.200 * k}z" fill="#9a8be0"/><circle cx="${x + 1.700 * k}" cy="${y - 2.500 * k}" r="${2.300 * k}" fill="#fff"/><circle cx="${x - 2 * k}" cy="${y + 2.100 * k}" r="${1.050 * k}" fill="#fff"/>` + (lash ? `<path d="M${x + lash * 4.600 * k} ${y - 3.700 * k}l${lash * 2.300}-1.700M${x + lash * 5.200 * k} ${y - 1 * k}l${lash * 2.400}-.700" stroke="#2a1f3d" stroke-width="1.100" stroke-linecap="round"/>` : '') + '</g>';
     const face = (x, y, g = 13, mouth = 'smile') => {
         var _a;
         if ((_a = window.Art) === null || _a === void 0 ? void 0 : _a.mood)
             return window.Art.felt(window.Art.mood, x, y, g);
-        const eye = ex => `<g class="eye"><ellipse cx="${ex}" cy="${y}" rx="4.6" ry="6" fill="#2b2440"/><circle cx="${ex + 1.6}" cy="${y - 2.2}" r="1.8" fill="#fff"/></g>`;
-        const m = {
-            smile: `<path d="M${x - 5} ${y + 8}q5 6 10 0" fill="none" stroke="#2b2440" stroke-width="2.4" stroke-linecap="round"/>`,
-            open: `<path d="M${x - 6} ${y + 7}h12q-1 9-6 9t-6-9z" fill="#a8324a"/><path d="M${x - 3} ${y + 13}q3-3 6 0-1 3-3 3t-3-3z" fill="#ff9aa5"/>`,
-            cat: `<path d="M${x - 6} ${y + 8}q3 4 6 0q3 4 6 0" fill="none" stroke="#2b2440" stroke-width="2.4" stroke-linecap="round"/>`
+        const ink = '#7a2f45', m = {
+            smile: `<path d="M${x - 4.600} ${y + 7.800}q4.600 5 9.200 0" fill="none" stroke="${ink}" stroke-width="1.700" stroke-linecap="round"/>`,
+            open: `<path d="M${x - 5.600} ${y + 7}q5.600 1.900 11.200 0-.8 8.600-5.600 8.600t-5.600-8.600z" fill="#a8324a"/><path d="M${x - 3} ${y + 13}q3-3 6 0-1 2.600-3 2.600t-3-2.600z" fill="#ff9aa5"/>`,
+            cat: `<path d="M${x - 5.400} ${y + 7.800}q2.700 3.800 5.400 0q2.700 3.800 5.400 0" fill="none" stroke="${ink}" stroke-width="1.700" stroke-linecap="round"/>`
         }[mouth];
-        return eye(x - g) + eye(x + g) + `<ellipse cx="${x - g - 7}" cy="${y + 9}" rx="5" ry="3.2" fill="#ff7f7f" opacity=".55"/><ellipse cx="${x + g + 7}" cy="${y + 9}" rx="5" ry="3.2" fill="#ff7f7f" opacity=".55"/><g class="mouth">` + m + '</g>';
+        return gem(x - g, y, 1, -1) + gem(x + g, y, 1, 1) + blush(x, y, g) + `<g class="mouth">${m}</g>`;
     };
     const feet = (c, x = 60, y = 117, g = 13) => `<ellipse cx="${x - g}" cy="${y}" rx="9" ry="6" fill="${c}"/><ellipse cx="${x + g}" cy="${y}" rx="9" ry="6" fill="${c}"/>`;
     const arms = (c, y, a = 20, b = 100) => `<path d="M${a + 8} ${y}q-12 2-14 13" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path class="wave" d="M${b - 8} ${y}q12-2 14-14" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
@@ -813,15 +835,15 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         const f = FRIENDS.find(x => x.id === id);
         return `<svg class="fr${locked ? ' locked' : ''}" viewBox="-2 -2 124 130" role="img" aria-label="${locked ? '아직 만나지 못한 친구' : f.name}"><ellipse class="shw" cx="60" cy="122" rx="37" ry="5.500" fill="#1d2b45" opacity=".24"/><g class="bd">${f.draw(look)}</g></svg>`;
     };
-    const dot = (x, y, r = 3.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2440"/>`;
+    const dot = (x, y, r = 3.6) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.14}" fill="#2a1f3d"/>` + (r > 3 ? `<path d="M${x - r * .7} ${y + r * .34}Q${x} ${y + r * 1.5} ${x + r * .7} ${y + r * .34} ${x} ${y + r * .8} ${x - r * .7} ${y + r * .34}z" fill="#8f80c8"/><circle cx="${x + r * .32}" cy="${y - r * .38}" r="${r * .38}" fill="#fff"/><circle cx="${x - r * .36}" cy="${y + r * .3}" r="${r * .17}" fill="#fff"/>` : '');
     const ln = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
     const PICS = {
-        cat: () => body('M14 14q2-4 6-1l18 13q12-3 24 0l18-13q4-3 6 1 4 20 2 34 2 38-38 40-40-2-38-40-2-14 2-34z', '#f6a84b', '#dd8429') + '<path d="M21 22l10 8-9 8zM79 22l-10 8 9 8z" fill="#ffd3c2"/>' + ln('M50 28v10M41 30v6M59 30v6', '#b9651b', 4) + dot(35, 52, 5) + dot(65, 52, 5) + '<path d="M45 62h10l-5 6z" fill="#d9546a"/>' + ln('M50 68q-5 8-11 3M50 68q5 8 11 3', '#2b2440') + ln('M8 58l16 3M8 70l16-2M92 58l-16 3M92 70l-16-2', '#7c4c24', 2.4),
-        dog: () => body('M50 16q32 0 33 34 0 38-33 38T17 50q1-34 33-34z', '#e9c79c', '#cfa271') + '<path d="M26 20Q6 20 6 48q0 20 10 20 12 0 14-26 2-14-4-22zM74 20q20 0 20 28 0 20-10 20-12 0-14-26-2-14 4-22z" fill="#8a5a34"/><ellipse cx="50" cy="68" rx="19" ry="15" fill="#fff4e4"/><ellipse cx="50" cy="59" rx="8" ry="6" fill="#2b2440"/>' + dot(37, 45, 5) + dot(63, 45, 5) + '<path d="M44 74h12v8q0 7-6 7t-6-7z" fill="#f0708a"/>' + ln('M50 64v8M40 72q5 5 10 0 5 5 10 0', '#2b2440'),
+        cat: () => body('M14 14q2-4 6-1l18 13q12-3 24 0l18-13q4-3 6 1 4 20 2 34 2 38-38 40-40-2-38-40-2-14 2-34z', '#f6a84b', '#dd8429') + '<path d="M21 22l10 8-9 8zM79 22l-10 8 9 8z" fill="#ffd3c2"/>' + ln('M50 28v10M41 30v6M59 30v6', '#b9651b', 4) + dot(35, 52, 5) + dot(65, 52, 5) + '<path d="M45 62h10l-5 6z" fill="#d9546a"/>' + ln('M50 68q-5 8-11 3M50 68q5 8 11 3', '#2b2440') + ln('M8 58l16 3M8 70l16-2M92 58l-16 3M92 70l-16-2', '#7c4c24', 2.4) + blush(50, 57, 20),
+        dog: () => body('M50 16q32 0 33 34 0 38-33 38T17 50q1-34 33-34z', '#e9c79c', '#cfa271') + '<path d="M26 20Q6 20 6 48q0 20 10 20 12 0 14-26 2-14-4-22zM74 20q20 0 20 28 0 20-10 20-12 0-14-26-2-14 4-22z" fill="#8a5a34"/><ellipse cx="50" cy="68" rx="19" ry="15" fill="#fff4e4"/><ellipse cx="50" cy="59" rx="8" ry="6" fill="#2b2440"/>' + dot(37, 45, 5) + dot(63, 45, 5) + '<path d="M44 74h12v8q0 7-6 7t-6-7z" fill="#f0708a"/>' + ln('M50 64v8M40 72q5 5 10 0 5 5 10 0', '#2b2440') + blush(50, 55, 18),
         bird: () => ln('M42 82v10h-6M56 82v10h-6', '#e58a24', 4) + '<path d="M18 56L2 44l4 26z" fill="#2f78c4"/>' + body('M62 14q24 2 24 28 0 42-38 42-34 0-36-30 14 6 26-8 4-32 24-32z', '#58aef0', '#3585cf') + '<path d="M58 60q-2 20-26 16-10-2-12-12 18 0 24-14 12 0 14 10z" fill="#2f78c4"/><path d="M84 32l14 7-13 7z" fill="#f6a52c"/>' + dot(70, 34, 4.6) + '<circle cx="71.500" cy="32.500" r="1.600" fill="#fff"/>',
         fish: () => '<path d="M70 50l24-22q4 22 0 44z" fill="#e5622f"/><path d="M36 26q16-16 30 4zM40 74q12 14 24-4z" fill="#e5622f"/>' + body('M4 52q16-30 42-30 22 0 34 28-12 30-36 30Q20 80 4 52z', '#ff9a4d', '#ea6f2b') + ln('M36 32q10 18 0 38M52 38q6 12 0 26', '#ffd9b0', 4) + '<circle cx="22" cy="46" r="6" fill="#fff"/>' + dot(21, 46, 3.4) + ln('M8 56q6 4 10 1', '#8c3512'),
-        rabbit: () => '<path d="M36 44Q22 4 34 4t14 38zM64 44Q78 4 66 4T52 42z" fill="#f4eef2"/><path d="M37 38q-7-26-2-28t7 28zM63 38q7-26 2-28t-7 28z" fill="#ffb3c4"/>' + body('M50 36q32 0 32 28 0 30-32 30T18 64q0-28 32-28z', '#ffffff', '#dcd3de') + dot(37, 60, 5) + dot(63, 60, 5) + '<path d="M45 68h10l-5 6z" fill="#ef6f8c"/><path d="M45 79h10v9h-10z" fill="#fff" stroke="#bdb0c2" stroke-width="2"/>' + ln('M50 79v9M50 74v2M42 78q4 3 8-1 4 4 8 1', '#2b2440', 2.4),
-        bear: () => '<circle cx="24" cy="26" r="15" fill="#7a4a28"/><circle cx="76" cy="26" r="15" fill="#7a4a28"/><circle cx="24" cy="26" r="8" fill="#c98f62"/><circle cx="76" cy="26" r="8" fill="#c98f62"/>' + body('M50 18q38 0 38 36 0 36-38 36T12 54q0-36 38-36z', '#a56a3d', '#854f2a') + '<ellipse cx="50" cy="67" rx="18" ry="14" fill="#ecc9a0"/><ellipse cx="50" cy="60" rx="7" ry="5" fill="#2b2440"/>' + dot(34, 48, 4.6) + dot(66, 48, 4.6) + ln('M50 64v6M43 72q7 5 14 0', '#2b2440'),
+        rabbit: () => '<path d="M36 44Q22 4 34 4t14 38zM64 44Q78 4 66 4T52 42z" fill="#f4eef2"/><path d="M37 38q-7-26-2-28t7 28zM63 38q7-26 2-28t-7 28z" fill="#ffb3c4"/>' + body('M50 36q32 0 32 28 0 30-32 30T18 64q0-28 32-28z', '#ffffff', '#dcd3de') + dot(37, 60, 5) + dot(63, 60, 5) + '<path d="M45 68h10l-5 6z" fill="#ef6f8c"/><path d="M45 79h10v9h-10z" fill="#fff" stroke="#bdb0c2" stroke-width="2"/>' + ln('M50 79v9M50 74v2M42 78q4 3 8-1 4 4 8 1', '#2b2440', 2.4) + blush(50, 63, 15),
+        bear: () => '<circle cx="24" cy="26" r="15" fill="#7a4a28"/><circle cx="76" cy="26" r="15" fill="#7a4a28"/><circle cx="24" cy="26" r="8" fill="#c98f62"/><circle cx="76" cy="26" r="8" fill="#c98f62"/>' + body('M50 18q38 0 38 36 0 36-38 36T12 54q0-36 38-36z', '#a56a3d', '#854f2a') + '<ellipse cx="50" cy="67" rx="18" ry="14" fill="#ecc9a0"/><ellipse cx="50" cy="60" rx="7" ry="5" fill="#2b2440"/>' + dot(34, 48, 4.6) + dot(66, 48, 4.6) + ln('M50 64v6M43 72q7 5 14 0', '#2b2440') + blush(50, 54, 20),
         apple: () => body('M50 30q18-12 32 2 12 16 2 40Q72 96 58 92q-8-3-16 0-14 4-26-20-10-24 2-40 14-14 32-2z', '#ef4b45', '#c42c35') + ln('M50 32q0-14 8-22', '#7c4c24', 5) + '<path d="M56 18q16-14 28-4-10 16-28 4z" fill="#5fae4c"/>' + ln('M24 46q2-8 8-10', '#ffb1a8', 5),
         banana: () => body('M72 8l8 2q0 6 2 12 10 30-12 52Q46 94 14 82q-6-4-4-10 30 0 46-20 12-18 14-36z', '#ffdc45', '#e9b41c', -7, -6) + '<path d="M70 6l11 2-1 8-10-1zM10 71l7 1-3 11-7-3z" fill="#7c5a24"/>' + ln('M72 28q0 34-44 48', '#d9a21a', 3),
         egg: () => '<path d="M30 20q14-14 30-6 10 6 20 8 18 8 14 28-2 12-10 18-6 18-26 20-12 2-22-6-8-4-18-6Q4 72 6 54q2-10 10-16 4-12 14-18z" fill="#dfe6ee"/><path d="M30 17q14-14 30-6 10 6 20 8 18 8 14 26-2 12-10 18-6 18-26 20-12 2-22-6-8-4-18-6Q4 67 6 50q2-10 10-16 4-12 14-17z" fill="#fff" stroke="#e7d5b5" stroke-width="2"/><circle cx="50" cy="49" r="19" fill="#f59f1f"/><circle cx="48" cy="46" r="17" fill="#ffc23a"/>' + ln('M38 43q3-8 10-9', '#fff0bd', 4),
@@ -853,10 +875,10 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         bed: () => '<path d="M4 20h9v68H4zM87 42h9v46h-9z" fill="#9a6434"/>' + body('M10 56h80v22H10z', '#8fc3f2', '#5f9ad2') + '<path d="M10 52h80v8H10z" fill="#fff"/><path d="M14 36h26q6 0 6 8v9H14z" fill="#fff6da"/><path d="M42 46q24-10 48 2v18q-8 6-16 0-8 6-16 0-8 6-16 0z" fill="#ffb3cf"/><circle cx="58" cy="56" r="3" fill="#fff"/><circle cx="74" cy="55" r="3" fill="#fff"/>',
         lamp: () => '<path d="M14 54L4 82h92L86 54z" fill="#fff3b0" opacity=".75"/><path d="M46 52h8v34h-8z" fill="#8f78c9"/><ellipse cx="50" cy="88" rx="22" ry="7" fill="#7560ad"/>' + body('M32 12h36l20 42H12z', '#ffcb52', '#e5a42e') + '<path d="M18 46h64l4 8H14z" fill="#ff9f7a"/>',
         box: () => '<path d="M10 36l40 12v46L10 80z" fill="#dba468"/><path d="M90 36L50 48v46l40-14z" fill="#b98046"/><path d="M10 36l40-14 40 14-40 12z" fill="#8a5a30"/><path d="M10 36l40 12-12 14L0 48zM90 36L50 48l12 14 38-14z" fill="#edbf88"/><path d="M22 62l14 5v10l-14-5z" fill="#fff3dc"/>',
-        pig: () => '<path d="M16 34Q10 10 24 12l18 12zM84 34q6-24-8-22L58 24z" fill="#ea8fa8"/>' + body('M50 20q38 0 38 34 0 34-38 34T12 54q0-34 38-34z', '#ffbfce', '#ee98ae') + '<ellipse cx="50" cy="62" rx="17" ry="12" fill="#f58fa8"/><ellipse cx="44" cy="62" rx="3" ry="4.500" fill="#b24f6b"/><ellipse cx="56" cy="62" rx="3" ry="4.500" fill="#b24f6b"/>' + dot(32, 46, 5) + dot(68, 46, 5) + ln('M42 79q8 5 16 0', '#b24f6b'),
+        pig: () => '<path d="M16 34Q10 10 24 12l18 12zM84 34q6-24-8-22L58 24z" fill="#ea8fa8"/>' + body('M50 20q38 0 38 34 0 34-38 34T12 54q0-34 38-34z', '#ffbfce', '#ee98ae') + '<ellipse cx="50" cy="62" rx="17" ry="12" fill="#f58fa8"/><ellipse cx="44" cy="62" rx="3" ry="4.500" fill="#b24f6b"/><ellipse cx="56" cy="62" rx="3" ry="4.500" fill="#b24f6b"/>' + dot(32, 46, 5) + dot(68, 46, 5) + ln('M42 79q8 5 16 0', '#b24f6b') + blush(50, 55, 22),
         turtle: () => '<ellipse cx="26" cy="80" rx="10" ry="8" fill="#7fae52"/><ellipse cx="62" cy="80" rx="10" ry="8" fill="#7fae52"/><path d="M2 66l14-4v12z" fill="#7fae52"/><circle cx="84" cy="54" r="14" fill="#a3cf6d"/>' + body('M8 74q2-46 36-46t36 46q-36 10-72 0z', '#5fa88a', '#3f8068') + ln('M30 36l-6 20 10 18M58 36l6 20-10 18M24 56h40', '#a9dcc4', 3.4) + dot(88, 51, 3.6) + ln('M84 61q5 2 9-2', '#4c6b2c', 2.4),
-        mouse: () => ln('M80 78q20 2 16-18', '#c08a9c', 4) + '<circle cx="26" cy="28" r="20" fill="#a3a9bd"/><circle cx="74" cy="28" r="20" fill="#a3a9bd"/><circle cx="26" cy="28" r="12" fill="#ffc4d2"/><circle cx="74" cy="28" r="12" fill="#ffc4d2"/>' + body('M50 30q32 0 32 30 0 28-32 30-32-2-32-30 0-30 32-30z', '#c9cede', '#a3a9bd') + dot(38, 56, 4.6) + dot(62, 56, 4.6) + '<ellipse cx="50" cy="68" rx="5" ry="4" fill="#ef7f9b"/>' + ln('M50 72v4M44 78q6 4 12 0M30 68l-14-3M30 73l-14 3M70 68l14-3M70 73l14 3', '#6b6f86', 2.2),
-        lion: () => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<circle cx="${50 + 30 * Math.sin(a / 57.3)}" cy="${52 - 30 * Math.cos(a / 57.3)}" r="17" fill="${a % 90 ? '#c9722c' : '#dd8739'}"/>`).join('') + body('M50 24q28 0 28 28 0 30-28 30T22 52q0-28 28-28z', '#ffd07a', '#eeb250') + dot(38, 48, 5) + dot(62, 48, 5) + '<ellipse cx="50" cy="66" rx="13" ry="9" fill="#fff3dc"/><path d="M44 58h12l-6 7z" fill="#8a4a2a"/>' + ln('M50 65v4M43 71q7 4 14 0', '#8a4a2a', 2.6),
+        mouse: () => ln('M80 78q20 2 16-18', '#c08a9c', 4) + '<circle cx="26" cy="28" r="20" fill="#a3a9bd"/><circle cx="74" cy="28" r="20" fill="#a3a9bd"/><circle cx="26" cy="28" r="12" fill="#ffc4d2"/><circle cx="74" cy="28" r="12" fill="#ffc4d2"/>' + body('M50 30q32 0 32 30 0 28-32 30-32-2-32-30 0-30 32-30z', '#c9cede', '#a3a9bd') + dot(38, 56, 4.6) + dot(62, 56, 4.6) + '<ellipse cx="50" cy="68" rx="5" ry="4" fill="#ef7f9b"/>' + ln('M50 72v4M44 78q6 4 12 0M30 68l-14-3M30 73l-14 3M70 68l14-3M70 73l14 3', '#6b6f86', 2.2) + blush(50, 61, 14),
+        lion: () => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<circle cx="${50 + 30 * Math.sin(a / 57.3)}" cy="${52 - 30 * Math.cos(a / 57.3)}" r="17" fill="${a % 90 ? '#c9722c' : '#dd8739'}"/>`).join('') + body('M50 24q28 0 28 28 0 30-28 30T22 52q0-28 28-28z', '#ffd07a', '#eeb250') + dot(38, 48, 5) + dot(62, 48, 5) + '<ellipse cx="50" cy="66" rx="13" ry="9" fill="#fff3dc"/><path d="M44 58h12l-6 7z" fill="#8a4a2a"/>' + ln('M50 65v4M43 71q7 4 14 0', '#8a4a2a', 2.6) + blush(50, 54, 12),
         shoe: () => body('M10 30h28q4 16 20 22l26 6q10 3 10 14v8H10z', '#7f9fee', '#5a78cc') + '<path d="M6 76h90v6q0 6-6 6H12q-6 0-6-6z" fill="#fff"/><path d="M6 84h90q0 6-6 6H12q-6 0-6-6z" fill="#dbe1ee"/><path d="M10 30h28l2 7H10z" fill="#ffd34d"/>' + ln('M44 48l8-7M52 55l7-8M62 59l5-8', '#fff', 4),
         cookie: () => '<circle cx="51" cy="52" r="42" fill="#c98f4e"/><circle cx="49" cy="49" r="41" fill="#e8b774"/>' + [[34, 32], [60, 28], [74, 50], [50, 54], [30, 62], [60, 76]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6.500" fill="#6d432c"/><circle cx="${p[0] - 2}" cy="${p[1] - 2}" r="1.800" fill="#a87350"/>`).join(''),
         lemon: () => body('M10 52q0-6 8-10 12-24 34-24 20 0 30 24 10 4 10 10t-10 10Q72 86 52 86 30 86 18 62q-8-4-8-10z', '#ffe552', '#e9c122') + ln('M30 40q6-10 16-12', '#fff8c0', 5) + '<path d="M84 42q-2-18 12-22 6 16-12 22z" fill="#6db65b"/>',
@@ -866,7 +888,7 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         umbrella: () => ln('M50 14v66q0 12-11 12t-10-12', '#7c4c24', 5) + body('M4 52Q8 12 50 10q42 2 46 42-8-8-16 0-8-8-15 0-7-8-15 0-8-8-15 0-7-8-15 0-8-8-16 0z', '#8a63d2', '#6a45b0') + '<path d="M50 10Q32 22 35 52q7-8 15 0 8-8 15 0 3-30-15-42z" fill="#ffd23f"/>' + ln('M50 4v7', '#7c4c24', 5)
     };
     const picSVG = w => `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PICS[w]()}</svg>`;
-    window.Art = { ln, dot, body, face, feet, arms, FRIENDS, friendSVG, picSVG, PICS };
+    window.Art = { ln, dot, body, blush, gem, mixh, face, feet, arms, FRIENDS, friendSVG, picSVG, PICS };
 })();
 //# sourceURL=art.js
 </script><script>/* princess.js */
@@ -912,8 +934,7 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     };
     // 이야기에서 쓰는 표정. 눈 사이의 거리와 크기만 바꿔 공주와 요정이 함께 씁니다.
     const felt = (m, x, y, g, c = '#2b2440', c2 = '#8d83a8') => {
-        const two = f => f(x - g, -1) + f(x + g, 1), cheek = (r, o) => two((ex, s) => `<ellipse cx="${ex + s * 7}" cy="${y + 9}" rx="${r}" ry="${r * .6}" fill="#ff8a9c" opacity="${o}"/>`);
-        const ball = (ex, k, dy = 0) => `<g class="eye"><ellipse cx="${ex}" cy="${y + dy}" rx="${6 * k}" ry="${7.6 * k}" fill="#2b2440"/><ellipse cx="${ex}" cy="${y + dy + 2 * k}" rx="${4.6 * k}" ry="${5.2 * k}" fill="${c}"/><ellipse cx="${ex}" cy="${y + dy + 4.4 * k}" rx="${3 * k}" ry="${2.4 * k}" fill="${c2}"/><circle cx="${ex - 1.8 * k}" cy="${y + dy - 3.4 * k}" r="${2.4 * k}" fill="#fff"/></g>`;
+        const two = f => f(x - g, -1) + f(x + g, 1), cheek = () => window.Art.blush(x, y, g), side = ex => ex < x ? -1 : 1, ball = (ex, k, dy = 0) => window.Art.gem(ex, y + dy, k * 1.05, side(ex));
         const mouth = d => `<g class="mouth">${d}</g>`, b = y + 10;
         return m === 'laugh' ? two(ex => S(`M${ex - 5.5} ${y + 2}q5.500-8 11 0`, '#2b2440', 3)) + cheek(5.4, .65) + mouth(F(`M${x - 6.5} ${b - .5}h13q-1 9-6.500 9t-6.500-9z`, '#b23a55') + F(`M${x - 3.5} ${b + 5.5}q3.500-3 7 0-1 3-3.500 3t-3.500-3z`, '#ff9aa5'))
             : m === 'sad' ? two((ex, s) => ball(ex, .92, 1) + S(`M${ex - 4.5} ${y - 9 - s * 2.5}l9 ${s * 5}`, '#2b2440', 2.2)) + cheek(4.4, .45) + mouth(S(`M${x - 4.5} ${b + 3}q4.500-5 9 0`, '#8e3148', 2.4)) + `<path class="tear" d="M${x + g + 5} ${y + 7}q4 5 0 7-4-2 0-7z" fill="#7cc8f2"/>`
@@ -969,13 +990,14 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         const M = { smile: S(`M${x - 4.8} ${b - .6}Q${x} ${b + 3} ${x + 4.8} ${b - .6}`, lip, T) + under, wide: S(`M${x - 5.8} ${b - .9}Q${x} ${b + 3.8} ${x + 5.8} ${b - .9}`, lip, T) + S(`M${x - 6.4} ${b - 1.1}l.900-.500M${x + 6.4} ${b - 1.1}l-.900-.500`, lip, .8), cat: S(`M${x - 4.2} ${b - .3}q2.100 2.700 4.200.300 2.100 2.400 4.200-.300`, lip, T), side: S(`M${x - 3.8} ${b + .4}Q${x + 1} ${b + 2.4} ${x + 4.6} ${b - 1.1}`, lip, T) + under, grin: grin(4.4, 4.9), laugh: grin(5.2, 5.8), gap: grin(4.2, 4.4), lips: S(`M${x - 4.4} ${b - .3}Q${x} ${b + 2.2} ${x + 4.4} ${b - .3}`, lip, T) + F(`M${x - 2.6} ${b + 1.5}Q${x} ${b + 2.2} ${x + 2.6} ${b + 1.5}Q${x} ${b + 4.4} ${x - 2.6} ${b + 1.5}z`, f.lip2 || '#ee8b97'), small: S(`M${x - 3} ${b}Q${x} ${b + 2.3} ${x + 3} ${b}`, lip, T) + under }[f.m || 'smile'];
         const mouth = d => `<g class="mouth">${d}</g>`, balls = (k, dy) => two((ex, s) => ball2(f, ex, y, s, o.eye, o.eye2, k, dy)), ew = (f.w || 6) * .98, lid = f.lc || INK, lk = f.l && f.l !== 'none';
         if (top)
-            return (_c = (_b = (_a = { laugh: () => brow(1.4), sad: () => brow(0, 2), wow: () => brow(2), sleep: () => brow(), '': () => brow() })[mood || '']) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : brow(.5, .8);
+            return (_c = (_b = (_a = { laugh: () => brow(1.4), sad: () => brow(0, 2), wow: () => brow(2), sleep: () => brow(), wink: () => brow(1), '': () => brow() })[mood || '']) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : brow(.5, .8);
         return !mood ? cheek() + nose + mark + balls() + mouth(M)
             : mood === 'laugh' ? cheek(1.3) + nose + mark + two((ex, s) => S(`M${ex - ew} ${y + 2}Q${ex} ${y - (f.H || 7.8) * .95} ${ex + ew} ${y + 2}`, lid, 1.9) + (lk ? S(`M${ex + s * ew} ${y + 2}l${s * 2}-1.300M${ex + s * ew * .72} ${y - .8}l${s * 1.700}-1.600`, lid, 1) : '')) + mouth(grin(5.4, 6.4))
-                : mood === 'sad' ? cheek(.8) + nose + mark + balls(.96, .6) + mouth(S(`M${x - 3.6} ${b + 2}Q${x} ${b - 1.4} ${x + 3.6} ${b + 2}`, lip, T + .1)) + `<path class="tear" d="M${x + g + 5} ${y + 7}q4 5 0 7-4-2 0-7z" fill="#7cc8f2"/>`
-                    : mood === 'wow' ? cheek(.9) + nose + mark + balls(1.08) + mouth(`<ellipse cx="${x}" cy="${b + 1.4}" rx="2.500" ry="3.200" fill="#a63f54"/><ellipse cx="${x}" cy="${b + 3}" rx="1.600" ry="1.100" fill="#ff9aa8"/>`)
-                        : mood === 'sleep' ? cheek() + nose + mark + two((ex, s) => S(`M${ex - ew} ${y + .5}Q${ex} ${y + 5.6} ${ex + ew} ${y + .5}`, lid, 1.7) + (lk ? S(`M${ex + s * ew * .8} ${y + 2}l${s * 1.700} 1.300M${ex + s * ew * .4} ${y + 3}l${s} 1.700`, lid, .9) : '')) + mouth(`<ellipse cx="${x}" cy="${b + .8}" rx="1.900" ry="1.600" fill="#a63f54"/>`)
-                            : cheek(1.6) + nose + mark + balls(.97) + mouth(S(`M${x - 3} ${b + .6}q1.500 1.800 3 0 1.500 1.800 3 0`, lip, T));
+                : mood === 'wink' ? cheek(1.1) + nose + mark + ball2(f, x - g, y, -1, o.eye, o.eye2) + S(`M${x + g - ew} ${y + 2}Q${x + g} ${y - (f.H || 7.8) * .8} ${x + g + ew} ${y + 2}M${x + g + ew} ${y + 2}l2.200-1.300`, lid, 1.800) + mouth(S(`M${x - 4.200} ${b + .2}Q${x + 1} ${b + 3.200} ${x + 5} ${b - 1.500}`, lip, T + .1))
+                    : mood === 'sad' ? cheek(.8) + nose + mark + balls(.96, .6) + mouth(S(`M${x - 3.6} ${b + 2}Q${x} ${b - 1.4} ${x + 3.6} ${b + 2}`, lip, T + .1)) + `<path class="tear" d="M${x + g + 5} ${y + 7}q4 5 0 7-4-2 0-7z" fill="#7cc8f2"/>`
+                        : mood === 'wow' ? cheek(.9) + nose + mark + balls(1.08) + mouth(`<ellipse cx="${x}" cy="${b + 1.4}" rx="2.500" ry="3.200" fill="#a63f54"/><ellipse cx="${x}" cy="${b + 3}" rx="1.600" ry="1.100" fill="#ff9aa8"/>`)
+                            : mood === 'sleep' ? cheek() + nose + mark + two((ex, s) => S(`M${ex - ew} ${y + .5}Q${ex} ${y + 5.6} ${ex + ew} ${y + .5}`, lid, 1.7) + (lk ? S(`M${ex + s * ew * .8} ${y + 2}l${s * 1.700} 1.300M${ex + s * ew * .4} ${y + 3}l${s} 1.700`, lid, .9) : '')) + mouth(`<ellipse cx="${x}" cy="${b + .8}" rx="1.900" ry="1.600" fill="#a63f54"/>`)
+                                : cheek(1.6) + nose + mark + balls(.97) + mouth(S(`M${x - 3} ${b + .6}q1.500 1.800 3 0 1.500 1.800 3 0`, lip, T));
     };
     // 얼굴: 은은한 빛과 그늘, 이마에 드리운 머리 그늘, 얇은 얼굴 선
     const headOf = (o, mid) => {
@@ -999,9 +1021,9 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         return (((_g = (_f = BACKS[look.w]) === null || _f === void 0 ? void 0 : _f.d) === null || _g === void 0 ? void 0 : _g.call(_f)) || '') + (o.back || '') +
             `<ellipse cx="51" cy="120" rx="6.500" ry="4" fill="${shoe[0]}"/><ellipse cx="69" cy="120" rx="6.500" ry="4" fill="${shoe[0]}"/>` + (look.s ? C(49, 121.5, 1.8, shoe[1]) + C(71, 121.5, 1.8, shoe[1]) : '') +
             (o.pants ? F('M45 99h13.500v20H45zM61.500 99H75v20H61.500z', o.pants) : '') + // 왕자와 기사는 윗옷에 바지를 입습니다.
-            `<clipPath id="${id}"><path d="${sk}"/></clipPath>${F(sk, s)}<g clip-path="url(#${id})"><path d="${sk}" fill="${d}" transform="translate(-6 -3)"/>${pat ? pat(t, s) : o.skirt(t, s, d)}</g>` +
+            `<clipPath id="${id}"><path d="${sk}"/></clipPath>${F(sk, s)}<g clip-path="url(#${id})"><path d="${sk}" fill="${d}" transform="translate(-6 -3)"/>${pat ? pat(t, s) : o.skirt(t, s, d)}<linearGradient id="${id}l" x2="1" y2=".35"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#3b1f4a" stop-opacity="0"/><stop offset="1" stop-color="#3b1f4a" stop-opacity=".26"/></linearGradient>${o.pants ? '' : S('M49 84Q42 104 33 119M60 86Q60 104 58 122M71 84Q78 102 86 118', '#3b1f4a', 1.3).replace('/>', ' opacity=".13"/>') + S('M45 86Q37 104 27 117M65 86Q66 104 68 121', '#fff', 1.6).replace('/>', ' opacity=".3"/>')}<path d="${sk}" fill="url(#${id}l)"/></g><path d="${sk}" fill="none" stroke="#3b1f4a" stroke-width=".8" opacity=".22"/>` +
             S('M41 76q-11 5-12 15', o.skin, 6) + S('M79 76q9 6 13 8', o.skin, 6) +
-            F('M47 66h26l2 15q-15 6-30 0z', o.top || s) + F('M52 66q8 7 16 0z', o.skin) + C(43, 73, 7, d) + C(77, 73, 7, s) +
+            F('M47 66h26l2 15q-15 6-30 0z', o.top || s) + F('M52 66q8 7 16 0z', o.skin) + C(43, 73, 7, d) + C(77, 73, 7, s) + S('M38.500 71.500Q40 68.300 43.500 67.800M73 71.500Q74.500 68.300 78 67.800', '#fff', 1.500).replace('/>', ' opacity=".5"/>') +
             F('M55 62h10v6q-5 4-10 0z', o.skinD) + (o.f ? headOf(o, '') : F('M60 20c17 0 26 11 26 25 0 15-11 23-26 23S34 60 34 45c0-14 9-25 26-25z', o.skin)) +
             (((_j = (_h = NECKS[look.n]) === null || _h === void 0 ? void 0 : _h.d) === null || _j === void 0 ? void 0 : _j.call(_h)) || '') + (o.f ? visage(o, (_k = window.Art) === null || _k === void 0 ? void 0 : _k.mood) : eyes(o.eye, o.eye2, o.mouth, !!o.pants)) + (o.f && gloss(o) ? o.front.replace(/^(<path[^>]*>)(<path[^>]*fill="none"[^>]*>)?/, (m, a) => a + gloss(o)) : o.front) + (o.f ? visage(o, (_l = window.Art) === null || _l === void 0 ? void 0 : _l.mood, 1) : '') + (hat ? hat() : o.crown) + (item ? item() : o.item) + C(93, 85, 3.600, o.skin) + (((_m = SHOES[look.s]) === null || _m === void 0 ? void 0 : _m.wg) ? WING : '');
     }, { item: o.item });
@@ -2391,10 +2413,11 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
     const MORE = { magic: '마법', name: '이름', 'name tag': '이름표', friend: '친구', song: '노래', map: '지도', color: '색깔', rainbow: '무지개', rain: '비', wind: '바람', sea: '바다', night: '밤', dream: '꿈', window: '창문', witch: '마녀', dragon: '용',
         big: '커다란', small: '작은', happy: '기뻐요', sad: '슬퍼요', slow: '천천히', run: '달려요', jump: '폴짝 뛰어요', fly: '날아요', sing: '노래해요', dance: '춤춰요', sleep: '잠자요', smile: '방긋 웃어요', open: '열어요', clap: '손뼉 쳐요', help: '도와줘요', go: '출발', stop: '멈춰요',
         red: '빨간색', blue: '파란색', yellow: '노란색', green: '초록색', pink: '분홍색', hello: '안녕, 반가워', bye: '안녕, 잘 가', 'thank you': '고마워', 'good night': '잘 자', 'good job': '참 잘했어' };
-    // 숨은 주인공이 스쳐 가는 쪽. 음성 번호가 밀리지 않게 장의 맨 끝(9번부터)에 더합니다.
-    T[6].push(['p-raon/wow/shake p-naeun//come2', '휘청! 연이 뚝 떨어지려는 순간, 처음 보는 공주가 지팡이를 흔들었어요. 사르르! {snow}이 내려와 연을 포근히 받쳐 줬어요.'], ['p-raon/wow/hop c-haram/wow/sway', '«P:{Thank you}! 그런데 너는 누구니?» 대답 대신 눈꽃 하나가 반짝. 공주는 어느새 사라지고 없었어요.']);
+    // 숨은 주인공이 나오는 쪽. 음성 번호가 밀리지 않게 장의 맨 끝(9번부터)에 더합니다. 셋째 칸은 장면 효과이고, end는 이야기 중간이 아니라 마지막에 나옵니다.
+    T[6].push(['p-raon/wow/fall H/wow/fall', '갑자기 먹구름이 몰려와 {wind}가 휘잉! 연줄이 뚝 끊어졌어요. «P:{help}! 떨어진다!»', 'storm'], ['p-naeun//hero', '그때 하늘이 반짝! 처음 보는 공주가 지팡이를 높이 들었어요. «N:{snow}, 내려와 줘!»', 'hero'], ['p-raon/laugh/hop p-naeun H/laugh/hop', '사르르! {snow}이 모여 반짝이는 얼음 다리가 됐어요. 모두 사뿐히 내려앉았어요. «H:우아, 살았다!»', 'bridge'], ['p-raon/wow/hop p-naeun/wink/leave', '«P:{thank you}! 너는 누구니?» 공주는 눈을 찡긋하고 망토를 휙! «N:{bye}.» 눈꽃 하나만 남기고 날아갔어요.', 'bye']);
+    T[9].push(['p-dodam/wow/shake D/wow/shake', '초록 꼬리를 쫓아가다가 그만! {apple} 상자가 와르르 쏟아져 내려요.'], ['p-naeun//hero', '«N:{stop}!» 지팡이를 휙 흔들자 상자들이 눈꽃 위에 딱 멈췄어요. 바람 언덕에서 본 그 공주예요!', 'hero'], ['p-naeun/laugh/come2 p-dodam/laugh/hop', '«N:이번에는 안 갈래. 나도 {friend} 할래!» 공주가 손을 내밀자 도담 왕자가 활짝 웃었어요.', 'end']);
     T[11].push(['p-hangyeol/wow/hop p-naeun/laugh/come2', '그때 창문으로 눈꽃 하나가 팔랑! 나은 공주의 {snow}이에요. 마지막 톱니가 사르르 움직였어요. 고마워요, 나은 공주!']);
-    const page = ([w, t]) => ({ who: w.split(' ').map(x => { const [id, mood = '', move = ''] = x.split('/'); return { id: WHO[id] || id, mood, move: move || 'sway' }; }), t });
+    const page = ([w, t, x]) => ({ x, who: w.split(' ').map(x => { const [id, mood = '', move = ''] = x.split('/'); return { id: WHO[id] || id, mood, move: move || 'sway' }; }), t });
     // 글을 나눈 조각: { en } 영어, { ko } 우리말. v는 말하는 인물(없으면 이야기꾼)
     function parts(t) {
         const out = [];
@@ -2601,7 +2624,7 @@ var _a;
     Object.assign(window.Story.MORE, { house: '집', good: '좋은', yummy: '맛있어', sorry: '미안해', mirror: '거울' });
     M['p-naeun'] = { b: 18, o: ['star', 'snow', 'cloud'], t: [
             ['/sway', '구름보다 높은 얼음 성에 눈꽃 공주가 살아요. 이름은 나은! 지팡이를 흔들면 {snow}이 노래하듯 내려와요.'],
-            ['shy/peek', '바람 언덕에서 연을 구해 준 공주, 기억나요? {hello} 하고 싶었는데 부끄러워서, 눈꽃만 남기고 숨었대요.'],
+            ['shy/peek', '바람 언덕에서 모두를 구해 준 공주, 기억나요? 멋지게 떠났지만, 사실은 {hello} 하고 싶어서 자꾸 뒤돌아봤대요.'],
             ['laugh/hop', '이제는 숨지 않아요. 나은 공주도 우리 {friend}예요! 다음 모험도 함께해요.']
         ],
         s: ["Let's play in the snow!", '우리 같이 눈밭에서 놀자!'] };
@@ -3598,11 +3621,13 @@ var _a, _b;
             return memo;
         const all = Object.values(sessions()).filter(d => Array.isArray(d === null || d === void 0 ? void 0 : d.answers)).sort((a, b) => String(a.startedAt) < String(b.startedAt) ? -1 : 1);
         const done = {}, met = new Set(FRIENDS.filter(f => f.starter && f.kind === 'fairy').map(f => f.id)), h = {}, last = [], know = {}, bag = {}, hearts = {}, did = {}, guests = new Set(), today = dayKey(new Date());
-        let gems = 0, adv = 0, base = 0;
+        let gems = 0, adv = 0, base = 0, hero7 = false;
         for (const d of all) {
             const g0 = gems;
             if (d.done && d.chapter)
                 done[d.chapter] = (done[d.chapter] || 0) + 1;
+            if (d.done && d.chapter === HERO.peek && d.startedAt < HERO.until)
+                hero7 = true;
             if (FRIENDS.some(f => f.id === d.friend))
                 met.add(d.friend);
             if (d.guest)
@@ -3640,7 +3665,7 @@ var _a, _b;
         }
         CHAPTERS.forEach((c, i) => { if (done[i + 1])
             met.add(c.id); });
-        if (done[HERO.at])
+        if (done[HERO.at] || hero7)
             met.add(HERO.id);
         if (done[1])
             met.add('c-danbi');
@@ -3653,10 +3678,10 @@ var _a, _b;
         const own = buys(), all2 = gems;
         for (const k in own)
             gems -= +((_a = own[k]) === null || _a === void 0 ? void 0 : _a.cost) || 0;
-        return memo = { day: today, done, met, h, last, gems: Math.max(0, gems), all: all2, base, own, know, bag, hearts, did, adv, guests };
+        return memo = { day: today, done, met, hero7, h, last, gems: Math.max(0, gems), all: all2, base, own, know, bag, hearts, did, adv, guests };
     }
-    // 숨은 주인공. 7장 이야기 중간에 잠깐 나오고, at 장을 처음 끝내면 친구가 되어 꾸미기와 모험에서 고를 수 있습니다.
-    const HERO = { id: 'p-naeun', peek: 7, at: 7 };
+    // 숨은 주인공. 7장과 10장 이야기에 나오고(until 전에 7장을 끝내 이미 만난 기기에서는 그대로 친구입니다), at 장을 처음 끝내면 친구가 되어 꾸미기와 모험에서 고를 수 있습니다.
+    const HERO = { id: 'p-naeun', peek: 7, at: 10, until: '2027-01-02T01:17:00Z' };
     const isOpen = n => store.open || n === 1 || !!stats().done[n - 1];
     const plus = (k, n) => { const [y, m, d] = k.split('-').map(Number), x = new Date(y, m - 1, d + n); return dayKey(x); };
     const weak = e => e && e.run < 3 ? Math.min(3, e.miss) : 0; // 자주 틀렸고 아직 덜 익힌 정도
@@ -3711,7 +3736,7 @@ var _a, _b;
         const { met, hearts } = stats(), order = { princess: 0, cast: 1, fairy: 2 };
         $('cnt').textContent = `${met.size}명`;
         $('bkM').textContent = '친구를 누르면 이야기를 들을 수 있어!';
-        $('grid').innerHTML = [...FRIENDS].sort((a, b) => order[a.kind] - order[b.kind]).map(f => { const y = met.has(f.id); return `<button data-f="${f.id}"><span class="ph">${friendSVG(f.id, !y, store.looks[f.id])}</span><b>${y ? f.name : '?'}</b>${y ? `<span class="en">${f.e}</span>` : ''}${y && hearts[f.id] ? `<span class="hts" aria-label="부탁을 ${hearts[f.id]}번 들어줬어요">${heartRow(hearts[f.id])}</span>` : ''}<small>${y ? f.line : f.hidden ? `${HERO.at}장을 끝내면 만나요` : { princess: '챕터를 끝내면 만나요', cast: '이야기 속에서 만나요', fairy: '선물 상자에서 나와요' }[f.kind]}</small></button>`; }).join('');
+        $('grid').innerHTML = [...FRIENDS].sort((a, b) => order[a.kind] - order[b.kind]).map(f => { const y = met.has(f.id); return `<button data-f="${f.id}"><span class="ph">${friendSVG(f.id, !y, store.looks[f.id])}</span><b>${y ? f.name : '?'}</b>${y ? `<span class="en">${f.e}</span>` : ''}${y && hearts[f.id] ? `<span class="hts" aria-label="부탁을 ${hearts[f.id]}번 들어줬어요">${heartRow(hearts[f.id])}</span>` : ''}<small>${y ? f.line : f.hidden ? stats().done[HERO.peek] ? `눈꽃을 남기고 떠났어요. ${HERO.at}장에서 또 만나요` : `${HERO.peek}장에서 처음 나타나요` : { princess: '챕터를 끝내면 만나요', cast: '이야기 속에서 만나요', fairy: '선물 상자에서 나와요' }[f.kind]}</small></button>`; }).join('');
     }
     function adult() { var _a; status(); advNote(); $('open').checked = store.open; (_a = window.ParentView) === null || _a === void 0 ? void 0 : _a.mount($('pv'), { cards: window.Cards, sessions: Object.values(sessions()) }); }
     function levels() { $('spd').innerHTML = Object.entries(SPD).map(([k, l]) => `<label class="lv sp"><input type="radio" name="spd" value="${k}"${+k === (store.spd || 2) ? ' checked' : ''}>${l[1]}</label>`).join(''); $('lvs').innerHTML = Object.entries(LEVELS).map(([k, l]) => `<label class="lv"><input type="radio" name="lv" id="lv${k}" value="${k}"${+k === store.level ? ' checked' : ''}>${l.t}<small>${l.d}</small></label>`).join(''); $('open').checked = store.open; $('cap').checked = store.cap; }
@@ -3719,7 +3744,7 @@ var _a, _b;
     let doll = 'p-dasom', dTab = 'c';
     const chOf = id => id === HERO.id ? HERO.at : CHAPTERS.findIndex(c => c.id === id) + 1;
     const spotOf = id => Free.SPOTS.find(s => s.id === id);
-    const can = x => x.drop ? !!stats().bag[x.drop] : x.from ? !!stats().done[chOf(x.from)] : owns(x);
+    const can = x => x.drop ? !!stats().bag[x.drop] : x.from === HERO.id ? stats().met.has(HERO.id) : x.from ? !!stats().done[chOf(x.from)] : owns(x);
     const svg = (box, s) => `<svg viewBox="${box}" aria-hidden="true">${s}</svg>`;
     const bgOf = c => `linear-gradient(${c[0]},${c[1]})`;
     // 옷과 신발 그림: 색 [바탕, 그늘, 무늬]로 드레스와 구두 한 켤레를 그립니다.
@@ -4334,30 +4359,40 @@ var _a, _b;
     const { scene, word: wordPic, fx: sceneFx } = window.Scene, { CH: TALE, CHEER, MORE: GLOSS, parts: bits, plain, words: wordsOf } = window.Story;
     // 지금 보여 줄 쪽들: [쪽 내용, 음성 이름]
     const pages = () => {
-        const n = G.ch, m = G.stage, at = k => [TALE[n][k], `${n + 1}-${k}`], e = (n + m) % (n > 12 ? 4 : 3);
-        return G.st.k === 'mid' ? [m ? [CHEER[e], 'c-' + e] : at(3), ...(m ? [] : TALE[n].slice(9).map((_, i) => at(9 + i)))] : G.st.k === 'outro' ? [at(m ? 4 + m * 2 : 4)] : m ? [at(3 + m * 2)] : [0, 1, 2].map(at);
+        const n = G.ch, m = G.stage, at = k => [TALE[n][k], `${n + 1}-${k}`], e = (n + m) % (n > 12 ? 4 : 3), more = ok => TALE[n].map((p, i) => i > 8 && ok(p.x) ? at(i) : 0).filter(Boolean);
+        return G.st.k === 'mid' ? [m ? [CHEER[e], 'c-' + e] : at(3), ...(m ? [] : more(x => x !== 'end'))] : G.st.k === 'outro' ? [at(m ? 4 + m * 2 : 4), ...(m ? [] : more(x => x === 'end'))] : m ? [at(3 + m * 2)] : [0, 1, 2].map(at);
     };
     const gloss = w => KO[w] || GLOSS[w] || window.Lore.gloss(w), wkey = w => w.replace(/ /g, '_');
     const TITLE = { intro: '출발!', mid: '계속 찾기', outro: '선물 열기' }, MARK = { sleep: 'Zz', wow: '!' };
     // 영어 단어에 붙은 우리말 토씨가 다음 줄로 떨어지지 않게 묶습니다.
     function rich(t) {
-        var _a;
+        var _a, _b, _c;
         const b = bits(t);
-        let h = '', k = 0;
+        let h = '', k = 0, pre = '';
         for (let i = 0; i < b.length; i++) {
             const x = b[i];
             if (x.q) {
-                h += x.q;
+                if (x.q === '“' && ((_a = b[i + 1]) === null || _a === void 0 ? void 0 : _a.en))
+                    pre = x.q;
+                else
+                    h += x.q;
                 continue;
-            }
-            if (x.ko) {
+            } // 따옴표가 영어 단어와 떨어져 줄 끝에 남지 않게
+            if (x.ko != null) {
                 h += x.ko;
                 continue;
             }
-            const nx = (_a = b[i + 1]) === null || _a === void 0 ? void 0 : _a.ko, tail = nx ? nx.match(/^\S*/)[0] : '';
-            if (tail)
-                b[i + 1] = { ko: nx.slice(tail.length) || ' ' };
-            h += `<span class="nb"><button class="ew" data-w="${x.en}" data-k="${k++}">${x.en}</button>${tail}</span>`;
+            const nx = (_b = b[i + 1]) === null || _b === void 0 ? void 0 : _b.ko;
+            let tail = nx ? nx.match(/^\S*/)[0] : '';
+            if (tail) {
+                b[i + 1] = { ko: nx.slice(tail.length) };
+                if (tail === nx && ((_c = b[i + 2]) === null || _c === void 0 ? void 0 : _c.q) === '”') {
+                    tail += '”';
+                    b[i + 2] = { ko: '' };
+                }
+            }
+            h += `<span class="nb">${pre}<button class="ew" data-w="${x.en}" data-k="${k++}">${x.en}</button>${tail}</span>`;
+            pre = '';
         }
         return h;
     }
@@ -4367,9 +4402,10 @@ var _a, _b;
         e.classList.remove('talk'); for (const e of $('sx').querySelectorAll('.on'))
         e.classList.remove('on'); };
     // 글에 비, 눈, 한밤이 나오는 쪽에서는 화면에도 내립니다. [장, 몇 번째 이야기, 때, 첫 쪽, 종류]
-    const WX = [[4, 0, 'mid', 0, 'rain'], [10, 2, '', 0, 'rain'], [6, 0, 'mid', 1, 'snow'], [11, 0, 'mid', 1, 'snow'], [11, 2, '', 0, 'night']];
-    function weather() {
-        const v = $('sv'), { k, i } = G.st, m = G.stage || 0, hit = WX.find(w => w[0] === G.ch && w[1] === m && (!w[2] || w[2] === k) && i >= w[3]), kind = hit ? hit[4] : '', old = v.querySelector('.wx');
+    const WX = [[4, 0, 'mid', 0, 'rain'], [10, 2, '', 0, 'rain'], [11, 0, 'mid', 1, 'snow'], [11, 2, '', 0, 'night']];
+    const WXX = { storm: 'storm', hero: 'snow', bridge: 'snow', bye: 'snow', end: 'snow' };
+    function weather(x) {
+        const v = $('sv'), { k, i } = G.st, m = G.stage || 0, hit = WX.find(w => w[0] === G.ch && w[1] === m && (!w[2] || w[2] === k) && i >= w[3]), kind = WXX[x] || (hit ? hit[4] : ''), old = v.querySelector('.wx');
         v.dataset.t = m ? '' : k;
         if (old && old.dataset.k === kind)
             return;
@@ -4377,12 +4413,16 @@ var _a, _b;
             old.remove();
         if (!kind)
             return;
-        const d = document.createElement('div'), n = { night: 16, snow: 26, rain: 44 }[kind], R = (a, b) => (a * 61.803 + b * 17.3 + a * a * 7.1) % 100;
+        const d = document.createElement('div'), n = { night: 16, snow: 26, rain: 44, storm: 16 }[kind], R = (a, b) => (a * 61.803 + b * 17.3 + a * a * 7.1) % 100;
         d.className = 'wx ' + kind;
         d.dataset.k = kind;
-        d.innerHTML = Array.from({ length: n }, (_, j) => kind === 'rain' ? `<i style="left:${(j * 2.6).toFixed(1)}%;animation-delay:-${(R(j, 3) / 90).toFixed(2)}s;opacity:${.6 + j % 4 * .13}"></i>` : kind === 'snow' ? `<i style="left:${R(j, 1) - 4}%;width:${6 + j % 5 * 3}px;height:${6 + j % 5 * 3}px;animation-delay:-${(R(j, 3) / 14).toFixed(2)}s;animation-duration:${6 + j % 4}s;opacity:${.7 + j % 3 * .15}"></i>` : `<i style="left:${R(j, 1)}%;top:${R(j, 5) * .5}%;animation-delay:-${(R(j, 3) / 36).toFixed(2)}s"></i>`).join('');
+        d.innerHTML = Array.from({ length: n }, (_, j) => kind === 'storm' ? `<i style="top:${R(j, 2) * .8}%;width:${90 + j % 4 * 50}px;animation-delay:-${(R(j, 3) / 60).toFixed(2)}s;opacity:${.5 + j % 3 * .2}"></i>` : kind === 'rain' ? `<i style="left:${(j * 2.6).toFixed(1)}%;animation-delay:-${(R(j, 3) / 90).toFixed(2)}s;opacity:${.6 + j % 4 * .13}"></i>` : kind === 'snow' ? `<i style="left:${R(j, 1) - 4}%;width:${6 + j % 5 * 3}px;height:${6 + j % 5 * 3}px;animation-delay:-${(R(j, 3) / 14).toFixed(2)}s;animation-duration:${6 + j % 4}s;opacity:${.7 + j % 3 * .15}"></i>` : `<i style="left:${R(j, 1)}%;top:${R(j, 5) * .5}%;animation-delay:-${(R(j, 3) / 36).toFixed(2)}s"></i>`).join('');
         v.append(d);
     }
+    // 숨은 주인공 장면: 뒤에서 퍼지는 빛, 얼음 다리, 남겨 둔 눈꽃
+    const FLK = (c = '#fff') => svg('0 0 100 100', window.Art.flake(50, 50, 40, c, 9));
+    const SGX = { hero: `<i class="hray"></i><i class="hring"></i>${Array.from({ length: 8 }, (_, i) => `<i class="hfl" style="--a:${i * 45}deg;--k:${i}">${FLK()}</i>`).join('')}`, bye: `<i class="left1">${FLK('#8fd0fb')}</i>`,
+        bridge: `<i class="ibr">${svg('0 0 600 120', '<path d="M-10 118Q300-36 610 118" fill="none" stroke="#4f97dc" stroke-width="46"/><path d="M-10 112Q300-42 610 112" fill="none" stroke="#bfe6ff" stroke-width="32"/><path d="M-10 102Q300-52 610 102" fill="none" stroke="#fff" stroke-width="7" opacity=".9"/><path d="M60 92v28M150 62v58M240 44v76M330 42v78M420 56v64M510 82v38" stroke="#6fb4ea" stroke-width="10" stroke-linecap="round" opacity=".8"/>')}</i>` };
     function story() {
         const c = CHAPTERS[G.ch], all = pages(), [pg, id] = all[G.st.i], was = [...$('sg').children].map(e => e.dataset.f), rv = G.rv || (G.rv = []);
         show('story');
@@ -4392,7 +4432,8 @@ var _a, _b;
             $('sf').innerHTML = window.Scene.front(G.ch);
             $('sv').dataset.n = G.ch;
         }
-        weather();
+        weather(pg.x);
+        $('ss').dataset.x = pg.x || '';
         $('st').textContent = `${G.ch + 1}장 ${c.place}`;
         $('sn2').textContent = G.stage ? `${G.stage + 1}번째 이야기` : '';
         $('se').textContent = c.e;
@@ -4400,7 +4441,7 @@ var _a, _b;
         const g = $('sg');
         g.style.setProperty('--n', pg.who.length);
         g.className = 'live n' + pg.who.length;
-        g.innerHTML = pg.who.map((w, i) => { window.Art.mood = w.mood; const L = store.looks[w.id], s = L && active(false, L).pop(), h = friendSVG(w.id, false, L) + (s ? fx(s.fx, 5) : ''); window.Art.mood = ''; return `<button class="ch${was.includes(w.id) ? '' : w.move === 'run' ? ' dash' : ' come'} ${w.move}" data-f="${w.id}" style="--i:${i}"><span class="mv">${h}</span>${MARK[w.mood] ? `<b class="mk ${w.mood}">${MARK[w.mood]}</b>` : ''}</button>`; }).join('');
+        g.innerHTML = pg.who.map((w, i) => { window.Art.mood = w.mood; const L = store.looks[w.id], s = L && active(false, L).pop(), h = friendSVG(w.id, false, L) + (s ? fx(s.fx, 5) : ''); window.Art.mood = ''; return `<button class="ch${was.includes(w.id) ? '' : w.move === 'run' ? ' dash' : ' come'} ${w.move}" data-f="${w.id}" style="--i:${i}"><span class="mv">${h}</span>${MARK[w.mood] ? `<b class="mk ${w.mood}">${MARK[w.mood]}</b>` : ''}</button>`; }).join('') + (SGX[pg.x] || '');
         $('sx').innerHTML = rich(pg.t);
         $('sw').innerHTML = wordsOf(pg.t).map((w, i) => `<button class="wb${rv.includes(w) ? ' got' : ''}" data-w="${w}" style="--i:${i}" aria-label="${w} 뜻 보기">${bubble(w, rv.includes(w))}</button>`).join('');
         $('sd').innerHTML = all.length > 1 ? all.map((_, i) => `<i class="${i === G.st.i ? 'on' : ''}"></i>`).join('') : '';
@@ -5073,7 +5114,7 @@ var _a, _b;
         const prize = nth === 2 ? FURN.find(f => f.ch === G.ch + 1) : nth === 3 ? WALLS.find(f => f.ch === G.ch + 1) : null, gift = prize || (G.first ? ITEMS.find(x => x.from === pr) : null), got = G.had ? Object.keys(s.know).filter(w => s.know[w] >= NEED && !G.had.includes(w)) : [], L = [];
         if (gift)
             L.push({ pic: (prize === null || prize === void 0 ? void 0 : prize.id) ? svg('0 0 100 100', prize.d()) : prize ? `<div style="width:100%;height:100%;border-radius:50%;background:${prize.bg}"></div>` : figure(pr, 9), pal: figure(pr, 8), t: `${eul(prize ? prize.n : GIFTS[pr])} 받았어!`, en: enBtn(gift.say ? gift.say[0] : 'You got ' + gift.e + '!', gift.say ? jk(gift.say[0]) : key(gift.e), gift.r || null), say: ['p3', key(UI.got), key(gift.e), ...(gift.say ? [jk(RANKS[gift.r][0] + '!'), jk(gift.say[0])] : [])], then: () => burst($('newf'), 'sparks', gift.r || 2) });
-        const hero = nth === 1 && G.ch + 1 === HERO.at ? HERO.id : null;
+        const hero = nth === 1 && G.ch + 1 === HERO.at && !s.hero7 ? HERO.id : null;
         for (const id of nth === 1 ? [pr, hero, { 1: 'c-danbi', 3: 'c-haram', 8: 'c-bogeul', 14: 'c-pogeun' }[G.ch + 1]].filter(Boolean) : []) {
             const f = FRIENDS.find(x => x.id === id);
             L.push({ meet: id, pic: friendSVG(id), t: `새 친구 ${f.name}!`, en: enBtn('You met ' + f.e + '!', key(f.e)), say: [] });
