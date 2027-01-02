@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 11:21"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 11:28"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -729,7 +729,7 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 #beads i:not(.on):not(.now){background:#a99fc4}#beads i.on{box-shadow:0 0 0 2px #c98a00}
 .hb{background:#b3abca}.hb i{background:#ff9f1c}.ai>em .hb{height:12px;width:72px}
 .fr.locked .bd{opacity:.6}
-@media(min-width:601px){.ai>em{margin-top:10px}#room .left>.ownr+*{margin-top:0}#rgS b{font-size:20px;padding:11px 16px}}
+@media(min-width:601px){.ai>em{margin-top:10px}#room .left>.ownr+*{margin-top:0}#room .ms:has(.own[hidden]) #rgS b{font-size:20px;padding:11px 16px}#room .ms.hs14 #rgS b{font-size:20px;padding:11px 16px}}
 @media(min-width:700px) and (min-height:620px){#mapl .pt em{font-size:18px}#adult small,#adult span{font-size:17px}.friend .en,#grid .en{font-size:20px}}
 @media(orientation:landscape) and (min-height:620px){#opts:not(.p3):not(.p4) .opt.p{max-width:min(42vh,360px)}}
 @media(max-width:600px) and (orientation:portrait){#opts:not(.p3):not(.p4) .opt.p{max-width:min(28vh,44vw)}
@@ -753,7 +753,10 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 @media(orientation:landscape) and (min-width:900px) and (min-height:620px){#rm{width:min(52vw,calc((100vh - 150px)*1.3))}#quiz:has(#opts.p3) #play{grid-template-columns:minmax(0,3fr) minmax(0,8fr)}#quiz.hs25 #play{grid-template-columns:minmax(0,3fr) minmax(0,8fr)}#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(36vh,300px)}}
 @media(max-width:600px){#byF .big{padding-left:8px;padding-right:8px;min-width:0}#byF .en{font-size:17px;letter-spacing:-.02em}#wkQ .en{font-size:clamp(18px,5.2vw,23px);letter-spacing:-.02em}}
 @media(min-width:700px) and (min-height:620px){#grid .en{font-size:22px}#grid small{font-size:19px}#bkT button{font-size:22px;min-height:54px;padding:0 22px}#bkM{font-size:22px}.sg b{font-size:20px}}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 11:21)</div>
+/* 답을 맞힌 뒤: 그림을 줄여 설명과 다음 단추가 모두 보이게 */
+@media(max-width:600px) and (orientation:portrait){#quiz.solved #opts:not(.p3):not(.p4) .opt.p,#quiz.solved #opts.p3 .opt.p,#quiz.solved #opts.p3 .opt:last-child,#quiz.solved #opts.p4 .opt.p{max-width:min(17vh,34vw)}#quiz.solved #opts.p2:not(.snd) .opt.p,#quiz.solved #opts.p3:not(.snd) .opt.p{max-width:min(20vh,38vw)}#quiz.solved #hostbox{width:min(10vh,20vw)}#quiz.solved #clue{padding-top:6px;padding-bottom:6px}}
+#room .ownr{flex-wrap:wrap}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 11:28)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -4884,7 +4887,7 @@ var _a, _b;
                         setTimeout(() => x.classList.remove('hint'), 1600);
                         break;
                     }
-            $('foot').textContent = '괜찮아, 다음에 올 말을 찾아보자!';
+            $('foot').innerHTML = '<span>괜찮아, 다음에 올 말을 찾아보자!</span>';
             host('shy');
             say(...(type === 'build' ? [slug(v)] : []), slug(t));
             return;
@@ -4904,7 +4907,7 @@ var _a, _b;
                 for (const x of $('opts').querySelectorAll('.opt'))
                     if (x.dataset.o === good)
                         x.classList.add('hint');
-            $('foot').textContent = '괜찮아, 다시 골라 보자!';
+            $('foot').innerHTML = '<span>괜찮아, 다시 골라 보자!</span>';
             host('shy');
             say(pick(['t1', 't2']), ...(G.q.by ? [G.q.by[0]] : [slug(t)]));
             return;
