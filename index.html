@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 09:34"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 09:53"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -707,7 +707,7 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 .again,.sh,.ew,#se,#dsE,#rgS,#dSw button,#dMix,#dReset,#dg3{position:relative}
 .again::after,.sh::after,.ew::after,#se::after,#dsE::after,#rgS::after,#dSw button::after,#dMix::after,#dReset::after,#dg3::after{content:"";position:absolute;inset:-6px -3px;border-radius:inherit}
 #parts button,#dTabs button,#rTabs button,.tabs button{min-height:44px;min-width:44px}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 09:34)</div>
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 09:53)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -2393,7 +2393,7 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
         red: '빨간색', blue: '파란색', yellow: '노란색', green: '초록색', pink: '분홍색', hello: '안녕, 반가워', bye: '안녕, 잘 가', 'thank you': '고마워', 'good night': '잘 자', 'good job': '참 잘했어' };
     // 숨은 주인공이 스쳐 가는 쪽. 음성 번호가 밀리지 않게 장의 맨 끝(9번부터)에 더합니다.
     T[6].push(['p-raon/wow/shake p-naeun//come2', '휘청! 연이 뚝 떨어지려는 순간, 처음 보는 공주가 지팡이를 흔들었어요. 사르르! {snow}이 내려와 연을 포근히 받쳐 줬어요.'], ['p-raon/wow/hop c-haram/wow/sway', '«P:{Thank you}! 그런데 너는 누구니?» 대답 대신 눈꽃 하나가 반짝. 공주는 어느새 사라지고 없었어요.']);
-    T[11].push(['p-hangyeol/wow/hop c-danbi/wow/sway', '그때 창문으로 눈꽃 하나가 팔랑! 바람 언덕에서 본 그 {snow}이에요. 마지막 톱니가 사르르 움직였어요. 누가 도와준 걸까요?']);
+    T[11].push(['p-hangyeol/wow/hop p-naeun/laugh/come2', '그때 창문으로 눈꽃 하나가 팔랑! 나은 공주의 {snow}이에요. 마지막 톱니가 사르르 움직였어요. 고마워요, 나은 공주!']);
     const page = ([w, t]) => ({ who: w.split(' ').map(x => { const [id, mood = '', move = ''] = x.split('/'); return { id: WHO[id] || id, mood, move: move || 'sway' }; }), t });
     // 글을 나눈 조각: { en } 영어, { ko } 우리말. v는 말하는 인물(없으면 이야기꾼)
     function parts(t) {
@@ -2602,7 +2602,7 @@ var _a;
     M['p-naeun'] = { b: 18, o: ['star', 'snow', 'cloud'], t: [
             ['/sway', '구름보다 높은 얼음 성에 눈꽃 공주가 살아요. 이름은 나은! 지팡이를 흔들면 {snow}이 노래하듯 내려와요.'],
             ['shy/peek', '바람 언덕에서 연을 구해 준 공주, 기억나요? {hello} 하고 싶었는데 부끄러워서, 눈꽃만 남기고 숨었대요.'],
-            ['laugh/hop', '멈춘 시계탑도 나은 공주가 몰래 도와줬어요. 이제는 숨지 않아요. 나은 공주도 우리 {friend}예요!']
+            ['laugh/hop', '이제는 숨지 않아요. 나은 공주도 우리 {friend}예요! 다음 모험도 함께해요.']
         ],
         s: ["Let's play in the snow!", '우리 같이 눈밭에서 놀자!'] };
     window.Meet = { M };
@@ -3655,8 +3655,8 @@ var _a, _b;
             gems -= +((_a = own[k]) === null || _a === void 0 ? void 0 : _a.cost) || 0;
         return memo = { day: today, done, met, h, last, gems: Math.max(0, gems), all: all2, base, own, know, bag, hearts, did, adv, guests };
     }
-    // 숨은 주인공. 7장에 잠깐 나오고, at 장을 처음 끝내면 친구가 되어 꾸미기와 모험에서 고를 수 있습니다.
-    const HERO = { id: 'p-naeun', peek: 7, at: 12 };
+    // 숨은 주인공. 7장 이야기 중간에 잠깐 나오고, at 장을 처음 끝내면 친구가 되어 꾸미기와 모험에서 고를 수 있습니다.
+    const HERO = { id: 'p-naeun', peek: 7, at: 7 };
     const isOpen = n => store.open || n === 1 || !!stats().done[n - 1];
     const plus = (k, n) => { const [y, m, d] = k.split('-').map(Number), x = new Date(y, m - 1, d + n); return dayKey(x); };
     const weak = e => e && e.run < 3 ? Math.min(3, e.miss) : 0; // 자주 틀렸고 아직 덜 익힌 정도
@@ -3711,7 +3711,7 @@ var _a, _b;
         const { met, hearts } = stats(), order = { princess: 0, cast: 1, fairy: 2 };
         $('cnt').textContent = `${met.size}명`;
         $('bkM').textContent = '친구를 누르면 이야기를 들을 수 있어!';
-        $('grid').innerHTML = [...FRIENDS].sort((a, b) => order[a.kind] - order[b.kind]).map(f => { const y = met.has(f.id); return `<button data-f="${f.id}"><span class="ph">${friendSVG(f.id, !y, store.looks[f.id])}</span><b>${y ? f.name : '?'}</b>${y ? `<span class="en">${f.e}</span>` : ''}${y && hearts[f.id] ? `<span class="hts" aria-label="부탁을 ${hearts[f.id]}번 들어줬어요">${heartRow(hearts[f.id])}</span>` : ''}<small>${y ? f.line : f.hidden ? stats().done[HERO.peek] ? '눈꽃을 남기고 사라졌어요' : '숨어 있는 친구예요' : { princess: '챕터를 끝내면 만나요', cast: '이야기 속에서 만나요', fairy: '선물 상자에서 나와요' }[f.kind]}</small></button>`; }).join('');
+        $('grid').innerHTML = [...FRIENDS].sort((a, b) => order[a.kind] - order[b.kind]).map(f => { const y = met.has(f.id); return `<button data-f="${f.id}"><span class="ph">${friendSVG(f.id, !y, store.looks[f.id])}</span><b>${y ? f.name : '?'}</b>${y ? `<span class="en">${f.e}</span>` : ''}${y && hearts[f.id] ? `<span class="hts" aria-label="부탁을 ${hearts[f.id]}번 들어줬어요">${heartRow(hearts[f.id])}</span>` : ''}<small>${y ? f.line : f.hidden ? `${HERO.at}장을 끝내면 만나요` : { princess: '챕터를 끝내면 만나요', cast: '이야기 속에서 만나요', fairy: '선물 상자에서 나와요' }[f.kind]}</small></button>`; }).join('');
     }
     function adult() { var _a; status(); advNote(); $('open').checked = store.open; (_a = window.ParentView) === null || _a === void 0 ? void 0 : _a.mount($('pv'), { cards: window.Cards, sessions: Object.values(sessions()) }); }
     function levels() { $('spd').innerHTML = Object.entries(SPD).map(([k, l]) => `<label class="lv sp"><input type="radio" name="spd" value="${k}"${+k === (store.spd || 2) ? ' checked' : ''}>${l[1]}</label>`).join(''); $('lvs').innerHTML = Object.entries(LEVELS).map(([k, l]) => `<label class="lv"><input type="radio" name="lv" id="lv${k}" value="${k}"${+k === store.level ? ' checked' : ''}>${l.t}<small>${l.d}</small></label>`).join(''); $('open').checked = store.open; $('cap').checked = store.cap; }
