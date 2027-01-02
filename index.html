@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 11:39"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 11:58"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -763,7 +763,13 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 @media(max-height:480px) and (orientation:landscape){#advM{display:none}.ai .land{width:96%}.rq{right:50%;top:-2%;transform:translateX(50%);padding:2px 5px 2px 2px;flex-direction:row}.ai:has(.rq) .rq{right:50%;top:-2%;transform:translateX(50%);padding:2px 5px 2px 2px;flex-direction:row}.ai.hs18 .rq{right:50%;top:-2%;transform:translateX(50%);padding:2px 5px 2px 2px;flex-direction:row}.ai .fy{width:27px;height:27px}.ai .wd1{width:25px;height:25px}#grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#grid b{font-size:18px}#quiz.solved{padding-top:3px;padding-bottom:3px;gap:2px}#quiz.solved #opts .opt.p{max-width:42vh}#quiz.solved #opts.ox .see{width:26vh}#quiz.solved #clue .en{display:none!important}#quiz.solved #foot{font-size:17px;line-height:1.2;gap:10px}#quiz.solved #foot>span{padding:3px 14px}#quiz.solved #clue .pic{width:46px;height:46px}}
 /* 쪽이 넘어갈 때 먼 배경과 맨 앞 풀이 서로 다르게 움직여 깊이가 생김 */
 #sv{transform:translate3d(calc(var(--px,0)*-1.6%),0,0) scale(1.05);transition:transform 1.5s cubic-bezier(.2,.7,.3,1);will-change:transform}#sf{transform:translate3d(calc(var(--px,0)*2.6%),0,0);transition:transform 1.5s cubic-bezier(.2,.7,.3,1)}@media(prefers-reduced-motion:reduce){#sv,#sf{transition:none}}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 11:39)</div>
+/* 섬 위로 천천히 지나가는 구름 그늘 */
+#ww .cshade{position:absolute;left:-520px;top:220px;width:620px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(29,43,69,.15),rgba(29,43,69,.1) 60%,rgba(29,43,69,0));pointer-events:none;animation:cshade 46s linear infinite;animation-delay:-20s}
+@keyframes cshade{to{transform:translate3d(2300px,160px,0)}}
+@media (prefers-reduced-motion:reduce){#ww .cshade{display:none}}
+@media(max-width:400px){#wkQ{padding-left:7px;padding-right:9px;gap:4px}#wkQ svg{width:23px;height:23px}#wkQ .en{font-size:clamp(17px,4.9vw,20px)}}
+#mtX2,#sx,#trT{text-wrap:pretty}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 11:58)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -2053,18 +2059,20 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     const LIVE = { pond: [['bfly', 420, 520, 260, -90, 17, 54], ['bfly2', 1180, 560, -300, -60, 21, 48], ['bfly3', 760, 320, 240, 60, 19, 46], ['lady', 240, 980, 330, 20, 30, 46]], jelly: [['bean', 260, 560, 260, 10, 22, 52], ['bean', 1400, 960, -280, 20, 26, 46], ['bfly', 700, 400, 280, -40, 18, 50], ['bfly2', 1120, 700, -260, -60, 20, 46]], ice: [['peng', 260, 640, 250, 20, 24, 66], ['peng', 330, 660, 250, 20, 24, 48], ['peng', 1420, 560, -240, 30, 28, 60], ['bfly3', 800, 420, 260, -50, 20, 46]], cloud: [['plane', 300, 420, 520, -90, 20, 60], ['plane', 1400, 620, -480, 70, 25, 52], ['bfly', 600, 600, 220, -70, 18, 48], ['bfly2', 1120, 420, -220, 50, 21, 46]], deep: [['jfish', 340, 620, 160, -110, 20, 66], ['jfish', 1380, 620, -170, -90, 24, 56], ['shors', 700, 470, 260, 40, 22, 54], ['jfish', 1060, 560, 120, -80, 27, 46]], moon: [['alien', 260, 560, 260, 20, 24, 58], ['alien', 1380, 680, -260, 20, 28, 50], ['comet', 500, 420, 620, -140, 16, 56], ['comet', 1300, 420, -520, 90, 23, 44]] };
     // 밟는 곳의 움직임: 물결, 반짝임, 숨 쉬는 빛, 올라오는 방울
     const padLive = ([x, y, k]) => k === 'splash' || k === 'jump' ? [0, 1].map(i => `<i class="rip ${k}" style="left:${x}px;top:${y - (k === 'jump' ? 8 : 6)}px;animation-delay:${-i * 1.6}s"></i>`).join('') : [[-70, -10], [10, -34], [66, 14]].map((q, i) => `<i class="${k === 'pop' ? 'rise' : 'glint'}" style="left:${x + q[0]}px;top:${y + q[1]}px;animation-delay:${-i * 1.1}s"></i>`).join('');
-    const live = id => G[id].z.map(padLive).join('') + LIVE[id].map(([k, x, y, dx, dy, t, w], i) => `<i class="crt" style="left:${x}px;top:${y}px;width:${w}px;z-index:${y};--dx:${dx}px;--dy:${dy}px;--d1:${dx < 0 ? -1 : 1};--d2:${dx < 0 ? 1 : -1};animation-duration:${t}s;animation-delay:${-i * 5.3}s"><svg viewBox="0 0 62 58" aria-hidden="true" style="animation-delay:${-i * .4}s">${CR[k]()}</svg></i>`).join('');
+    const live = id => (id === 'deep' ? '' : '<i class="cshade"></i>') + G[id].z.map(padLive).join('') + LIVE[id].map(([k, x, y, dx, dy, t, w], i) => `<i class="crt" style="left:${x}px;top:${y}px;width:${w}px;z-index:${y};--dx:${dx}px;--dy:${dy}px;--d1:${dx < 0 ? -1 : 1};--d2:${dx < 0 ? 1 : -1};animation-duration:${t}s;animation-delay:${-i * 5.3}s"><svg viewBox="0 0 62 58" aria-hidden="true" style="animation-delay:${-i * .4}s">${CR[k]()}</svg></i>`).join('');
     // 바닥: 색 얼룩, 작은 무늬와 꽃밭, 그 위에 오솔길, 가장자리, 큰 볼거리
     const ground = id => {
         const g = G[id], R = i => { const v = Math.sin(i * 91.7 + id.length * 13.1) * 43758.5; return v - Math.floor(v); };
         const tuft = Array.from({ length: 90 }, (_, i) => { const x = 60 + R(i) * (W - 120), y = 70 + R(i + 200) * (H - 120); return id === 'moon' ? el(x, y, 10 + R(i + 9) * 22, 5 + R(i + 9) * 10, g.dk) : id === 'ice' ? c(x, y, 3 + R(i + 9) * 4, '#fff') : id === 'cloud' ? (i % 2 ? '' : el(x, y, 30 + R(i) * 40, 10 + R(i) * 10, '#fff', 'opacity=".5"')) : id === 'jelly' ? s(`M${x} ${y}l9 5`, ['#ff8fa8', '#ffd75e', '#8fd6f2', '#8fe08a'][i % 4], 6) : id === 'deep' ? s(`M${x} ${y}q10-7 20 0t20 0`, '#ffffff', 3, 'opacity=".35"') : i % 3 ? s(`M${x} ${y}q-3-9-8-12M${x} ${y}q0-9 1-15M${x} ${y}q3-8 8-11`, '#5fae6c', 3.4) : petal(x, y, 6, i % 2 ? '#fff' : '#ffb3cf', '#ffd75e'); }).join('');
         const blob = Array.from({ length: 12 }, (_, i) => el(R(i + 50) * W, R(i + 70) * H, 120 + R(i) * 160, 60 + R(i) * 80, g.dk, 'opacity=".7"')).join('');
+        // 언덕: 아래쪽에 옆면이 보이고 위가 밝아 땅이 솟아 보입니다.
+        const hill = [[190, 520, 210, 92], [640, 610, 150, 62], [1090, 520, 170, 70], [1500, 620, 200, 88], [640, 960, 230, 86], [1080, 960, 190, 74], [1420, 1040, 210, 78], [820, 300, 190, 66], [200, 1010, 190, 74]].map(([x, y, a, b]) => el(x + 10, y + 34, a * 1.04, b, '#1d2b45', 'opacity=".1"') + el(x, y + 20, a, b, g.ed, 'opacity=".55"') + el(x, y, a, b, g.dk) + el(x, y - 3, a * .97, b * .93, g.base) + el(x - a * .16, y - b * .3, a * .62, b * .42, '#fff', 'opacity=".22"')).join('');
         const rim = Array.from({ length: 52 }, (_, i) => { const t = i / 52 * 2 * (W + H), q = t < W ? [t, 0] : t < W + H ? [W, t - W] : t < 2 * W + H ? [2 * W + H - t, H] : [0, 2 * (W + H) - t], z = 66 + R(i) * 34; return [q[0], q[1], z, i]; });
         const edge = rim.map(q => c(q[0] + 4, q[1] + 10, q[2] + 8, '#1d2b45', 'opacity=".12"')).join('') + rim.map(q => c(q[0], q[1], q[2], g.ed)).join('') + rim.map(q => c(q[0] - 8, q[1] - 10, q[2] * .74, '#fff', 'opacity=".13"') + (id === 'pond' || id === 'jelly' ? petal(q[0] + (R(q[3] + 5) - .5) * q[2], q[1] + (R(q[3] + 8) - .5) * q[2], 8, ['#fff', '#ffb3cf', '#ffe08f'][q[3] % 3], '#ffd75e') : c(q[0] + (R(q[3] + 5) - .5) * q[2], q[1] + (R(q[3] + 8) - .5) * q[2], 7, '#fff', 'opacity=".5"'))).join('');
         const way = 'M850 1150Q820 900 850 700T520 520 300 300M850 700q160-60 380-40t260-330M850 700Q620 840 360 900M1180 655q60 160 300 220';
         // 오솔길은 그늘진 가장자리, 흙, 밝은 가운데 세 겹이고 군데군데 징검돌이 있습니다. 꽃밭은 여러 송이씩 모여 핍니다.
         const beds = Array.from({ length: 13 }, (_, i) => { const x = 170 + R(i + 300) * (W - 340), y = 190 + R(i + 330) * (H - 340); return el(x, y + 12, 52, 18, '#1d2b45', 'opacity=".07"') + [[-34, 4], [-16, -9], [2, 7], [20, -7], [38, 5]].map((q, k) => id === 'pond' ? s(`M${x + q[0]} ${y + q[1]}v16`, '#5fae6c', 3.4) + petal(x + q[0], y + q[1], 8, ['#ffb3cf', '#fff', '#ffe08f', '#d9c2ff'][(i + k) % 4], '#ffb92e') : id === 'jelly' ? c(x + q[0], y + q[1], 9, ['#ff8fa8', '#ffd75e', '#8fd6f2', '#8fe08a'][(i + k) % 4]) + c(x + q[0] - 3, y + q[1] - 3, 2.6, '#fff') : id === 'deep' ? star5(x + q[0], y + q[1], 9, ['#ffb08a', '#ffd75e', '#ff9fb8'][(i + k) % 3]) : id === 'moon' ? star5(x + q[0], y + q[1], 7, ['#fff6c4', '#fff'][k % 2]) : spark(x + q[0], y + q[1], 9, id === 'ice' ? '#9fcdf5' : '#fff')).join(''); }).join('');
-        return `<svg class="gr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><radialGradient id="wg" cx=".32" cy=".2" r=".95"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d2b45" stop-opacity=".16"/></radialGradient></defs><path d="M0 0h${W}v${H}H0z" fill="${g.base}"/>${blob}<path d="M0 0h${W}v${H}H0z" fill="url(#wg)"/>${tuft}${beds}${s(way, '#1d2b45', 92, 'opacity=".09"')}${s(way, g.path, 78)}${s(way, '#fff', 44, 'opacity=".3"')}${s(way, '#1d2b45', 9, 'opacity=".1" stroke-dasharray="1 58"')}${g.z.map(z => pad(...z, id)).join('')}${edge}${marks(id)}</svg>`;
+        return `<svg class="gr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><radialGradient id="wg" cx=".32" cy=".2" r=".95"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d2b45" stop-opacity=".16"/></radialGradient></defs><path d="M0 0h${W}v${H}H0z" fill="${g.base}"/>${blob}<path d="M0 0h${W}v${H}H0z" fill="url(#wg)"/>${hill}${tuft}${beds}<g transform="translate(4 20)">${s(way, '#1d2b45', 88, 'opacity=".13"')}</g><g transform="translate(0 11)">${s(way, g.path, 80)}${s(way, '#1d2b45', 80, 'opacity=".2"')}</g>${s(way, g.path, 78)}${s(way, '#fff', 44, 'opacity=".3"')}${s(way, '#1d2b45', 9, 'opacity=".1" stroke-dasharray="1 58"')}${g.z.map(z => pad(...z, id)).join('')}${edge}${marks(id)}</svg>`;
     };
     // 놓을 자리: 서로 떨어져 있고 연못 위가 아닌 자리를 섞어 돌려줍니다.
     const slots = id => { const a = []; for (let y = 270; y <= H - 130; y += 165)
@@ -2446,7 +2454,7 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
             ['p-boni sareu//hop', '보니의 첫 {magic} 숙제! 주문을 순서대로 읽어야 이불이 날아요.'], ['p-boni/laugh/float sareu/laugh/float', '성공! 포근이를 닮은 {bed}가 둥실둥실 배달됐어요.'],
             ['p-boni/sleep/sway jjakjjak//sway', '{moon}이 떴어요. 잠자리에 들기 전에 친구들에게 하나씩 인사해요.'], ['p-boni/sleep/sway G/sleep/sway B/sleep/sway', '{good night}, 반짝섬. 내일 또 새로운 이야기가 기다리고 있어요.']]
     ];
-    const CHEER = [['D/laugh/hop', '조금만 더! 용사 단비가 냄비 뚜껑을 {drum}처럼 두드리며 응원해요.'], ['H/laugh/hop', '하람 왕자가 {map}에 반짝 표시를 했어요. 벌써 절반이나 왔대요!'], ['B/laugh/sway', '보글 마녀가 모자에서 김을 퐁! 우리도 두 팔을 들고 {jump}해 볼까요?'], ['G/laugh/hop', '포근이가 꼬리로 바닥을 통통 쳐요. «G:{good job}! 아주 잘하고 있어!»']];
+    const CHEER = [['D/laugh/hop', '조금만 더! 용사 단비가 냄비 뚜껑을 {drum}처럼 두드리며 응원해요.'], ['H/laugh/hop', '하람 왕자가 {map}에 반짝 표시를 했어요. 벌써 절반이나 왔대요!'], ['B/laugh/sway', '보글 마녀가 모자에서 김을 퐁! {jump}! 우리도 두 팔을 들고 폴짝 뛰어 볼까요?'], ['G/laugh/hop', '포근이가 꼬리로 바닥을 통통 쳐요. «G:{good job}! 아주 잘하고 있어!»']];
     // 단어 그림에 없는 말의 뜻
     const MORE = { magic: '마법', name: '이름', 'name tag': '이름표', friend: '친구', song: '노래', map: '지도', color: '색깔', rainbow: '무지개', rain: '비', wind: '바람', sea: '바다', night: '밤', dream: '꿈', window: '창문', witch: '마녀', dragon: '용',
         big: '커다란', small: '작은', happy: '기뻐요', sad: '슬퍼요', slow: '천천히', run: '달려요', jump: '폴짝 뛰어요', fly: '날아요', sing: '노래해요', dance: '춤춰요', sleep: '잠자요', smile: '방긋 웃어요', open: '열어요', clap: '손뼉 쳐요', help: '도와줘요', go: '출발', stop: '멈춰요',
@@ -2496,34 +2504,34 @@ var _a;
             '먼 훗날 검은 호수로 돌아갔어요. 물속에서 손이 쑥 나와 검을 받았지요. {Thank you}, 엑스칼리버!'],
         'pond-goldenaxe': ['그리스 이솝 우화', 'https://read.gov/aesop/102.html', 't:help w:tree f:happy',
             '나무꾼이 {tree}를 베다가 도끼를 물에 퐁당 빠뜨렸어요. «D:{Help me, please}!»',
-            '물에서 헤르메스 신이 {gold} 도끼를 들고 나왔어요. 이게 네 것이냐? «D:{no}! 아니에요.»',
+            '물에서 헤르메스 신이 {gold} 도끼를 들고 나왔어요. «H:이게 네 것이냐?» «D:{no}! 아니에요.»',
             '은도끼도 {no}! 낡은 쇠도끼가 나오자 나무꾼이 웃었어요. «D:{yes}! 그게 제 거예요.»',
             '정직한 나무꾼에게 신은 도끼 세 개를 모두 주었어요. {I am happy}! 정직한 마음이 준 보물이에요.'],
         'jelly-magicclub': ['우리나라 옛이야기 도깨비방망이', E + 'E0015530', 'v:dance f:hungry v:run',
-            '착한 나무꾼이 개암 세 알을 주웠어요. 아버지 하나, 어머니 하나, 나 하나! 착한 {friend}지요?',
-            '{night}가 되어 빈집에 숨었는데, 도깨비들이 {dance}하며 들어왔어요. 방망이를 치니 물건이 뚝딱!',
-            '{I am hungry}! 나무꾼이 개암을 딱 깨물자, 도깨비들이 깜짝 놀라 {run}했어요.',
+            '착한 나무꾼이 개암 세 알을 주웠어요. «D:아버지 하나, 어머니 하나, 나 하나!» 착한 {friend}지요?',
+            '{night}가 되어 빈집에 숨었는데, {dance}! 도깨비들이 춤추며 들어왔어요. 방망이를 치니 물건이 뚝딱!',
+            '{I am hungry}! 나무꾼이 개암을 딱 깨물자, {run}! 도깨비들이 깜짝 놀라 달아났어요.',
             '두고 간 방망이를 두드려요. 금 나와라 뚝딱! {gold}가 우르르! 착한 사람에게 온 보물이래요.'],
         'jelly-magicbeanstalk': ['영국 옛이야기 잭과 콩나무', W + 'Jack_and_the_Beanstalk', 't:morning w:cloud v:sing',
             '영국에 사는 잭은 소를 {magic} 콩 한 줌과 바꿨어요. 엄마는 콩을 창밖으로 휙 던졌지요.',
             '{Good morning}! 아침에 보니 콩나무가 하늘까지 자라 있었어요. 쑥쑥, 쭉쭉!',
-            '잭이 {cloud} 위로 올라가자 {gold} 알을 낳는 닭과 혼자 {sing}하는 하프가 있었대요.',
+            '잭이 {cloud} 위로 올라가자 {gold} 알을 낳는 닭이 있었대요. {sing}! 혼자 노래하는 하프도 있었고요.',
             '바로 그 콩나무예요! 네 방에 심으면 {cloud}까지 닿을지도 몰라요.'],
         'ice-foldingship': ['북유럽 신화의 배 스키드블라드니르', W + 'Sk%C3%AD%C3%B0bla%C3%B0nir', 'w:boat t:play s:small:boat',
             '북쪽 나라 옛이야기예요. 솜씨 좋은 난쟁이들이 프레이 신에게 {boat}를 만들어 주었어요.',
             '돛을 올리면 언제나 딱 좋은 {wind}가 불어요. 배가 {sea} 위를 씽씽 달려요.',
-            '«P:{Let\'s play}!» 하늘나라 신들이 모두 타도 자리가 남을 만큼 {big}한 배예요.',
+            '«P:{Let\'s play}!» 하늘나라 신들이 모두 타도 자리가 남아요. {big}! 아주아주 커다란 배거든요.',
             '그런데 다 타고 나면 손수건처럼 착착 접혀요. {a small boat}! 주머니에 쏙 들어가요.'],
         'ice-magicapple': ['북유럽 신화의 이둔과 사과', 'https://www.worldhistory.org/Idun/', 'w:apple v:jump i:apple',
             '북쪽 하늘나라에 이둔이라는 여신이 살았어요. 이둔은 신기한 {apple}을 소중히 지켰어요.',
-            '신들도 나이가 들면 몸이 {slow}해졌대요. 그때 이둔이 사과를 주어요. {Here you are}!',
-            '한 입 아삭! 다시 힘이 나서 {run}하고 {jump}해요. 신들은 이 사과 덕분에 늘 젊었대요.',
+            '{slow}, 느릿느릿. 신들도 나이가 들면 몸이 느려졌대요. 그때 이둔이 사과를 내밀어요. «P:{Here you are}!»',
+            '한 입 아삭! {run}! {jump}! 다시 힘이 나서 달리고 뛰어요. 신들은 이 사과 덕분에 늘 젊었대요.',
             '그래서 모두가 이둔의 사과를 아꼈어요. 너도 말해 볼래? {I like apples}!'],
         'cloud-wingedshoes': ['그리스 신화의 헤르메스와 날개 신발', W + 'Talaria', 'w:shoe w:bird v:fly',
             '그리스 옛이야기에 헤르메스라는 신이 나와요. 하늘나라 소식을 전하는 심부름꾼이에요.  {letter}!',
             '헤르메스의 {shoe}에는 작은 날개가 달려 있어요. 신으면 {bird}만큼 빨라져요.',
             '{I can fly}! 바다도 산도 슝 넘어가요. 페르세우스라는 용사도 이 신발을 신었대요.',
-            '발을 톡톡 구르면 날개가 파닥파닥! 자, 어디로 {fly}해 볼까요?'],
+            '발을 톡톡 구르면 날개가 파닥파닥! {fly}! 자, 어디로 날아가 볼까요?'],
         'cloud-flyinghorse': ['그리스 신화의 페가수스', 'https://theoi.com/Ther/HipposPegasos.html', 'v:fly w:cloud w:star',
             '그리스 옛이야기 속 페가수스는 날개 달린 {horse}예요. {I can fly}! 아무도 탈 수 없었지요.',
             '어느 날 아테나 여신이 용사의 {dream}에 나타나 황금 고삐를 선물했어요.',
@@ -2537,8 +2545,8 @@ var _a;
         'deep-thesea': ['우리나라 삼국유사의 만파식적', E + 'E0017750', 'w:sun w:moon t:thanks',
             '아주 먼 옛날 신라 때 이야기예요. 동쪽 {sea}에 작은 산이 둥둥 떠왔어요.',
             '산에는 신기한 대나무가 있었어요. {sun}이 뜨면 둘이 되고, {moon}이 뜨면 하나가 됐지요.',
-            '{dragon}이 말했어요. «G:그 대나무로 피리를 만들어 보세요.» 왕은 {Thank you}! 하고 인사했어요.',
-            '나라에 걱정이 생길 때 피리를 불면 모두 편안해졌대요. 이름은 만파식적, 물결을 {sleep}하게 하는 피리예요.'],
+            '{dragon}이 말했어요. «G:그 대나무로 피리를 만들어 보세요.» 왕이 인사했어요. «H:{Thank you}!»',
+            '나라에 걱정이 생길 때 피리를 불면 모두 편안해졌대요. 이름은 만파식적! {sleep}, 거친 물결도 재우는 피리예요.'],
         'moon-rabbitsmortar': ['우리나라와 이웃 나라의 달토끼 이야기', W + 'Moon_rabbit', 'w:rabbit w:moon f:hungry',
             '둥근 {moon}을 가만히 보면 {rabbit}이 보이지요? 옛날 사람들은 달에 토끼가 산다고 했어요.',
             '토끼는 커다란 {tree} 아래에서 쿵덕쿵덕! 밤새 절구를 찧어요.',
@@ -2550,53 +2558,53 @@ var _a;
             '그날이 되자 {bird}들이 날아왔어요. 까마귀와 까치가 머리를 맞대고 {bridge}를 만들었지요.',
             '둘은 다리 위에서 꼭 만났어요. {I am happy}! 그날 내리는 {rain}은 기쁨의 눈물이래요.'],
         'ice-snowfox': ['핀란드의 불여우 이야기', W + 'Firefox_(mythology)', 'v:run w:tree w:star',
-            '핀란드에는 불여우 이야기가 전해 와요. 추운 밤마다 하얀 {snow} 위를 {run}한대요.',
+            '핀란드에는 불여우 이야기가 전해 와요. 추운 밤마다 {run}! 하얀 {snow} 위를 달린대요.',
             '꼬리가 {tree}를 스치면 반짝! 불꽃이 하늘로 날아올라요.',
             '하늘이 {green}, {pink}로 물들어요. 그게 바로 밤하늘의 커튼, 오로라래요!',
             '그래서 핀란드 말로 오로라는 여우의 불이에요. 이 아기 여우도 {star}를 보며 꼬리를 살랑!'],
         /* ---------- 지은 이야기: 레전드 ---------- */
         'pond-fireflywings': [0, 0, 'f:scared w:lamp v:fly', '달이 없는 밤, 꼬마 요정이 길을 잃었어요. «P:{I am scared}…»', '반딧불 백 마리가 날아와 요정의 등에 앉았어요. 등이 {lamp}처럼 환해졌어요.', '{I can fly}! 요정은 길 잃은 친구들을 데려다주었대요. 친절한 마음에만 켜지는 날개예요.'],
-        'pond-waterdragon': [0, 0, 'w:frog t:morning t:play', '연못 바닥에 {blue} 알이 하나 있었어요. 백 년 동안이나 {sleep}했대요.', '{frog}들이 날마다 인사했어요. «P:{Good morning}!» 그러자 알이 톡톡 열렸어요.', '아기 {dragon}이 처음 한 말은 {Let\'s play}! 인사해 준 친구를 언제나 지켜 준대요.'],
+        'pond-waterdragon': [0, 0, 'w:frog t:morning t:play', '연못 바닥에 {blue} 알이 하나 있었어요. {sleep}! 백 년 동안이나 쿨쿨 잤대요.', '{frog}들이 날마다 인사했어요. «P:{Good morning}!» 그러자 알이 톡톡 열렸어요.', '아기 {dragon}이 처음 한 말은 {Let\'s play}! 인사해 준 친구를 언제나 지켜 준대요.'],
         'pond-fishingrod': [0, 0, 'w:moon w:fish w:turtle', '연못에 비친 {moon}이 너무 예뻐서, 할아버지는 달을 낚아 보고 싶었어요.', '{fish}도 아니고 {turtle}도 아니고, 낚싯줄에 달빛이 걸렸어요. 반짝!', '달은 하늘에 돌려주고 달빛 한 가닥만 얻었대요. 그래서 밤마다 빛나요. {Good night}!'],
         'jelly-jellycrown': [0, 0, 'w:lemon w:apple w:crown', '젤리 언덕에 {rainbow}가 쿵 떨어졌어요. 일곱 색깔이 젤리 속으로 쏙!', '{yellow}는 {lemon} 맛, {green}은 {apple} 맛이 났어요. 서로 자기가 맛있대요.', '색깔들이 다투지 않고 손을 잡자 {crown}이 되었어요. 세상에 하나뿐이에요.'],
         'jelly-rainbowslide': [0, 0, 'w:cloud w:rabbit v:jump', '{cloud} 위에 사는 {rabbit}은 땅에 놀러 오고 싶었어요.', '무지개에게 부탁하자 말랑한 미끄럼틀이 되어 주었어요. «P:{I can jump}!»', '슝! 타고 내려오면서 웃으면 친구가 한 명 생긴대요. {smile}!'],
         'jelly-cookiecastle': [0, 0, 'f:cold w:cookie t:open', '언덕에 사는 {mouse}들은 집이 없었어요. «P:{I am cold}!»', '빵집 아저씨가 하룻밤 만에 {cookie} 벽과 {cheese} 창문으로 성을 지어 줬어요.', '성문에는 이렇게 쓰여 있어요. {Open the door}! 배고픈 친구는 누구든 들어와요.'],
-        'ice-crystalwings': [0, 0, 'v:dance w:bell f:sad', '가장 추운 밤, 눈송이 하나가 {I can dance}! 하며 내려왔어요.', '동굴의 {bell} 소리를 듣고 눈송이 천 개가 모여 날개가 되었어요.', '날개를 펴면 딩동! {I am sad} 하던 친구도 방긋 웃는대요.'],
-        'ice-icepalace': [0, 0, 'w:bear w:letter t:play', '얼음 궁전의 문지기 {bear}는 늘 혼자였어요. 아주 {sad}했지요.', '어느 날 {letter} 한 장이 왔어요. «P:{Let\'s play}!»', '문을 {open}하자 온 마을 친구가 들어왔어요. 그날부터 벽이 보석처럼 빛난대요.'],
-        'cloud-rainbowwings': [0, 0, 'w:bird f:happy v:fly', '색깔이 없는 하얀 {bird}가 살았어요. 친구들은 모두 알록달록한데 말이에요.', '{rain}이 그치자 무지개가 새를 꼭 안아 주었어요. {I am happy}!', '이제 {fly}할 때마다 하늘에 {rainbow}가 생겨요. 용기 내는 친구의 날개예요.'],
-        'cloud-cloudpony': [0, 0, 'v:run v:jump w:star', '구름 목장에 가장 {small}한 조랑말이 있었어요. 넘어져도 또 {run}!', '백 번 넘어지고 나서 드디어 {I can jump}! 별까지 폴짝 뛰었어요.', '그래서 갈기에 {star} 가루가 묻었대요. 포기하지 않는 친구를 태워 줘요.'],
+        'ice-crystalwings': [0, 0, 'v:dance w:bell f:sad', '가장 추운 밤, 눈송이 하나가 내려왔어요. «P:{I can dance}!»', '동굴의 {bell} 소리를 듣고 눈송이 천 개가 모여 날개가 되었어요.', '날개를 펴면 딩동! «D:{I am sad}…» 울던 친구도 방긋 웃는대요.'],
+        'ice-icepalace': [0, 0, 'w:bear w:letter t:play', '얼음 궁전의 문지기 {bear}는 늘 혼자였어요. «G:{sad}… 나는 슬퍼.»', '어느 날 {letter} 한 장이 왔어요. «P:{Let\'s play}!»', '{open}! 문을 활짝 열자 온 마을 친구가 들어왔어요. 그날부터 벽이 보석처럼 빛난대요.'],
+        'cloud-rainbowwings': [0, 0, 'w:bird f:happy v:fly', '색깔이 없는 하얀 {bird}가 살았어요. 친구들은 모두 알록달록한데 말이에요.', '{rain}이 그치자 무지개가 새를 꼭 안아 주었어요. {I am happy}!', '{fly}! 이제 날 때마다 하늘에 {rainbow}가 생겨요. 용기 내는 친구의 날개예요.'],
+        'cloud-cloudpony': [0, 0, 'v:run v:jump w:star', '구름 목장에 아주 작은 조랑말이 있었어요. {small}! 그래도 넘어지면 또 {run}!', '백 번 넘어지고 나서 드디어! «D:{I can jump}!» 별까지 폴짝 뛰었어요.', '그래서 갈기에 {star} 가루가 묻었대요. 포기하지 않는 친구를 태워 줘요.'],
         'cloud-sunshinestaff': [0, 0, 'w:sun w:clock t:morning', '늦잠꾸러기 {sun}이 안 일어나서 온 섬이 깜깜했어요.', '{clock}도 못 깨웠는데, 꼬마가 지팡이로 톡톡! «P:{Good morning}!»', '해님이 고마워서 지팡이에 {light}를 나눠 주었어요. 지금도 따뜻해요.'],
         'deep-ofwaves': [0, 0, 'w:turtle t:thanks w:crown', '바닷가에서 한 아이가 길 잃은 {turtle}을 도와주었어요. «P:{Thank you}!»', '거북이가 {sea}에게 이야기하자, 파도가 하얀 거품으로 {crown}을 만들었어요.', '왕관에 귀를 대면 쏴아! 바다가 불러 주는 {song}이 들린대요.'],
-        'deep-babywhale': [0, 0, 'v:sing w:boat w:fish', '깊은 바다에서 노랫소리가 들렸어요. 아기 고래가 {I can sing}! {fish}들도 모였어요.', '안개 속에서 길을 잃은 {boat}가 그 노래를 따라 집에 돌아왔어요.', '그 뒤로 뱃사람들은 고래를 만나면 {hello}! 인사한대요. 고래는 물을 푸우!'],
-        'deep-jellyfishwings': [0, 0, 'w:lamp v:swim w:moon', '빛이 닿지 않는 바다에 해파리들이 {lamp}처럼 떠 있어요.', '꼬마 잠수부가 {I can swim}! 하며 내려왔다가 길을 잃었어요.', '해파리들이 날개가 되어 {moon}이 보이는 곳까지 데려다주었대요.'],
+        'deep-babywhale': [0, 0, 'v:sing w:boat w:fish', '깊은 바다에서 노랫소리가 들렸어요. «G:{I can sing}!» 아기 고래예요. {fish}들도 모였어요.', '안개 속에서 길을 잃은 {boat}가 그 노래를 따라 집에 돌아왔어요.', '그 뒤로 뱃사람들은 고래를 만나면 {hello}! 인사한대요. 고래는 물을 푸우!'],
+        'deep-jellyfishwings': [0, 0, 'w:lamp v:swim w:moon', '빛이 닿지 않는 바다에 해파리들이 {lamp}처럼 떠 있어요.', '«D:{I can swim}!» 꼬마 잠수부가 씩씩하게 내려왔다가 길을 잃었어요.', '해파리들이 날개가 되어 {moon}이 보이는 곳까지 데려다주었대요.'],
         'moon-ofgalaxies': [0, 0, 't:quiet w:star w:crown', '별들이 서로 자기가 더 밝다고 다퉜어요. 달님이 말했어요. «P:{Be quiet, please}!»', '{star}들이 손을 잡고 빙글빙글 돌자 커다란 은하가 되었어요.', '함께라서 가장 눈부신 {crown}이래요. 다툰 친구를 화해하게 해 줘요.'],
         'moon-moonboat': [0, 0, 'f:sleepy w:cat w:dog', '{I am sleepy}… 아이들이 잠들면 초승달이 배로 변해요.', '{cat}도 탔나요? {dog}도 탔나요? 노 대신 노래로 저어 가요.', '좋은 {dream}을 하나씩 나눠 주고, 아침이면 하늘로 돌아간대요.'],
         'moon-starcarousel': [0, 0, 'w:clock w:lion v:clap', '달 놀이터의 {clock}이 열두 번 울리면 회전목마가 혼자 돌아요.', '{horse}, {rabbit}, {lion}! 별자리들이 내려와 한 바퀴씩 타요.', '{I can clap my hands}! 손뼉을 치면 별똥별이 떨어진대요.'],
         /* ---------- 지은 이야기: 유니크 ---------- */
         'pond-offireflies': [0, 0, 'w:cup t:bye', '할머니가 {cup}만 한 유리병을 들고 숲에 갔어요.', '잡지 않고 {hello}! 인사만 했더니 반딧불이 스스로 들어왔어요.', '마음이 고우면 더 반짝여요. 놓아줄 때는 {See you later}!'],
         'pond-fireflynight': [0, 0, 'w:frog w:star', '옛날 연못의 밤은 아주 깜깜했어요. {frog}도 콩 넘어졌지요.', '그걸 본 {star} 몇 개가 내려와 반딧불이 되기로 했어요.', '그래서 연못 하늘은 두 배로 반짝여요. {I am happy}!'],
-        'pond-fireflytree': [0, 0, 'w:bird w:tree', '작은 씨앗이 말했어요. «P:나도 별처럼 {big}하게 빛나고 싶어.»', '{bird}가 날마다 물을 물어다 주자 씨앗이 쑥쑥 자랐어요.', '밤마다 반딧불이 앉아 반짝반짝! {tree}의 꿈이 이루어졌어요.'],
-        'pond-lotuscrown': [0, 0, 'w:sun w:duck', '연꽃은 {sun}이 뜨면 피고 밤이면 {sleep}해요.', '단 하룻밤, 울고 있는 {duck}을 위해 꽃이 활짝 피었어요.', '그 꽃이 왕관이 되었어요. {smile}하면 꽃이 한 송이 더 피어요.'],
-        'jelly-giantlollipop': [0, 0, 'w:pig t:thanks', '젤리 언덕에서 가장 {big}한 사탕 만들기 대회가 열렸어요.', '꼬마 {pig}가 친구들의 사탕을 모두 녹여 하나로 붙였어요.', '너무 커서 온 마을이 나눠 먹었대요. {Thank you}!'],
-        'jelly-candysprinkles': [0, 0, 'w:cake f:sad', '하얀 {cake}는 심심했어요. «P:{I am sad}…»', '{rainbow}가 에취! 재채기하자 색깔 가루가 솔솔 내렸어요.', '가루가 닿으면 뭐든지 {happy}한 색이 된대요.'],
+        'pond-fireflytree': [0, 0, 'w:bird w:tree', '작은 씨앗이 말했어요. «P:나도 커다란 나무가 될래! {big}!»', '{bird}가 날마다 물을 물어다 주자 씨앗이 쑥쑥 자랐어요.', '밤마다 반딧불이 앉아 반짝반짝! {tree}의 꿈이 이루어졌어요.'],
+        'pond-lotuscrown': [0, 0, 'w:sun w:duck', '연꽃은 {sun}이 뜨면 피고 밤이면 {sleep}! 꽃잎을 오므리고 자요.', '단 하룻밤, 울고 있는 {duck}을 위해 꽃이 활짝 피었어요.', '그 꽃이 왕관이 되었어요. {smile}! 네가 웃으면 꽃이 한 송이 더 피어요.'],
+        'jelly-giantlollipop': [0, 0, 'w:pig t:thanks', '{big}! 젤리 언덕에서 가장 큰 사탕 만들기 대회가 열렸어요.', '꼬마 {pig}가 친구들의 사탕을 모두 녹여 하나로 붙였어요.', '너무 커서 온 마을이 나눠 먹었대요. {Thank you}!'],
+        'jelly-candysprinkles': [0, 0, 'w:cake f:sad', '하얀 {cake}는 심심했어요. «P:{I am sad}…»', '{rainbow}가 에취! 재채기하자 색깔 가루가 솔솔 내렸어요.', '{happy}! 가루가 닿으면 뭐든지 기쁜 색이 된대요.'],
         'jelly-marshmallowbed': [0, 0, 'w:lion w:bed', '잠 못 드는 {lion}이 있었어요. 바닥이 너무 딱딱했거든요.', '친구들이 마시멜로를 하나씩 모아 {bed}를 만들어 주었어요.', '누우면 바로 쿨쿨! 먹으면 안 돼요. {Good night}!'],
         'jelly-candyland': [0, 0, 'w:cloud t:play', '지도에 없는 나라가 있어요. 달콤한 {wind}를 따라가야 해요.', '솜사탕 {cloud} 아래 사탕 나무가 자라고 있어요.', '들어가는 암호는 하나예요. {Let\'s play}!'],
         'ice-iceflower': [0, 0, 'w:flower f:cold', '겨울 나라에도 {flower}를 보고 싶은 토끼가 있었어요.', '{I am cold}! 호호 입김을 불자 꽃 모양으로 얼었어요.', '따뜻한 손에서도 녹지 않아요. 기다리는 {friend}에게만 피는 꽃이거든요.'],
-        'ice-northernlights': [0, 0, 'f:cold v:dance', '겨울 하늘이 오들오들 떨었어요. «P:{I am cold}!»', '별들이 {green} 실과 {pink} 실로 목도리를 떠 주었어요.', '하늘이 목도리를 두르고 신나게 {dance}해요. 빛이 너울너울!'],
+        'ice-northernlights': [0, 0, 'f:cold v:dance', '겨울 하늘이 오들오들 떨었어요. «P:{I am cold}!»', '별들이 {green} 실과 {pink} 실로 목도리를 떠 주었어요.', '하늘이 목도리를 두르고 {dance}! 신나게 춤춰요. 빛이 너울너울!'],
         'ice-icepiano': [0, 0, 'w:mouse v:sing', '동굴에서 땡그랑! {mouse}가 고드름을 건드렸어요.', '도, 레, 미! 고드름마다 다른 {song}이 숨어 있었어요.', '고드름을 모아 만든 피아노예요. {I can sing}! 따라 불러요.'],
         'ice-iciclecrown': [0, 0, 'w:turtle w:crown', '고드름 나라는 가장 느린 {turtle}을 왕으로 뽑았어요.', '언제나 친구들을 기다려 주었거든요. {Thank you}!', '{crown}은 반짝이지만 차갑지 않아요. 친절이 담겨 있으니까요.'],
         'cloud-lightningstick': [0, 0, 'f:scared t:sorry', '번개는 목소리가 너무 커서 모두 놀랐어요. «P:{I am scared}!»', '«D:{I am sorry}!» 번개는 작게 말하는 연습을 했어요.', '그래서 이 지팡이는 찌릿, 간지럽기만 해요. {smile}!'],
         'cloud-raindrops': [0, 0, 'w:umbrella v:jump', '{rain} 방울들은 예쁜 드레스를 입어 보고 싶었어요.', '{umbrella} 위에서 톡톡 뛰며 무늬를 연습했지요.', '{I can jump}! 드레스에 폴짝 앉아 무늬가 되었대요.'],
-        'cloud-airballoon': [0, 0, 'w:bear v:fly', '{bear}는 하늘을 날고 싶었지만 날개가 없었어요.', '{big}한 풍선을 만들고 따뜻한 바람을 후후 불어 넣었어요.', '{I can fly}! 처음으로 하늘을 난 곰의 열기구예요.'],
+        'cloud-airballoon': [0, 0, 'w:bear v:fly', '{bear}는 하늘을 날고 싶었지만 날개가 없었어요.', '{big}! 아주 커다란 풍선을 만들고 따뜻한 바람을 후후 불어 넣었어요.', '{I can fly}! 처음으로 하늘을 난 곰의 열기구예요.'],
         'cloud-thesky': [0, 0, 'w:cloud t:open', '{cloud} 위에 성이 하나 있어요. 계단은 {rainbow}예요.', '문지기 새가 물어요. «P:{hello}! 누구세요?»', '이름을 또박또박 말하면 문이 열려요. {Open the door}!'],
-        'deep-ashell': [0, 0, 'v:sing w:fish', '조개 입에 {small}한 모래 한 알이 들어갔어요. 앗, 따끔!', '조개는 화내지 않고 {sing}하며 모래를 감싸 주었어요.', '모래는 동그란 진주가 되었어요. {fish}들도 깜짝 놀랐지요.'],
+        'deep-ashell': [0, 0, 'v:sing w:fish', '조개 입에 {small}! 아주 작은 모래 한 알이 들어갔어요. 앗, 따끔!', '조개는 화내지 않았어요. {sing}! 노래하며 모래를 감싸 주었어요.', '모래는 동그란 진주가 되었어요. {fish}들도 깜짝 놀랐지요.'],
         'deep-coralsea': [0, 0, 'w:fish t:quiet', '{sea} 밑에서 숨바꼭질! {fish}가 술래예요.', '{Be quiet, please}! 산호가 친구들을 살짝 숨겨 주었어요.', '그래서 산호는 색깔이 많아요. 어떤 {friend}든 숨을 수 있게요.'],
         'deep-treasurechest': [0, 0, 'w:key w:letter', '바다 밑 상자에 {key}가 없었어요. 아무도 못 열었지요.', '거북이가 똑똑 두드리며 {hello}! 인사하자 딸깍 열렸어요.', '그 안에는 {letter}가 있었어요. «P:인사해 준 네가 보물이야.»'],
         'deep-fishscales': [0, 0, 't:here w:star', '물고기가 반짝이는 비늘을 나눠 주었어요. «P:{Here you are}!»', '받은 친구도 또 나눠 주었지요. {Thank you}!', '나눌수록 더 반짝이는 무늬예요. 밤하늘의 {star}만큼 많아졌대요.'],
         'moon-littlerocket': [0, 0, 'w:box w:dog', '{box}로 만든 로켓이 있었어요. 모두 못 난다고 했지요.', '꼬마 {dog}만은 날마다 말했어요. «P:{I can fly}!»', '셋, 둘, 하나, {go}! 로켓은 정말 달까지 날아갔답니다.'],
         'moon-milkyway': [0, 0, 'w:milk t:sorry', '달 위에서 고양이가 {milk}를 쏟았어요. 앗!', '«P:{I am sorry}!» 그런데 우유가 별이 되어 흘러갔어요.', '별로 된 {river}, 은하수예요. 실수도 예쁠 수 있대요.'],
         'moon-flyingsaucer': [0, 0, 'w:cookie w:star', '삐빅! 먼 {star}에서 손님이 왔어요. {hello}!', '{cookie} 냄새를 따라왔대요. «H:{I like cookies}!»', '배부르게 먹고 비행접시를 선물로 두고 갔어요. {bye}!'],
-        'moon-starheadband': [0, 0, 'v:run w:star', '별똥별은 너무 빨라서 소원을 잘 못 들었어요. {slow}!', '한 아이가 {I can run}! 하며 별을 따라 끝까지 달렸어요.', '{star}는 멈춰서 머리띠가 되었어요. 이제 소원을 잘 들어 줘요.']
+        'moon-starheadband': [0, 0, 'v:run w:star', '별똥별은 너무 빨라서 소원을 잘 못 들었어요. {slow}!', '«D:{I can run}!» 한 아이가 별을 따라 끝까지 달렸어요.', '{star}는 멈춰서 머리띠가 되었어요. 이제 소원을 잘 들어 줘요.']
     };
     const L = {};
     for (const k in T) {
@@ -2618,40 +2626,40 @@ var _a;
    주인공은 세 쪽, 요정은 두 쪽. 글을 바꾸면 meet.json 음성도 다시 만들어야 합니다(english-quiz-tools/meetchk.js, gs.py, pack10.py). */
 (function () {
     const M = {
-        'p-dasom': { b: 0, o: ['cake', 'cookie', 'egg'], t: [['/sway', '옛날 반짝섬에 아무도 웃지 않는 추운 겨울이 왔어요. 빵 굽는 성의 어린 공주가 오븐에 불을 켰지요.'], ['wow/hop', '공주는 밤새 반죽을 조물조물. 그러자 반죽이 {cloud}처럼 둥실 떠올랐어요!'], ['laugh/hop', '따끈한 {cake} 냄새에 온 섬이 {happy}해졌어요. 그날부터 모두 공주를 빵의 공주라고 불러요.']], s: ['I can bake a cloud!', '나는 구름을 구울 수 있어!'] },
+        'p-dasom': { b: 0, o: ['cake', 'cookie', 'egg'], t: [['/sway', '옛날 반짝섬에 아무도 웃지 않는 추운 겨울이 왔어요. 빵 굽는 성의 어린 공주가 오븐에 불을 켰지요.'], ['wow/hop', '공주는 밤새 반죽을 조물조물. 그러자 반죽이 {cloud}처럼 둥실 떠올랐어요!'], ['laugh/hop', '{happy}! 따끈한 {cake} 냄새에 온 섬이 활짝 웃었어요. 그날부터 모두 공주를 빵의 공주라고 불러요.']], s: ['I can bake a cloud!', '나는 구름을 구울 수 있어!'] },
         'p-gaon': { b: 1, o: ['bell', 'bird', 'tree'], t: [['/sway', '방울 숲에는 사람이 알아듣지 못하는 말이 있어요. 바로 동물들의 말이에요.'], ['wow/hop', '길 잃은 아기 {bear}를 만난 날, 가온 공주가 할머니의 {bell}을 딸랑 흔들었어요. 그러자 곰의 말이 들렸어요!'], ['laugh/hop', '공주는 밤새 걸어 아기 곰을 집에 데려다주었어요. 이제 숲속 동물은 모두 공주의 {friend}예요.']], s: ['I can talk to the bears!', '나는 곰과 이야기할 수 있어!'] },
         'p-nabyeol': { b: 2, o: ['star', 'moon', 'star'], t: [['sad/sway', '어느 밤, 하늘에서 {star} 하나가 사라졌어요. 아무도 몰랐지만 나별 공주는 알았지요.'], ['wow/shake', '공주는 커다란 안경을 쓰고 밤마다 하늘을 살폈어요. 하루, 이틀, 백 번째 밤!'], ['laugh/hop', '찾았다! 아기 별은 {moon} 뒤에서 자고 있었어요. 공주는 모든 별의 이름을 아는 천문대의 주인이 됐어요.']], s: ['I know every star in the sky.', '나는 하늘의 별을 다 알아.'] },
         'p-moa': { b: 3, o: ['ball', 'hat', 'umbrella'], t: [['/sway', '조각천 마을에 큰 바람이 불어 지붕도 {hat}도 모두 찢어졌어요. 모두 엉엉 울었지요.'], ['wow/hop', '모아 공주가 반짇고리를 열었어요. {red} 조각, {blue} 조각을 한 땀, 두 땀!'], ['laugh/hop', '아침이 되자 온 마을이 {rainbow}처럼 알록달록해졌어요. 공주의 손이 닿으면 못 고치는 것이 없어요.']], s: ['I can fix anything!', '나는 뭐든지 고칠 수 있어!'] },
         'p-beodeul': { b: 4, o: ['flower', 'tree', 'flower'], t: [['sad/sway', '정원 한가운데에 백 년 동안 잠든 씨앗이 있었어요. 아무리 불러도 깨어나지 않았지요.'], ['/hop', '버들 공주는 날마다 장화를 신고 물을 주며 {hello} 하고 인사했어요.'], ['laugh/hop', '백 번째 아침, 씨앗이 쏘옥! 하늘만큼 {big} {flower}가 피었어요. 꽃들은 공주의 목소리를 알아들어요.']], s: ['Good morning, little flowers!', '잘 잤니, 작은 꽃들아!'] },
-        'p-narin': { b: 5, o: ['drum', 'bell', 'banana'], t: [['sad/sway', '과일 음악당의 커다란 {drum}은 아무도 칠 수 없었어요. 치기만 하면 조용해졌거든요.'], ['wow/shake', '나린 공주는 북에 귀를 대 보았어요. 두근두근! 북은 {happy}한 마음을 기다리고 있었어요.'], ['laugh/hop', '공주가 웃으며 둥둥! 그러자 사과도 바나나도 {dance}했어요. 공주의 북소리에는 슬픔이 도망가요.']], s: ['Let us dance together!', '우리 같이 춤추자!'] },
-        'p-raon': { b: 6, o: ['kite', 'cloud', 'bird'], t: [['/sway', '바람 언덕 꼭대기에는 아무도 잡지 못한 바람이 살아요. 이름은 휘파람 바람이에요.'], ['wow/hop', '라온 공주는 {big} {kite}를 만들어 바람에게 말했어요. 나랑 같이 놀래?'], ['laugh/hop', '휘이잉! 연이 공주를 태우고 {cloud} 위로 날아올랐어요. 둘은 지금도 날마다 바람길을 달려요.']], s: ['The wind is my best friend.', '바람은 내 가장 친한 친구야.'] },
+        'p-narin': { b: 5, o: ['drum', 'bell', 'banana'], t: [['sad/sway', '과일 음악당의 커다란 {drum}은 아무도 칠 수 없었어요. 치기만 하면 조용해졌거든요.'], ['wow/shake', '나린 공주는 북에 귀를 대 보았어요. 두근두근! «P:아하, 기쁜 마음을 기다리는구나! {happy}!»'], ['laugh/hop', '둥둥, 둥둥! {dance}! 사과도 바나나도 덩실덩실 춤을 췄어요. 공주의 북소리에는 슬픔이 도망가요.']], s: ['Let us dance together!', '우리 같이 춤추자!'] },
+        'p-raon': { b: 6, o: ['kite', 'cloud', 'bird'], t: [['/sway', '바람 언덕 꼭대기에는 아무도 잡지 못한 바람이 살아요. 이름은 휘파람 바람이에요.'], ['wow/hop', '라온 공주는 {big} {kite}를 만들어 바람에게 말했어요. «P:나랑 같이 놀래?»'], ['laugh/hop', '휘이잉! 연이 공주를 태우고 {cloud} 위로 날아올랐어요. 둘은 지금도 날마다 바람길을 달려요.']], s: ['The wind is my best friend.', '바람은 내 가장 친한 친구야.'] },
         'p-bichna': { b: 7, o: ['boat', 'fish', 'star'], t: [['sad/sway', '안개가 아주 짙은 밤이었어요. 작은 {boat}들이 집으로 가는 길을 잃었지요.'], ['wow/hop', '빛나 공주가 등대에 올라 조개껍데기를 높이 들었어요. 진주가 반짝! {light}가 바다 끝까지 뻗었어요.'], ['laugh/hop', '하나, 둘, 셋… 배들이 모두 돌아왔어요. 공주의 빛은 아무리 어두워도 꺼지지 않아요.']], s: ['Follow my light!', '내 빛을 따라와!'] },
-        'c-danbi': { b: 0, o: ['star', 'cup', 'crown'], t: [['/sway', '단비는 몸이 작은 아이였어요. 하지만 누가 도와 달라고 하면 가장 먼저 {run}했지요.'], ['wow/shake', '어느 날 커다란 돌이 데굴데굴! 단비는 냄비 뚜껑을 들고 친구들 앞에 섰어요. 땅!'], ['laugh/hop', '돌이 멈췄어요. 모두가 외쳤어요. 진짜 용사다! 단비의 방패는 냄비 뚜껑, 단비의 힘은 용기예요.']], s: ['I am small, but I am brave!', '나는 작지만 용감해!'] },
+        'c-danbi': { b: 0, o: ['star', 'cup', 'crown'], t: [['/sway', '단비는 몸이 작은 아이였어요. 하지만 누가 도와 달라고 하면 {run}! 가장 먼저 달려갔지요.'], ['wow/shake', '어느 날 커다란 돌이 데굴데굴! 단비는 냄비 뚜껑을 들고 친구들 앞에 섰어요. 땅!'], ['laugh/hop', '돌이 멈췄어요. «H:진짜 용사다!» 모두가 외쳤어요. 단비의 방패는 냄비 뚜껑, 단비의 힘은 용기예요.']], s: ['I am small, but I am brave!', '나는 작지만 용감해!'] },
         'c-haram': { b: 2, o: ['star', 'cloud', 'letter'], t: [['shy/peek', '하람 왕자는 말하기가 부끄러워서 늘 커튼 뒤에 숨었어요. 대신 그림으로 말했지요.'], ['/sway', '산도, 강도, 작은 개미집도 그렸어요. 그러자 세상에 하나뿐인 {map}이 됐어요.'], ['laugh/hop', '길을 잃은 친구가 왕자의 지도를 보고 {house}를 찾았어요. 이제 왕자는 조금 더 크게 웃어요.']], s: ['I can show you the way.', '내가 길을 알려 줄게.'] },
         'c-bogeul': { b: 10, o: ['cup', 'hat', 'key'], t: [['/sway', '보글 마녀는 섬에서 가장 {magic}을 잘 부려요. 그런데 늘 무언가를 깜박해요. 왜 그럴까요?'], ['sad/sway', '사실은 아주 소중한 {friend}를 찾고 있어요. 얼굴도 이름도 잊었지만, 마음은 잊지 않았지요.'], ['laugh/hop', '그래서 주전자 모자에는 언제나 따뜻한 차가 보글보글. 친구를 만나면 주려고요.']], s: ['Would you like some tea?', '차 한 잔 마실래?'] },
         'p-yeoul': { b: 8, o: ['train', 'clock', 'moon'], t: [['/sway', '밤 열두 시가 되면 꿈을 실은 {train}이 떠나요. 표는 딱 하나, 감은 두 눈이에요.'], ['wow/hop', '어느 밤 기차가 멈췄어요. 여울 공주가 작은 {lamp}를 들고 어두운 굴로 걸어갔지요.'], ['laugh/hop', '칙칙폭폭! 공주 덕분에 아이들은 {good} 꿈을 꾸었어요. 공주의 기차는 한 번도 늦지 않아요.']], s: ['All aboard the dream train!', '꿈 기차에 모두 타세요!'] },
-        'p-dodam': { b: 9, o: ['carrot', 'apple', 'cheese'], t: [['/sway', '해가 뜨기도 전, 시장에서는 작은 말소리가 들려요. {carrot}들이 소곤소곤 이야기하거든요.'], ['wow/shake', '도담 왕자는 그 말을 알아들어요. 나는 달콤해! 나는 {sad}해, 아무도 안 먹어 줘.'], ['laugh/hop', '왕자가 모두 넣고 수프를 끓였어요. 한 입 먹은 사람마다 {yummy}! 이제 남는 채소가 없어요.']], s: ['Try it! It is yummy.', '먹어 봐! 맛있어.'] },
+        'p-dodam': { b: 9, o: ['carrot', 'apple', 'cheese'], t: [['/sway', '해가 뜨기도 전, 시장에서는 작은 말소리가 들려요. {carrot}들이 소곤소곤 이야기하거든요.'], ['wow/shake', '도담 왕자는 그 말을 알아들어요. «P:나는 달콤해!» «D:나는 {sad}… 아무도 안 먹어 줘.»'], ['laugh/hop', '왕자가 모두 넣고 수프를 끓였어요. 한 입 먹은 사람마다 {yummy}! 이제 남는 채소가 없어요.']], s: ['Try it! It is yummy.', '먹어 봐! 맛있어.'] },
         'p-sodam': { b: 10, o: ['cup', 'cookie', 'turtle'], t: [['/sway', '버섯 찻집에는 이상한 {cup}이 있어요. 화난 사람이 들면 차가워지고, 웃으면 따뜻해지지요.'], ['sad/sway', '어느 날 싸운 두 친구가 왔어요. 잔이 꽁꽁 얼었어요. 소담 공주는 조용히 {song}을 불렀지요.'], ['laugh/hop', '김이 모락모락! 두 친구가 {sorry} 하고 웃었어요. 공주의 차는 마음을 녹이는 차예요.']], s: ['A warm cup makes a warm heart.', '따뜻한 차는 마음도 따뜻하게 해.'] },
         'p-hangyeol': { b: 11, o: ['clock', 'key', 'bell'], t: [['/sway', '시계탑의 {clock}이 멈추면 섬의 아침도 오지 않아요. 그래서 기사가 탑을 지켜요.'], ['wow/shake', '어느 밤 톱니 하나가 떨어졌어요. 모두 빨리빨리 외쳤지만, 한결 기사는 천천히 숨을 쉬었지요.'], ['laugh/hop', '똑, 딱, 똑, 딱! 딱 맞는 자리에 {key}를 끼우자 {sun}이 떠올랐어요. 느려도 끝까지 가는 기사예요.']], s: ['Slow is okay. Never give up.', '느려도 괜찮아. 포기하지 마.'] },
-        'p-haessal': { b: 12, o: ['letter', 'sun', 'turtle'], t: [['/sway', '모래 바다 건너편에 할머니 거북이가 혼자 살아요. 손녀의 {letter}를 백 일이나 기다렸지요.'], ['sad/shake', '모래바람이 휘잉! 모두 못 간다고 했어요. 햇살 공주는 편지를 꼭 안고 걸었어요.'], ['laugh/hop', '똑똑! 편지 왔어요! 거북이 할머니가 {happy}해서 눈물을 흘렸어요. 공주가 전하지 못한 편지는 없어요.']], s: ['You have a letter!', '편지 왔어요!'] },
+        'p-haessal': { b: 12, o: ['letter', 'sun', 'turtle'], t: [['/sway', '모래 바다 건너편에 할머니 거북이가 혼자 살아요. 손녀의 {letter}를 백 일이나 기다렸지요.'], ['sad/shake', '모래바람이 휘잉! 모두 못 간다고 했어요. 햇살 공주는 편지를 꼭 안고 걸었어요.'], ['laugh/hop', '똑똑! «P:편지 왔어요!» {happy}! 거북이 할머니는 기뻐서 눈물을 흘렸어요. 공주가 전하지 못한 편지는 없어요.']], s: ['You have a letter!', '편지 왔어요!'] },
         'p-mireu': { b: 13, o: ['fish', 'crown', 'lion'], t: [['/sway', '물방울 극장의 인형들은 낮에는 가만히 있어요. 하지만 미르 왕자가 손을 넣으면 눈을 깜박여요.'], ['wow/hop', '객석에 아무도 오지 않던 날, 왕자는 빈 의자를 보며 {lion} 인형의 이야기를 들려주었어요.'], ['laugh/hop', '그 목소리를 듣고 {fish}들이 구름처럼 몰려왔어요. 지금은 섬에서 가장 신나는 극장이에요.']], s: ['The show is about to start!', '이제 공연이 시작돼!'] },
         'p-areum': { b: 14, o: ['pencil', 'flower', 'shoe'], t: [['/sway', '미술관에는 아무것도 비치지 않는 {mirror}가 하나 있었어요. 모두 고장 났다고 했지요.'], ['wow/hop', '아름 공주가 붓을 들어 {yellow} 점을 콕! 거울 속에 봄이 찾아왔어요.'], ['laugh/hop', '공주가 칠할 때마다 새로운 세상이 열려요. 공주는 말해요. 틀린 {color}는 없어!']], s: ['There is no wrong color.', '틀린 색은 없어.'] },
         'p-boni': { b: 15, o: ['book', 'lamp', 'star'], t: [['/sway', '보니는 묻는 걸 좋아해요. {moon}은 왜 따라와요? 마법은 어디서 와요? 하루에 백 번이나 물어요.'], ['wow/shake', '어느 날 혼자 마법을 부리다 펑! {cat}이 {blue} 고양이가 됐어요. 보니는 울지 않고 책을 다시 펼쳤지요.'], ['laugh/hop', '백한 번째 마법이 성공했어요! 가장 작은 마녀는 가장 많이 틀려 본 마녀예요.']], s: ['Why? How? Tell me more!', '왜? 어떻게? 더 말해 줘!'] },
-        'c-pogeun': { b: 15, o: ['bed', 'moon', 'cloud'], t: [['/sway', '섬에서 가장 {big} 용이 사는 곳은 이불 속이에요. 포근 용은 조각이불로 만들어졌거든요.'], ['wow/shake', '하아암! 하품을 하면 꿈이 입으로 쏙 들어와요. 무서운 꿈도, {sad}한 꿈도 냠냠.'], ['laugh/hop', '용의 배 속에서 나쁜 꿈은 폭신한 꿈이 돼요. 그래서 용이 {sleep}하는 밤에는 모두 잘 자요.']], s: ['Good night. Sweet dreams!', '잘 자. 좋은 꿈 꿔!'] },
+        'c-pogeun': { b: 15, o: ['bed', 'moon', 'cloud'], t: [['/sway', '섬에서 가장 {big} 용이 사는 곳은 이불 속이에요. 포근 용은 조각이불로 만들어졌거든요.'], ['wow/shake', '하아암! 하품을 하면 꿈이 입으로 쏙 들어와요. 무서운 꿈도, 슬픈 {dream}도 냠냠.'], ['laugh/hop', '용의 배 속에서 나쁜 꿈은 폭신한 꿈이 돼요. {sleep}! 용이 쿨쿨 자는 밤에는 모두 잘 자요.']], s: ['Good night. Sweet dreams!', '잘 자. 좋은 꿈 꿔!'] },
         doto: { b: 1, o: ['tree', 'star', 'tree'], t: [['/sway', '도토는 숲에서 가장 작은 도토리에서 태어났어요. 그래서 작은 길도 모두 알아요.'], ['laugh/hop', '길을 잃으면 데굴데굴 굴러와요. {friend}야, 나를 따라와!']], s: ['Come with me!', '나랑 같이 가자!'] },
         songi: { b: 1, o: ['umbrella', 'flower', 'umbrella'], t: [['/sway', '{rain}이 쏟아지던 날, 작은 개미들이 떨고 있었어요. 송이가 모자를 활짝 펼쳤지요.'], ['laugh/hop', '버섯 모자 아래는 세상에서 가장 작은 {house}예요. 송이는 비 오는 날이 가장 좋아요.']], s: ['You can stay under my hat.', '내 모자 아래에 있어도 돼.'] },
-        saerok: { b: 4, o: ['flower', 'bird', 'tree'], t: [['/sway', '새록의 잎사귀 귀는 아주 먼 바람 소리도 들어요. 봄이 오는 소리도 가장 먼저 듣지요.'], ['laugh/hop', '쫑긋! 새록이 {jump}하면 모두 겨울 모자를 벗어요. {flower}가 필 시간이거든요.']], s: ['Listen! Spring is coming.', '들어 봐! 봄이 오고 있어.'] },
+        saerok: { b: 4, o: ['flower', 'bird', 'tree'], t: [['/sway', '새록의 잎사귀 귀는 아주 먼 바람 소리도 들어요. 봄이 오는 소리도 가장 먼저 듣지요.'], ['laugh/hop', '{jump}! 새록이 폴짝 뛰면 모두 겨울 모자를 벗어요. {flower}가 필 시간이거든요.']], s: ['Listen! Spring is coming.', '들어 봐! 봄이 오고 있어.'] },
         kkulbi: { b: 0, o: ['cookie', 'flower', 'cake'], t: [['/sway', '꿀비의 단지는 아무리 먹어도 비지 않아요. 비밀은 나누어 주는 마음이에요.'], ['laugh/hop', '한 숟갈 나누면 두 숟갈이 생겨요. {yummy}! 꿀비가 오면 모두 줄을 서요.']], s: ['Sharing makes it sweeter.', '나누면 더 달콤해져.'] },
-        jello: { b: 0, o: ['cup', 'banana', 'ball'], t: [['/shake', '젤로는 웃음을 참을 수 없어요. 한 번 웃으면 온몸이 말랑말랑 흔들리거든요.'], ['laugh/hop', '젤로가 웃으면 의자도 {dance}하고 탁자도 {dance}해요. 우는 친구 옆에는 늘 젤로가 있어요.']], s: ['Wiggle, wiggle! Laugh with me!', '흔들흔들! 나랑 같이 웃자!'] },
+        jello: { b: 0, o: ['cup', 'banana', 'ball'], t: [['/shake', '젤로는 웃음을 참을 수 없어요. 한 번 웃으면 온몸이 말랑말랑 흔들리거든요.'], ['laugh/hop', '젤로가 웃으면 {dance}! 의자도 탁자도 덩실덩실 춤춰요. 우는 친구 옆에는 늘 젤로가 있어요.']], s: ['Wiggle, wiggle! Laugh with me!', '흔들흔들! 나랑 같이 웃자!'] },
         remo: { b: 9, o: ['lemon', 'lemon', 'sun'], t: [['wow/shake', '에, 에, 에취! 레모가 재채기를 하면 {yellow} 방울이 톡톡 튀어요.'], ['laugh/hop', '그 방울을 맞으면 졸음이 싹 달아나요. 레모는 섬의 아침을 깨우는 요정이에요. {hello}!']], s: ['Wake up! It is a new day.', '일어나! 새로운 날이야.'] },
-        mongsil: { b: 6, o: ['cloud', 'cloud', 'bird'], t: [['/sway', '몽실은 졸리면 몸이 가벼워져요. 둥실, 둥실, 지붕보다 높이 떠올라요.'], ['laugh/hop', '그러다 {sleep}하면 구름 침대가 돼요. 지친 새들이 그 위에서 쉬어 가지요.']], s: ['You can sleep on me.', '내 위에서 자도 돼.'] },
+        mongsil: { b: 6, o: ['cloud', 'cloud', 'bird'], t: [['/sway', '몽실은 졸리면 몸이 가벼워져요. 둥실, 둥실, 지붕보다 높이 떠올라요.'], ['laugh/hop', '{sleep}! 쿨쿨 잠들면 구름 침대가 돼요. 지친 새들이 그 위에서 쉬어 가지요.']], s: ['You can sleep on me.', '내 위에서 자도 돼.'] },
         byeolkong: { b: 2, o: ['star', 'star', 'star'], t: [['/sway', '누가 {star}을 보고 소원을 빌면 별콩의 주머니에 콩 하나가 톡 떨어져요.'], ['laugh/hop', '하나, 둘, 셋! 별콩은 밤새 소원을 세어 하늘에 전해요. 한 개도 잊지 않아요.']], s: ['Make a wish! I will count it.', '소원을 빌어! 내가 세어 줄게.'] },
         dalgu: { b: 15, o: ['moon', 'star', 'bed'], t: [['/sway', '모두 잠든 밤, 창밖에서 낮은 노랫소리가 들려요. 초승달 요정 달구의 {song}이에요.'], ['laugh/sway', '달구의 노래를 들으면 아기 {bear}도 하품을 해요. 끝까지 들은 사람은 아무도 없대요.']], s: ['Close your eyes. I will sing.', '눈을 감아. 내가 노래해 줄게.'] },
         bandi: { b: 7, o: ['lamp', 'star', 'lamp'], t: [['/sway', '깜깜한 동굴에서 누가 울고 있었어요. 반디가 가슴의 {lamp}를 켰지요. 반짝!'], ['laugh/hop', '무서워 보이던 그림자는 작은 {mouse}였어요. 반디는 어두운 곳으로 가장 먼저 날아가요.']], s: ['Do not be afraid. I am here.', '무서워하지 마. 내가 있잖아.'] },
-        joyak: { b: 3, o: ['ball', 'flower', 'ball'], t: [['/sway', '조약은 말을 아주 조금만 해요. 대신 세상에서 가장 잘 들어 주는 요정이에요.'], ['laugh/sway', '속상한 일을 이야기하면 조약이 조금씩 따뜻해져요. 손에 쥐면 {happy}해진대요.']], s: ['Tell me. I am listening.', '말해 봐. 듣고 있어.'] },
+        joyak: { b: 3, o: ['ball', 'flower', 'ball'], t: [['/sway', '조약은 말을 아주 조금만 해요. 대신 세상에서 가장 잘 들어 주는 요정이에요.'], ['laugh/sway', '속상한 일을 이야기하면 조약이 조금씩 따뜻해져요. 손에 꼭 쥐면, {happy}! 마음이 환해진대요.']], s: ['Tell me. I am listening.', '말해 봐. 듣고 있어.'] },
         padori: { b: 7, o: ['fish', 'boat', 'fish'], t: [['/sway', '파도리의 소라 안에는 작은 바다가 들어 있어요. 귀를 대면 쏴아 쏴아 소리가 나요.'], ['laugh/hop', '첨벙! 파도리가 물장구를 치면 {rainbow}가 떠요. {fish}들이 손뼉을 쳐요.']], s: ['Splash! Jump in with me!', '첨벙! 나랑 같이 뛰어들자!'] },
-        ttoreu: { b: 3, o: ['ball', 'hat', 'ball'], t: [['/shake', '옛날 임금님의 옷에서 단추 하나가 톡 떨어졌어요. 데굴데굴, 신나는 여행이 시작됐지요.'], ['laugh/hop', '산을 넘고 강을 건너 섬에 온 또르! 지금도 가만히 있지 못하고 {run}해요.']], s: ['Roll, roll! Catch me!', '데굴데굴! 나 잡아 봐라!'] },
-        sagak: { b: 14, o: ['pencil', 'pencil', 'cat'], t: [['/sway', '사각은 아주 많이 그려서 키가 작아진 몽당연필이에요. 그래도 조금도 {sad}하지 않아요.'], ['laugh/hop', '사각이 {cat}을 그리면 야옹 소리가 나요. 키는 작아져도 그림은 세상에 남거든요.']], s: ['I can draw your dream.', '네 꿈을 그려 줄게.'] },
+        ttoreu: { b: 3, o: ['ball', 'hat', 'ball'], t: [['/shake', '옛날 임금님의 옷에서 단추 하나가 톡 떨어졌어요. 데굴데굴, 신나는 여행이 시작됐지요.'], ['laugh/hop', '산을 넘고 강을 건너 섬에 온 또르! {run}! 지금도 가만히 있지 못하고 달려가요.']], s: ['Roll, roll! Catch me!', '데굴데굴! 나 잡아 봐라!'] },
+        sagak: { b: 14, o: ['pencil', 'pencil', 'cat'], t: [['/sway', '사각은 아주 많이 그려서 키가 작아진 몽당연필이에요. 그래도 {happy}! 조금도 슬프지 않대요.'], ['laugh/hop', '사각이 {cat}을 그리면 야옹 소리가 나요. 키는 작아져도 그림은 세상에 남거든요.']], s: ['I can draw your dream.', '네 꿈을 그려 줄게.'] },
         horo: { b: 10, o: ['cup', 'cup', 'cookie'], t: [['/sway', '호로의 김은 글씨를 쓸 줄 알아요. 모락모락, 하늘에 {hello}라고 쓰지요.'], ['laugh/hop', '추운 날 창문에 하트가 그려져 있다면 호로가 다녀간 거예요. {thank you}, 호로!']], s: ['Be careful. It is hot!', '조심해. 뜨거워!'] },
         sareu: { b: 11, o: ['star', 'hat', 'star'], t: [['/sway', '하늘에서 내려온 첫 {snow}, 그 가운데 한 송이가 녹지 않았어요. 바로 사르예요.'], ['laugh/shake', '만지면 까르르! 간지럼을 많이 타거든요. 사르가 웃으면 온 섬에 눈꽃이 피어요.']], s: ['Hee hee! That tickles!', '히히! 간지러워!'] },
         pallang: { b: 12, o: ['book', 'letter', 'book'], t: [['/sway', '아무도 읽지 않아 심심했던 {book}이 어느 날 책장을 팔랑! 그리고 날아올랐어요.'], ['laugh/hop', '팔랑은 이야기를 기다리는 아이를 찾아가요. 첫 줄은 언제나 똑같아요. 옛날 옛날에!']], s: ['Once upon a time!', '옛날 옛날에!'] },
@@ -2682,13 +2690,13 @@ var _a;
     const robe = (t, s) => S('M52 72L62 90 60 124M68 72L58 90', t, 3.4) + S('M30 124q4-22 12-34M90 124q-4-22-12-34', s, 2);
     const G = [
         { id: 'newton', b: 0, name: '뉴턴', e: 'Isaac Newton', line: '사과를 보고 궁금해한 과학자', o: ['apple', 'tree', 'star'], w: 'apple', x: ['banana', 'carrot'], s: ['I see an apple!', '사과가 보여!'],
-            t: [['F/wow/hop', '영국에 사는 뉴턴은 궁금한 게 아주 많았어요. 어느 날 정원에서 {apple}이 툭! 떨어지는 걸 보았지요.'], ['F//sway', '왜 옆도 위도 아니고 아래로만 떨어질까? 오래오래 생각해서, 지구가 {apple}을 당긴다는 걸 알아냈어요.'], ['L/laugh/hop', '{apple}이 머리에 콩! 떨어졌다는 이야기도 있어요. 재미있지만 정말 맞았다는 기록은 없대요.']],
+            t: [['F/wow/hop', '영국에 사는 뉴턴은 궁금한 게 아주 많았어요. 어느 날 정원에서 {apple}이 툭! 떨어지는 걸 보았지요.'], ['F//sway', '«H:왜 옆도 위도 아니고 아래로만 떨어질까?» 오래오래 생각해서, 지구가 {apple}을 당긴다는 걸 알아냈어요.'], ['L/laugh/hop', '{apple}이 머리에 콩! 떨어졌다는 이야기도 있어요. 재미있지만 정말 맞았다는 기록은 없대요.']],
             src: ['https://www.history.com/articles/did-an-apple-really-fall-on-isaac-newtons-head'],
             draw: P({ f: { s: 'long', e: 'almond', w: 6.2, H: 6.6, g: 11, l: 'none', b: 'arch', bc: '#9a8fa5', bw: 2.2, n: 'line', m: 'small', c: 'soft', h: ['part', '#cfc8d6', '#ffffff'], lw: 2 }, skin: '#ffe0cc', skinD: '#efbfa2', eye: '#6b5a8f', eye2: '#c6bdf5', dress: ['#8f5b4a', '#6f4236', '#f3dfc0'], top: '#f8f3ea', pants: '#4d4a63', shoe: '#3b3550',
                 back: [[32, 36], [88, 36], [30, 50], [90, 50], [33, 64], [87, 64]].map(p => C(...p, 10, '#d8d3dd')).join('') + cap('#d8d3dd'), front: F(BANG.part, '#ece8f0') + S('M60 15q-2 5 0 9M44 24q-6 6-7 14M76 24q6 6 7 14', '#bdb6c9', 2), skirt: t => F('M52 72h16l-4 52h-8z', t) + [90, 100, 110].map(y => C(60, y, 1.8, '#8f5b4a')).join(''), crown: F('M53 69l7 4 7-4 1 9-8-3-8 3z', '#fff'),
                 item: C(102, 72, 10, '#ef4b45') + S('M102 63q0-5 4-7', '#7a4a2c', 2.6) + F('M105 59q8-6 11 0-6 5-11 0z', '#6db65b') + S('M96 69q1-4 4-5', '#ffb3ab', 2.4) }) },
         { id: 'ungnyeo', b: 1, name: '웅녀', e: 'the bear woman', line: '사람이 되고 싶었던 단군 이야기의 곰', o: ['bear', 'moon', 'lion'], w: 'bear', x: ['rabbit', 'duck'], s: ['I was a bear!', '나는 곰이었어!'],
-            t: [['L//sway', '아주 먼 옛날, {bear}와 호랑이가 하늘에서 온 환웅님께 빌었어요. 저희도 사람이 되고 싶어요!'], ['L/sad/shake', '쑥과 마늘만 먹으며 깜깜한 굴에서 지내래요. 호랑이는 뛰쳐나갔지만 {bear}는 꾹 참았어요.'], ['L/laugh/hop', '드디어 사람이 됐어요! 이름은 웅녀. 웅녀의 아들이 우리나라를 처음 세운 단군이래요. {good job}!']],
+            t: [['L//sway', '아주 먼 옛날, {bear}와 호랑이가 하늘에서 온 환웅님께 빌었어요. «B:저희도 사람이 되고 싶어요!»'], ['L/sad/shake', '쑥과 마늘만 먹으며 깜깜한 굴에서 지내래요. 호랑이는 뛰쳐나갔지만 {bear}는 꾹 참았어요.'], ['L/laugh/hop', '드디어 사람이 됐어요! 이름은 웅녀. 웅녀의 아들이 우리나라를 처음 세운 단군이래요. {good job}!']],
             src: [E + 'E0040541'],
             draw: P({ f: { s: 'round', e: 'droop', w: 6.6, H: 7.4, g: 11.8, l: 'two', b: 'soft', bc: '#5f3f32', bw: 2.4, n: 'button', m: 'wide', c: 'soft', h: ['part', '#4a2f26', '#a57a66'] }, skin: '#f4cba4', skinD: '#dba878', eye: '#7a4a2c', eye2: '#e0ab72', dress: ['#f6ead2', '#dcc8a2', '#a9744a'], top: '#a9744a', shoe: '#8a5a34', mouth: 'smile',
                 back: F('M32 40Q28 12 60 12t28 28q6 26 2 48-8 2-13-4V60H43v24q-5 6-13 4-4-22 2-48z', '#4a2f26'), front: F(BANG.part, '#5f3f32') + S('M46 22q6-5 11-6', '#8a6250', 2.6) + F('M42 69q18 10 36 0l4 9q-22 11-44 0z', '#8a5a3c') + S('M40 76l3 4 3-3 3 4 4-3 3 4 4-3 4 3 3-4 4 3 3-4 3 3 3-4', '#6f4630', 1.8), skirt: (t, s) => S('M14 112q46 10 92 0', t, 4) + S('M44 84q-4 18-14 38M76 84q4 18 14 38', s, 2),
@@ -2706,20 +2714,20 @@ var _a;
                 back: cap('#2f2b3d', 46), front: F('M34 44Q31 16 60 16t26 28Q82 30 60 27T34 44z', '#3d384e') + beard('#3d384e'), skirt: robe, crown: samo(),
                 item: S('M93 90q2-16 8-26M97 76q8-2 12-8', '#7a8f4a', 3) + [[101, 60], [111, 66], [95, 66]].map(([x, y]) => C(x - 3, y, 4.4, '#fff') + C(x + 3, y, 4.4, '#fff') + C(x, y - 4, 4.4, '#fff') + S(`M${x - 4} ${y + 5}h8`, '#a8814a', 2.4)).join('') }) },
         { id: 'seondeok', b: 4, name: '선덕여왕', e: 'Queen Seondeok', line: '꽃을 잘 살펴본 신라의 첫 여왕', o: ['flower', 'star', 'crown'], w: 'flower', x: ['tree', 'carrot'], s: ['What a pretty flower!', '정말 예쁜 꽃이야!'],
-            t: [['F//sway', '선덕여왕은 신라의 첫 {queen}이에요. 첨성대라는 돌탑도 이때 세웠다고 전해요. 지금도 경주에 가면 볼 수 있어요.'], ['L/wow/sway', '이웃 나라에서 모란 그림과 씨앗을 보냈대요. 여왕은 가만히 보더니 말했어요. 이 {flower}는 향기가 없겠구나.'], ['L/laugh/hop', '그림 속에 나비가 한 마리도 없었거든요! 심어 보니 정말 향기가 안 났대요. {good job}, 여왕님!']],
+            t: [['F//sway', '선덕여왕은 신라의 첫 {queen}이에요. 첨성대라는 돌탑도 이때 세웠다고 전해요. 지금도 경주에 가면 볼 수 있어요.'], ['L/wow/sway', '이웃 나라에서 모란 그림과 씨앗을 보냈대요. 여왕은 가만히 보더니 말했어요. «P:이 {flower}는 향기가 없겠구나.»'], ['L/laugh/hop', '그림 속에 나비가 한 마리도 없었거든요! 심어 보니 정말 향기가 안 났대요. {good job}, 여왕님!']],
             src: [E + 'E0028656'],
             draw: P({ f: { s: 'oval', e: 'almond', w: 6.8, H: 7.2, t: -5, g: 11.2, l: 'wing', b: 'arch', bc: '#3f3248', bw: 1.6, n: 'dot', m: 'lips', c: 'high', lip: '#c23f4f', h: ['part', '#2c2134', '#8a7896'] }, skin: '#ffe0c8', skinD: '#efbf9c', eye: '#6b3f2a', eye2: '#e0ab72', dress: ['#d8425a', '#a92c46', '#ffd75e'], top: '#ffd75e', shoe: '#8f2c3f', mouth: 'smile',
                 back: F('M32 40Q28 12 60 12t28 28l3 26q-8 4-15-2H44q-7 6-15 2z', '#2f2538'), front: F(BANG.part, '#3f3248') + F('M44 69q16 9 32 0l4 8q-20 10-40 0z', '#2f8f8a') + S('M38 46v12M82 46v12', '#ffd75e', 2) + C(38, 60, 2.6, '#3fb58f') + C(82, 60, 2.6, '#3fb58f'), skirt: t => S('M12 112q48 10 96 0', t, 4) + chest('#ffd75e'),
                 crown: S('M38 23q22-10 44 0', '#f3c02f', 5) + S('M60 18V-4M60 2h-7v-6M60 2h7v-6M60 10H51V4M60 10h9V4M45 19V4M45 12h-6V6M45 12h5M75 19V4M75 12h6V6M75 12h-5', '#f3c02f', 2.6) + [[60, 18], [46, 21], [74, 21]].map(p => C(...p, 2, '#3fb58f')).join(''),
                 item: S('M93 88V68', '#5f9a5a', 3.4) + F('M94 80q10-6 12 0-6 6-12 0z', '#7fc77a') + petal(94, 58, 8, '#ff7f9f', '#ffd34d') + petal(94, 58, 4.600, '#ffb3cf', '#ffd34d') }) },
         { id: 'mozart', b: 5, name: '모차르트', e: 'Mozart', line: '여섯 살에 궁전에서 연주한 음악가', o: ['bell', 'star', 'drum'], w: 'bell', x: ['hat', 'cup'], s: ['Ring the bell!', '종을 울려 봐!'],
-            t: [['F//sway', '모차르트는 겨우 여섯 살에 궁전에 초대받았어요. 작은 손으로 건반을 치자 아름다운 {song}이 흘러나왔지요.'], ['F/laugh/hop', '연주를 마치고 황후의 무릎에 폴짝 {jump}! 뽀뽀도 했대요. 아빠가 편지에 그렇게 적어 두었어요.'], ['F/laugh/sway', '어른이 되어 마술 피리라는 노래극을 만들었어요. {bell}이 울리면 모두 저절로 {dance}한답니다.']],
+            t: [['F//sway', '모차르트는 겨우 여섯 살에 궁전에 초대받았어요. 작은 손으로 건반을 치자 아름다운 {song}이 흘러나왔지요.'], ['F/laugh/hop', '연주를 마치고 황후의 무릎에 폴짝 {jump}! 뽀뽀도 했대요. 아빠가 편지에 그렇게 적어 두었어요.'], ['F/laugh/sway', '어른이 되어 마술 피리라는 노래극을 만들었어요. {bell}이 울리면 {dance}! 모두 저절로 춤을 춘답니다.']],
             src: ['https://habsburger.net/en/chapter/wolferl-and-nannerl-court'],
             draw: P({ f: { s: 'round', e: 'round', w: 6.8, H: 7.6, g: 11.6, l: 'none', b: 'up', bc: '#a89fb5', bw: 2, n: 'button', m: 'grin', c: 'line', star: 1, lw: 2.1 }, skin: '#ffe3d3', skinD: '#f0c0aa', eye: '#3f7fb0', eye2: '#b3e0f8', dress: ['#d8506a', '#b0364f', '#ffe08f'], top: '#fff', pants: '#f3e3c4', shoe: '#3b3550', mouth: 'open',
                 back: cap('#e4dfe8', 46) + C(33, 48, 7, '#e4dfe8') + C(87, 48, 7, '#e4dfe8') + F('M54 62h12l6 24-12-4-12 4z', '#3b3550'), front: F('M34 42Q31 14 60 13t26 29Q82 26 60 25T34 42z', '#f6f3f8') + S('M30 44h8M30 50h8M82 44h8M82 50h8', '#cfc8d6', 2), skirt: t => S('M60 72v52', t, 3) + [[52, 88], [52, 98], [68, 88], [68, 98]].map(p => C(...p, 2, t)).join('') + S('M44 74q-4 20-10 44M76 74q4 20 10 44', t, 2.4), crown: F('M54 68l6 4 6-4 2 12-8-4-8 4z', '#fff') + S('M44 16q8-5 15-5', '#fff', 3),
                 item: S('M92 84L103 66', '#8a5a34', 3.4) + F('M95 56q0-12 10-12t10 12l3 9H92z', '#ffd34d') + C(105, 67, 3, '#d99a2a') + S('M86 50q-4 6 0 12M122 50q3 5 1 10', '#ffb92e', 2.4) }) },
         { id: 'earhart', b: 6, name: '에어하트', e: 'Amelia Earhart', line: '혼자 바다를 건넌 용감한 조종사', o: ['bird', 'cloud', 'sun'], w: 'bird', x: ['fish', 'turtle'], s: ['I can fly like a bird!', '나는 새처럼 날 수 있어!'],
-            t: [['F/wow/hop', '미국의 에어하트는 비행기를 처음 탄 날 마음먹었어요. 나도 꼭 하늘을 날 거야! {I can fly}!'], ['F//sway', '빨간 비행기를 혼자 몰고 넓은 {sea}를 건넜어요. 거의 열다섯 시간이나 걸렸지요. {bird}들도 놀랐을 거예요.'], ['F/laugh/hop', '내린 곳은 젖소들이 사는 풀밭! {hello}, 여기가 어디죠? 혼자 대서양을 건넌 첫 번째 여자 조종사예요.']],
+            t: [['F/wow/hop', '미국의 에어하트는 비행기를 처음 탄 날 마음먹었어요. «P:나도 꼭 하늘을 날 거야! {I can fly}!»'], ['F//sway', '빨간 비행기를 혼자 몰고 넓은 {sea}를 건넜어요. 거의 열다섯 시간이나 걸렸지요. {bird}들도 놀랐을 거예요.'], ['F/laugh/hop', '내린 곳은 젖소들이 사는 풀밭! «P:{hello}! 여기가 어디죠?» 혼자 대서양을 건넌 첫 번째 여자 조종사예요.']],
             src: ['https://www.smithsonianmag.com/air-space-magazine/amelia-earharts-irish-sojourn-141265587/', 'https://www.nationalgeographic.com/history/article/amelia-earhart-aviation'],
             draw: P({ f: { s: 'heart', e: 'almond', w: 6.6, H: 7, t: -4, g: 11.4, l: 'two', b: 'straight', bc: '#a8703c', bw: 2, n: 'tip', m: 'side', c: 'soft', k: 'freckle', h: ['sweep', '#b87c42', '#ffe0b3'] }, skin: '#ffe0cb', skinD: '#eebb9c', eye: '#4f8fa8', eye2: '#bfeaf5', dress: ['#b9814f', '#946138', '#f3dfc0'], top: '#fff3dc', pants: '#8f7a5c', shoe: '#5a3a26', mouth: 'open',
                 back: [[35, 38], [85, 38], [34, 50], [86, 50]].map(p => C(...p, 8, '#c98a4f')).join('') + cap('#c98a4f', 46), front: F(BANG.sweep, '#dca065') + F('M44 68q16 9 32 0l2 8q-18 9-36 0z', '#f4f0ff') + F('M72 74l10 18-8 2-7-16z', '#e2dcf5'), skirt: t => S('M60 76v48', t, 2.6) + S('M44 92h10M66 92h10', t, 2.6), crown: F('M34 34Q32 4 60 4t26 30Q82 20 60 19T34 34z', '#8a5a38') + `<rect x="40" y="13" width="18" height="12" rx="6" fill="#c9ecfa" stroke="#4d3526" stroke-width="3"/><rect x="62" y="13" width="18" height="12" rx="6" fill="#c9ecfa" stroke="#4d3526" stroke-width="3"/>`,
@@ -2763,7 +2771,7 @@ var _a;
                 back: cap('#2f2b3d', 46), front: F('M34 44Q31 16 60 16t26 28Q82 30 60 27T34 44z', '#3d384e') + beard('#3d384e'), skirt: (t, s) => C(60, 98, 12, t) + C(60, 98, 9.500, s) + S('M54 100q3-8 6-2t6-3M55 104h10', t, 2), crown: F('M44 4Q34-10 42-12q8 4 9 14zM76 4Q86-10 78-12q-8 4-9 14z', '#4a4560') + F('M37 27Q35 12 45 11 46-3 60-3t15 14q10 1 8 16-23-9-46 0z', '#2f2b3d') + S('M39 22q21-8 42 0', '#4a4560', 2),
                 item: F('M84 66l15 4 15-4v24l-15 4-15-4z', '#3f6fa8') + F('M86 64l13 4v22l-13-4zM112 64l-13 4v22l13-4z', '#fffaf0') + S('M88.500 71h4.500v7M96 69.500v11M96 74.500h2M102 70.500v7h5M109.500 68.500v11M109.500 73.500h2', '#2b2440', 1.7) }) },
         { id: 'andersen', b: 13, name: '안데르센', e: 'Andersen', line: '인어공주를 쓴 이야기꾼', o: ['fish', 'duck', 'star'], w: 'fish', x: ['cat', 'mouse'], s: ['I swim with the fish!', '나는 물고기랑 헤엄쳐!'],
-            t: [['F//sway', '덴마크의 안데르센은 어릴 때 아빠가 만들어 준 작은 극장에서 인형 놀이를 했어요. {Let\'s play}!'], ['F/laugh/hop', '어른이 되어 {sea} 속 인어공주 이야기도, 미운 아기 {duck} 이야기도 썼어요. 들어 본 적 있지요?'], ['F/laugh/sway', '이야기를 들려줄 때면 종이를 사각사각 오렸대요. 펼치면 짠! {dance}하는 사람들이 나왔지요.']],
+            t: [['F//sway', '덴마크의 안데르센은 어릴 때 아빠가 만들어 준 작은 극장에서 인형 놀이를 했어요. {Let\'s play}!'], ['F/laugh/hop', '어른이 되어 {sea} 속 인어공주 이야기도, 미운 아기 {duck} 이야기도 썼어요. 들어 본 적 있지요?'], ['F/laugh/sway', '이야기를 들려줄 때면 종이를 사각사각 오렸대요. 펼치면 짠! {dance}! 손잡고 춤추는 사람들이 나왔지요.']],
             src: ['https://www.newworldencyclopedia.org/entry/Hans_Christian_Andersen', 'https://meridian.org/wildswans/cutpaper.html'],
             draw: P({ f: { s: 'long', e: 'droop', w: 6.4, H: 7, g: 11.2, l: 'none', b: 'arch', bc: '#6f4a34', bw: 2, n: 'line', m: 'small', c: 'high', h: ['side', '#7a5038', '#c59673'], lw: 2 }, skin: '#ffe2cf', skinD: '#edb99c', eye: '#3f6f8f', eye2: '#b3dcf2', dress: ['#3f4a6b', '#2c3550', '#fff'], top: '#fff', pants: '#6f7390', shoe: '#2b2440', mouth: 'open',
                 back: [[35, 40], [85, 40], [35, 50], [85, 50]].map(p => C(...p, 7, '#7a5238')).join('') + cap('#7a5238', 44), front: F(BANG.side, '#946649') + S('M54 21q8-3 15 1', '#c59673', 2.6), skirt: t => F('M52 72h16l-4 30h-8z', t) + S('M52 72q-2 24 6 32M68 72q2 24-6 32', '#2c3550', 2), crown: F('M41 20L44-8h32l3 28q-19-7-38 0z', '#2c3550') + F('M32 23q28-12 56 0-2 5-7 3-21-7-42 0-5 2-7-3z', '#3f4a6b') + S('M43 13q17-5 34 0', '#c9485c', 3.6) + F('M60 74l-9-5v10zM60 74l9-5v10z', '#c9485c') + C(60, 74, 2, '#9c2f45'),
@@ -4915,7 +4923,7 @@ var _a, _b;
                 for (const x of $('opts').querySelectorAll('.opt'))
                     if (x.dataset.o === good)
                         x.classList.add('hint');
-            $('foot').innerHTML = '<span>괜찮아, 다시 골라 보자!</span>';
+            $('foot').innerHTML = `<span>${pick(['괜찮아, 다시 골라 보자!', '아깝다! 한 번 더 들어 볼까?', '거의 다 왔어! 잘 들어 봐!'])}</span>`;
             host('shy');
             say(pick(['t1', 't2']), ...(G.q.by ? [G.q.by[0]] : [slug(t)]));
             return;
@@ -4988,7 +4996,7 @@ var _a, _b;
         let run = 0;
         while (run < a.length && a[a.length - 1 - run].firstTry)
             run++;
-        $('foot').innerHTML = `<span>${run >= 3 ? run + '번 연속 반짝!' : pick(['딩동댕!', '정말 잘했어!', '와, 맞았어!', '최고야!'])} <span class="en">${(G.q.mate ? [t, en(G.q.mate)] : t.split(' ')).map(x => `<button class="wd" data-say="${slug(x)}">${x}</button>`).join(' ')}</span> ${G.q.mate ? `${ko(c)}, ${ko(G.q.mate)}<small class="same">${Talk.same(type, t, en(G.q.mate))}</small>` : ko(c)}</span><button class="big" id="go">${!G.doc.done ? '다음' : G.mini ? '방으로 가기' : '이야기 보기'}</button>`;
+        $('foot').innerHTML = `<span>${run >= 3 ? run + '번 연속 반짝!' : pick(G.wrong.length ? ['끝까지 찾아냈네!', '다시 해 보니 맞았어!', '포기하지 않았구나!'] : ['딩동댕!', '정말 잘했어!', '와, 맞았어!', '최고야!', '귀가 참 밝구나!', '척척 맞히네!'])} <span class="en">${(G.q.mate ? [t, en(G.q.mate)] : t.split(' ')).map(x => `<button class="wd" data-say="${slug(x)}">${x}</button>`).join(' ')}</span> ${G.q.mate ? `${ko(c)}, ${ko(G.q.mate)}<small class="same">${Talk.same(type, t, en(G.q.mate))}</small>` : ko(c)}</span><button class="big" id="go">${!G.doc.done ? '다음' : G.mini ? '방으로 가기' : '이야기 보기'}</button>`;
         if (fresh) {
             tone(run >= 3 ? [523, 659, 784, 1047, 1319] : [523, 659, 784, 1047]);
             confetti(run >= 3 ? 20 : 10);
