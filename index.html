@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 12:13"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 12:32"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -774,7 +774,20 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 #ro button.up::before{left:9%;right:-5%;top:9%;bottom:-5%;height:auto;border-radius:22%;background:radial-gradient(closest-side,rgba(29,43,69,.2),rgba(29,43,69,.1) 70%,rgba(29,43,69,0))}
 #ro button.fl::before{display:none}
 
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 12:13)</div>
+/* 꾸미기 무대: 양옆 커튼과 위쪽 주름 장식. 공주보다 뒤에 있고 자리와 비율은 그대로입니다 */
+#doll::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:
+radial-gradient(ellipse 50% 100% at 50% 0,#f5a3c3 0 78%,#d9779f 84% 90%,#d9779f00 92%) 0 0/16.666% 9% repeat-x,
+linear-gradient(#fff0 60%,#a3285a30) 0 0/13% 91% no-repeat,
+linear-gradient(#fff0 60%,#a3285a30) 100% 0/13% 91% no-repeat,
+repeating-linear-gradient(90deg,#f7b2cd 0,#ffdbe8 14%,#fbc3d8 24%,#ee9fbf 33.300%) 0 0/13% 91% no-repeat,
+repeating-linear-gradient(270deg,#f7b2cd 0,#ffdbe8 14%,#fbc3d8 24%,#ee9fbf 33.300%) 100% 0/13% 91% no-repeat}
+#doll.r2::after,#doll.r3::after{z-index:0}
+.isle{z-index:1}.isle.go{z-index:0}
+/* 선물 판: 가장자리가 도톰한 둥근 판 */
+#newf:not(.wide){box-shadow:inset 0 6px 14px #fff,inset 0 -10px 18px #e9a83338,0 0 0 6px #fff,0 12px 26px 6px #8a5a0a30}
+#end.adv #newf:not(.wide){box-shadow:inset 0 6px 14px #fff,inset 0 -10px 18px #5f8fd638,0 0 0 6px #fff,0 12px 26px 6px #1d3c7830}
+@media(min-width:700px){#dSw .sw,#rSw .sw{font-size:20px}}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 12:32)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -2399,7 +2412,7 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
             ['p-dasom doto//hop', '다솜 공주가 식빵으로 소파를 만들어요. {milk}를 붓고 {egg}를 톡! 반죽이 부풀어요.'], ['p-dasom/laugh/hop kkulbi//hop', '폭신폭신한 소파 완성! {jump}! 모두 폴짝 뛰어올라 풀썩 앉았어요.'],
             ['p-dasom jello//hop', '내일은 섬 빵 잔치! {bear}도 오고 {rabbit}도 온대요. 무엇을 먹고 싶을까요?'], ['p-dasom/laugh/sway D/laugh/hop remo//hop', '{banana} 빵도 {apple} 빵도 냠냠! 배가 볼록해진 단비가 외쳐요. «D:{happy}! 최고야!»']],
         [['p-gaon/sad/sway', '방울 숲이 조용해요. {cat}도 {dog}도 자기 이름을 잊어버렸대요.'], ['D//run p-gaon//hop', '가온 공주가 {bell}을 딸랑 흔들어요. {rabbit}이 고개를 쏙 내밀었어요.'], ['B/wow/peek', '{tree} 뒤에 주전자 모자가 쏙 숨어요. 보글 마녀가 왜 여기 있을까요?'],
-            ['p-gaon B/sad/sway', '마녀가 쪽지를 떨어뜨렸어요. «B:나도 {friend}를 찾는 중인데… 누구였더라?»'], ['p-gaon/laugh/sway D/laugh/hop', '숲에 다시 {song}이 가득해요. 가온 공주가 아끼던 물건을 단비에게 주었어요.'],
+            ['p-gaon B/sad/sway', '마녀가 쪽지를 떨어뜨렸어요. «B:나도 {friend}를 찾는 중인데… 누구였더라?»'], ['p-gaon/laugh/sway D/laugh/hop', '숲에 다시 {song}이 가득해요. «P:고마워, 단비야! 내가 아끼던 거야. 너에게 줄게.»'],
             ['p-gaon songi//sway', '그루터기 밑에서 콜콜! 누가 {sleep}, 쿨쿨 자고 있어요. 누구의 코골이일까요?'], ['p-gaon/laugh/hop doto//hop', '잠꾸러기 {bear}가 일어났어요. 고맙다며 그루터기 의자를 굴려 왔어요.'],
             ['p-gaon saerok//hop', '숲속 숨바꼭질 시간! {frog}도 {duck}도 꼭꼭 숨었어요. 어디 있을까요?'], ['p-gaon/laugh/hop H/laugh/hop', '모두 찾았다! 마지막에 숨은 건 하람 왕자의 {map}이었어요.']],
         [['p-nabyeol/wow/shake', '나별 공주가 망원경을 봐요. 어? {star}들이 이름을 잊고 뒤죽박죽 섞였어요.'], ['H/shy/peek', '커튼 뒤에서 누가 속삭여요. «H:저… {map}은 제가 그릴 수 있어요.» 부끄럼쟁이 하람 왕자예요.'], ['H D/laugh/hop p-nabyeol/laugh/hop', '왕자의 지도, 용사의 용기, 공주의 망원경! 셋은 이제 {friend}가 됐어요.'],
@@ -2411,7 +2424,7 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
             ['p-moa/wow/shake joyak//hop', '단추 산이 와르르! {blue} 단추, {yellow} 단추, 색깔별로 담아야 길이 열려요.'], ['p-moa/laugh/hop joyak//hop', '단추로 동그란 깔개를 만들었어요. 또각또각 {dance}! 춤추기에 딱 좋아요.'],
             ['p-moa B//sway', '보글 마녀가 새 주머니를 부탁했어요. {green} 천이 좋을까요, {pink} 천이 좋을까요?'], ['p-moa/laugh/sway B/laugh/hop', '«B:주머니에 {key}를 넣으면 이제 안 잊겠지?» 마녀가 {smile}, 빙그레 웃었어요.']],
         [['p-beodeul/sad/sway', '버들 공주의 정원에 {rain}이 안 와요. {flower}들이 이름을 잊고 고개를 푹 숙였어요.'], ['p-beodeul//hop H', '하람 왕자가 물길 {map}을 펼쳤어요. 공주는 장화를 신고 {jump}! 그래도 물은 안 나와요.'], ['B/shy/sway', '보글 마녀가 {hat}을 만지작거려요. «B:이 안에 물이 조금 있긴 한데…»'],
-            ['B/laugh/hop p-beodeul/wow/hop', '쪼르르! 마녀의 모자에서 따뜻한 {rain}이 내려요. 모두 고개를 들었어요.'], ['p-beodeul/laugh/sway B/laugh/sway', '정원이 {rainbow}처럼 알록달록해요. 마녀도 {flower} 한 송이를 꽂았어요.'],
+            ['B/laugh/hop p-beodeul/wow/hop', '쪼르르! 마녀의 모자에서 따뜻한 {rain}이 내려요. 꽃들이 하나둘 고개를 들었어요.'], ['p-beodeul/laugh/sway B/laugh/sway', '정원이 {rainbow}처럼 알록달록해요. 마녀도 {flower} 한 송이를 꽂았어요.'],
             ['p-beodeul saerok//hop', '씨앗 봉투의 글씨가 지워졌어요. 쑥쑥 자라면 {tree}가 될까요, {flower}가 될까요?'], ['p-beodeul/laugh/hop saerok/laugh/hop', '싹이 쏘옥! {sun}이 반짝 비추자 키가 커졌어요. 공주가 화분을 나눠 줬어요.'],
             ['p-beodeul songi//hop', '정원에 {small} 손님들이 왔어요. {frog}는 어디에 앉았을까요?'], ['p-beodeul/laugh/sway songi//hop D/laugh/hop', '손님들이 {flower} 벽지를 붙여 주고 떠나요. «P:{bye}! 또 놀러 와!»']],
         [['p-narin/wow/shake', '오늘은 음악회 날! 그런데 {drum}이 이름을 잊어서 소리를 못 내요.'], ['p-narin//hop D//hop', '나린 공주가 둥둥 두드려요. «P:이름을 불러 주면 {song}이 시작될 거야!»'], ['B//sway H', '보글 마녀가 {chair}에 앉았어요. «B:이 노래… 어디서 들어 봤는데.»'],
@@ -2427,19 +2440,19 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
             ['p-bichna/wow/shake padori//sway', '파도가 조개 등을 몰래 가져갔어요. {sea} 속 {fish}에게 물어봐요.'], ['p-bichna/laugh/hop padori//hop', '느릿느릿 {turtle}이 찾아 줬어요! 조개 등은 이제 네 방에서도 빛나요.'],
             ['p-bichna/laugh/sway B/laugh/sway', '빛나 공주와 보글 마녀가 다시 친구가 된 날. {boat}를 타고 떠나요!'], ['p-bichna/laugh/sway B/sleep/sway D/laugh/hop H', '«D:{bye}! 잘 가!» 모두 손을 흔들어요. 그런데 마녀가 하품을 하네요? «B:요즘 {dream}을 못 꿨거든…»']],
         [['p-yeoul/wow/shake', '밤이 되면 꿈 {train}이 집집마다 꿈을 나눠 줘요. 그런데 오늘은 짐칸이 텅 비었어요!'], ['p-yeoul B/sleep/sway', '«B:어젯밤 {dream}을 하나도 못 꿨어.» 보글 마녀도 눈 밑이 거뭇거뭇해요.'], ['p-yeoul/laugh/hop D/laugh/hop H', '여울 공주가 신호등을 번쩍! «P:꿈을 찾으러 출발합니다. {go}!»'],
-            ['p-yeoul H/wow/hop', '기차가 {stop}! 선로 위에 조각이불 천이 떨어져 있어요. 누구 것일까요?'], ['p-yeoul/laugh/hop D/laugh/hop', '{train}이 칙칙폭폭 다시 달려요. 공주가 신호등 하나를 떼어 줬어요.'],
+            ['p-yeoul H/wow/hop', '기차가 {stop}! 선로 위에 조각이불 천이 떨어져 있어요. 누구 것일까요?'], ['p-yeoul/laugh/hop D/laugh/hop', '{train}이 칙칙폭폭 다시 달려요. «P:도와줘서 고마워! 이 신호등은 선물이야.»'],
             ['p-yeoul ttoreu//hop', '손님들 {box}가 섞였어요! 누구 것인지 잘 듣고 돌려주세요.'], ['p-yeoul/laugh/sway ttoreu/laugh/hop', '짐 정리 끝! «P:{thank you}!» 공주가 고맙다며 기차 선반을 선물했어요.'],
             ['p-yeoul bandi//float', '{night}의 마지막 기차. 졸린 {pig}를 자리에 태워 줘요.'], ['p-yeoul/sleep/sway bandi/sleep/float', '쉿, 모두 {sleep}, 새근새근 잠들었어요. 창밖으로 {star}가 줄줄이 흘러가요.']],
         [['p-dodam/sleep/sway', '새벽 시장의 도담 왕자가 꾸벅꾸벅 졸고 있어요. {cheese} 가게 아저씨도 하품뿐이에요.'], ['p-dodam/sad/sway D//hop', '«H:잠은 자도 {dream}이 없으니 기운이 안 나.» 도담 왕자가 말하자, 단비가 장바구니를 번쩍 들었어요.'], ['p-dodam//hop p-yeoul', '여울 공주도 도와주러 왔어요. «P:맛있는 아침을 먹으면 다들 {happy}! 기운이 날 거야.» 주문을 받아 볼까요?'],
-            ['p-dodam/wow/shake G//peek', '앗, {cheese} 가게 뒤로 초록 꼬리가 쏙 지나갔어요!'], ['p-dodam/laugh/hop D/laugh/hop', '시장이 다시 시끌벅적! 도담 왕자가 {carrot} 바구니를 안겨 줬어요.'],
+            ['p-dodam/wow/shake G//peek', '앗, {cheese} 가게 뒤로 초록 꼬리가 쏙 지나갔어요!'], ['p-dodam/laugh/hop D/laugh/hop', '시장이 다시 시끌벅적! «H:모두 덕분이야. 이 {carrot} 바구니, 받아 줄래?»'],
             ['p-dodam/sad/sway remo//hop', '{carrot}이 토라졌대요. 아무도 {name}을 안 불러 줘서요.'], ['p-dodam/laugh/hop remo/laugh/hop', '이름을 불러 주자 당근이 {smile}, 활짝 웃었어요! 채소들이 작은 텃밭을 만들어 줬어요.'],
             ['p-dodam//hop horo//hop', '비밀 요리 대회 날이에요. {lemon}으로 {cookie}를 만들어 볼까요?'], ['p-dodam/laugh/hop horo/laugh/hop', '일등은 모두 함께! 시장 벽에 {color}가 가득한 깃발이 걸렸어요.']],
         [['p-sodam/wow/shake', '버섯 찻집의 차를 마시면 좋은 {dream}을 꿔요. 그런데 찻잎이 몽땅 사라졌어요.'], ['p-sodam H/wow/hop', '하람 왕자가 바닥의 발자국을 그렸어요. 동글동글하고 아주 {big} 발자국이에요.'], ['p-sodam B//hop', '«B:겁내지 말고 {cup}을 준비하자.» 보글 마녀가 모자에 물을 끓여요.'],
-            ['p-sodam/wow/shake G/sleep/peek', '하아암… {window} 밖에서 커다란 하품 소리가 들려요.'], ['p-sodam/laugh/sway B/laugh/sway', '따뜻한 김이 숲길을 밝혀요. 소담 공주가 아끼는 {cup}을 건넸어요.'],
+            ['p-sodam/wow/shake G/sleep/peek', '하아암… {window} 밖에서 커다란 하품 소리가 들려요.'], ['p-sodam/laugh/sway B/laugh/sway', '따뜻한 김이 숲길을 밝혀요. «P:내가 가장 아끼는 {cup}이야. 이제 네 거란다.»'],
             ['p-sodam horo//hop', '{book}을 든 손님들이 자리를 못 찾아요. 누가 어느 {chair}에 앉을까요?'], ['p-sodam/laugh/sway horo/laugh/hop', '{turtle}도 자리를 찾았어요. 찻상 하나가 네 방으로 배달됐어요.'],
             ['p-sodam songi//hop', '{rain}이 오는 날엔 버섯 지붕이 노래해요. 가사를 순서대로 놓아 볼까요?'], ['p-sodam/laugh/hop songi/laugh/hop', '똑똑, 똑똑! 빗소리에 맞춰 {dance}! 버섯들이 어깨를 들썩들썩 춤춰요.']],
         [['p-hangyeol/wow/shake', '시계탑의 {clock}이 멈췄어요. 그래서 아침도 {night}도 오다 말다 해요.'], ['p-hangyeol//sway D//hop', '한결 기사는 서두르지 않아요. «H:{slow}, 천천히. 하나씩 끼우면 반드시 움직이지.»'], ['p-hangyeol H', '톱니 사이에 {blue} 실이 끼어 있어요. 살살 풀어 볼까요?'],
-            ['p-hangyeol/laugh/hop D/laugh/hop', '째깍! {clock}이 조금 움직여요. 단비도 천천히 하는 법을 배웠어요.'], ['p-hangyeol/laugh/hop D/laugh/hop', '댕, 댕! {bell}이 울리고 시계탑이 깨어났어요. 기사가 시곗바늘 창을 빌려줬어요.'],
+            ['p-hangyeol/laugh/hop D/laugh/hop', '째깍! {clock}이 조금 움직여요. 단비도 천천히 하는 법을 배웠어요.'], ['p-hangyeol/laugh/hop D/laugh/hop', '댕, 댕! {bell}이 울리고 시계탑이 깨어났어요. «H:잘해 주었다! 이 시곗바늘 창을 주마.»'],
             ['p-hangyeol sagak//hop', '시계 숫자를 누가 다 지웠을까요? {pencil}을 들고 다시 그려요.'], ['p-hangyeol/laugh/hop sagak/laugh/hop', '숫자가 반듯반듯! 기사가 커다란 {clock}을 만들어 줬어요.'],
             ['p-hangyeol//sway bandi//float', '밤 열두 시의 순찰! {lamp}를 들고 층마다 살펴봐요. {lion}은 어디 있을까요?'], ['p-hangyeol/laugh/sway bandi/laugh/float', '이상 없음! {good night}. 탑 꼭대기에서 온 섬이 반짝반짝 보여요.']],
         [['p-haessal/wow/shake', '모래 우체국에 {letter}가 산더미! {wind}에 이름이 모두 지워졌어요.'], ['p-haessal/laugh/hop p-raon/laugh/hop', '햇살 공주와 라온 공주는 편지 {friend}였대요. 둘이 손을 꼭 잡았어요.'], ['p-haessal H//sway', '편지 한 통은 글씨가 아주 커다래요. «G:{dream}을 돌려주고 싶어요. 미안해요.»'],
@@ -2451,7 +2464,7 @@ snow|Close your eyes. The dragon is sleeping too.|눈을 감아 봐. 용도 자�
             ['p-mireu ttorong//hop', '새 연극의 주인공을 뽑아요. 누가 {crown}을 쓰고 있는지 잘 보세요.'], ['p-mireu/laugh/hop ttorong/laugh/hop', '또롱이가 주인공! {clap}! 모두 일어나 손뼉을 쳐요. 꼬마 무대를 네 방에도 만들어 줬어요.'],
             ['p-mireu G/shy/shake', '포근이가 처음으로 무대에 서요. «G:다리가 후들후들 떨려. {help}! 도와줘!»'], ['G/laugh/hop p-mireu/laugh/hop', '짝짝짝! «G:{happy}! 내가 해냈어!» 포근이의 볼이 발그레해졌어요.']],
         [['p-areum/sad/shake', '미술관 그림들이 모두 하얘졌어요. 꿈이 없으면 {color}도 떠오르지 않는대요.'], ['p-areum//hop p-moa//hop', '아름 공주가 {hat}을 고쳐 쓰고, 모아 공주는 {rainbow} 실을 꺼냈어요.'], ['p-areum G/shy/sway', '포근이가 꼬리를 배배 꼬아요. «G:내가 삼킨 {dream}의 색, 내가 기억해!»'],
-            ['G/laugh/hop p-areum/laugh/hop', '«G:{blue} 꽃, {green} 모자!» 포근이가 말할 때마다 그림이 살아나요.'], ['p-areum/laugh/sway G/laugh/hop', '벽마다 {color}가 가득해요. 아름 공주가 마법 팔레트를 나눠 줬어요.'],
+            ['G/laugh/hop p-areum/laugh/hop', '«G:{blue} 꽃, {green} 모자!» 포근이가 말할 때마다 그림이 살아나요.'], ['p-areum/laugh/sway G/laugh/hop', '벽마다 {color}가 가득해요. «P:이 마법 팔레트로 너도 그려 봐!»'],
             ['p-areum sagak//sway', '사각이의 그림에 제목이 없어요. {train} 그림에는 어떤 글이 맞을까요?'], ['p-areum/laugh/hop sagak/laugh/hop', '멋진 전시회였어요! {clap}! 손뼉 소리가 울리고, 이젤 하나가 네 방으로 왔어요.'],
             ['p-areum//hop ttoreu//hop', '색깔 도둑 놀이! {red}, {yellow}, {blue}! 들은 색을 재빨리 찾아요.'], ['p-areum/laugh/hop ttoreu/laugh/hop', '모두 찾았다! 벽에 {rainbow}가 주르륵 그려졌어요.']],
         [['p-boni//float', '구름 위 침실에 꼬마 {witch} 보니가 살아요. 보글 마녀의 하나뿐인 제자랍니다.'], ['p-boni//hop G/sleep/sway', '«P:하품을 참으면 안 돼. {sleep}이 모자라서 그래!» 보니가 포근이의 이마를 짚어 봤어요.'], ['p-boni B G/sleep/sway', '«G:꿈을 돌려주고 싶어서 몇 달째 못 잤어.» {help}! 모두 포근이를 도와 재워 주기로 했어요.'],
@@ -5149,7 +5162,7 @@ var _a, _b;
     $('endN').onclick = () => { tone([560, 740]); turnOver(); };
     const enBtn = (t, k, r) => `<button class="again" data-say="${k}"><span class="en">${t}</span></button>${r == null ? '' : `<span class="rk r${r}">${RANKS[r][0]} ${RANKS[r][1]}</span>`}`;
     const shopTip = () => { const g = stats().gems, n = Object.values(Shop.ALL).filter(x => !owns(x) && x.price <= g).length; return n ? `내 보석 ${g}개. 상점에서 살 수 있는 물건이 있어!` : `내 보석 ${g}개. 모아서 상점에 가자!`; };
-    const gemStep = (n, more, p = shopTip()) => ({ pic: `<div class="itm gm">${svg('0 0 100 110', DIA)}</div>`, t: `보석 ${n}개를 받았어!`, p, more, say: [kk('gems')], then: () => { tone([880, 1175, 1568]); burst($('newf'), 'sparks', 1); } });
+    const gemStep = (n, more, p = shopTip()) => ({ pic: `<div class="itm gm">${svg('0 0 100 110', `<ellipse cx="50" cy="98" rx="42" ry="7" fill="#1d2b45" opacity=".14"/><g transform="translate(-6 34) rotate(-14 30 30) scale(.52)">${DIA}</g><g transform="translate(56 30) rotate(13 30 30) scale(.52)">${DIA}</g><g transform="translate(11 4) scale(.78)">${DIA}<path d="M26 22h48l20 26-44 46L6 48z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M32 28l-9 13" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><path d="M30 96l4-8 4 8-4 5zM66 97l3-7 4 7-4 4z" fill="#a8e0fb"/>`)}</div>`, t: `보석 ${n}개를 받았어!`, p, more, say: [kk('gems')], then: () => { tone([880, 1175, 1568]); burst($('newf'), 'sparks', 1); } });
     // 이번에 보석이 모여 새로 열린 것: 그림 세 개까지만 보여 줍니다.
     function opened(extra = []) {
         return extra.length ? [{ wide: 1, pic: extra.slice(0, 3).map(w => `<span>${svg('0 0 100 100', thing(w))}</span>`).join(''), t: extra.length > 1 ? `방에 놓을 새 물건 ${extra.length}개가 열렸어!` : '방에 놓을 새 물건이 열렸어!', say: ['~u-open'], then: () => tone([659, 784, 1047]) }] : [];
