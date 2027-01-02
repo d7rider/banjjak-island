@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 09:35"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 09:34"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -691,7 +691,23 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 @media(orientation:landscape) and (min-height:481px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p{max-width:min(31vh,270px)}#opts.p3{gap:clamp(12px,1.800vw,24px)}#opts.p3 .opt.p{padding:min(3.400vh,26px)}}
 @media(orientation:portrait) and (min-width:700px) and (max-height:1100px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(19.500vh,42vw)}}
 @media(orientation:portrait) and (max-width:600px) and (min-height:701px) and (max-height:745px){#opts.p3.snd .opt.p,#opts.p3.snd .opt:last-child,#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(19.500vh,40vw)}}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 09:35)</div>
+/* ========== 걷는 섬이 살아 움직입니다. 움직임은 모두 transform과 opacity입니다. ========== */
+#ww .crt,#ww .rip,#ww .rise,#ww .glint,#ww .bst,#ww .stp{position:absolute;pointer-events:none;display:block}
+.crt{animation:crt 20s ease-in-out infinite}.crt svg{display:block;width:100%;overflow:visible;animation:crb 1.1s ease-in-out infinite alternate}@keyframes crb{to{transform:translateY(-9px) rotate(3deg)}}
+@keyframes crt{0%{transform:translate(0,0) scaleX(var(--d1))}44%{transform:translate(var(--dx),var(--dy)) scaleX(var(--d1))}48%{transform:translate(var(--dx),var(--dy)) scaleX(var(--d2))}96%{transform:translate(0,0) scaleX(var(--d2))}100%{transform:translate(0,0) scaleX(var(--d1))}}
+.flap{transform-box:fill-box;transform-origin:50% 50%;animation:flap .5s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleX(.55)}}
+.rip{width:230px;height:120px;margin:-60px 0 0 -115px;border-radius:50%;border:5px solid #fff;animation:rip 3.2s ease-out infinite}@keyframes rip{from{transform:scale(.25);opacity:.9}to{transform:scale(1);opacity:0}}.rip.jump{width:210px;height:104px;margin:-52px 0 0 -105px;border-color:#fff8d0}
+.rise{width:24px;height:24px;margin:-12px;border-radius:50%;border:3px solid #fff;background:#ffffff59;animation:rise 3.3s ease-in infinite}@keyframes rise{from{transform:translateY(20px) scale(.5);opacity:0}25%{opacity:1}to{transform:translateY(-130px) scale(1.15);opacity:0}}
+.glint{width:30px;height:30px;margin:-15px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:glint 3.3s ease-in-out infinite}@keyframes glint{0%,60%,100%{transform:scale(0) rotate(0)}30%{transform:scale(1.2) rotate(45deg)}}
+.stp{width:26px;height:18px;margin:-9px -13px;border-radius:50%;background:var(--sc,#fff);animation:stp .7s ease-out forwards}@keyframes stp{from{transform:scale(.5);opacity:.85}to{transform:translateY(-16px) scale(1.5);opacity:0}}
+.bst{width:0;height:0;z-index:2800}.bst i{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px;border-radius:50%;animation:bst .8s cubic-bezier(.15,.7,.4,1) forwards}@keyframes bst{from{transform:translate(0,0) scale(.3);opacity:1}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1) rotate(160deg);opacity:0}}
+.bst.star i{width:34px;height:34px;margin:-17px;border-radius:0;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 58%,81% 94%,50% 73%,19% 94%,29% 58%,0 36%,37% 34%)}.bst.pop i{background:#ffffff73!important;border:3px solid #fff}
+.bst u{position:absolute;left:-80px;top:-80px;width:160px;height:160px;border-radius:50%;border:12px solid #ffe27a;animation:bsu .7s ease-out forwards}@keyframes bsu{from{transform:scale(.2);opacity:1}to{transform:scale(1.7);opacity:0}}
+/* ========== 작은 손가락을 위한 누르는 자리: 보이는 크기는 그대로, 눌리는 곳은 넓게 ========== */
+.again,.sh,.ew,#se,#dsE,#rgS,#dSw button,#dMix,#dReset,#dg3{position:relative}
+.again::after,.sh::after,.ew::after,#se::after,#dsE::after,#rgS::after,#dSw button::after,#dMix::after,#dReset::after,#dg3::after{content:"";position:absolute;inset:-6px -3px;border-radius:inherit}
+#parts button,#dTabs button,#rTabs button,.tabs button{min-height:44px;min-width:44px}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 09:34)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -1348,7 +1364,7 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     const en = c => { const [k, a, b, d, e] = c.split(':'); if (Talk.has(k))
         return Talk.X[k].en(a); return { w: () => a, n: () => `${NUM[a][0]} ${pl(b)}`, s: () => `a ${a} ${b}`, c: () => `a ${a} ${b}`, m: () => `${NUM[a][0]} ${b} ${pl(d)}`, p: () => `The ${b} is ${EN_PREP[a]} the ${d}.`, k: () => [a, b].map(w => w === 'sun' || w === 'moon' ? 'the ' + w : an(w)).join(' and '), r: () => `${cap(NUM[a][0])} ${pl(b)} are ${EN_PREP[d]} the ${e}.`, x: () => `The ${a} has a ${b} ${d}.`, l: () => `The ${b} is ${EN_PREP[a]} the ${d} ${e}.`, a: () => a === 'sleep' ? `The ${b} is sleeping.` : a === 'eat' ? `The ${b} is eating ${d === 'cake' ? d : an(d)}.` : `The ${b} is reading a book.`, h: () => `The ${a} has ${an(b)}.` }[k](); };
     const ko = c => { if (Talk.has(c[0]))
-        return Talk.X[c[0]].ko(c.slice(2)); const [k, a, b, d, e] = c.split(':'), u = w => ANIMAL.includes(w) ? '마리' : w === 'flower' ? '송이' : w === 'book' ? '권' : '개'; return { w: () => KO[a], n: () => `${KO[b]} ${NUM[a][1]} ${u(b)}`, s: () => `${a === 'big' ? '큰' : '작은'} ${KO[b]}`, c: () => `${COL[a][0]} ${KO[b]}`, m: () => `${COL[b][0]} ${KO[d]} ${NUM[a][1]} ${u(d)}`, p: () => `${ga(KO[b])} ${KO[d]} ${PREP[a]} 있어요`, k: () => `${wa(KO[a])} ${KO[b]}`, r: () => `${KO[b]} ${NUM[a][1]} ${u(b)}${end(u(b)) ? '이' : '가'} ${KO[e]} ${PREP[d]} 있어요`, x: () => `${ga(KO[a])} ${COL[b][0]} ${reul(KO[d])} 가지고 있어요`, l: () => `${ga(KO[b])} ${COL[d][0]} ${KO[e]} ${PREP[a]} 있어요`, a: () => a === 'sleep' ? `${ga(KO[b])} 자고 있어요` : a === 'eat' ? `${ga(KO[b])} ${reul(KO[d])} 먹고 있어요` : `${ga(KO[b])} 책을 읽고 있어요`, h: () => `${ga(KO[a])} ${reul(KO[b])} 가지고 있어요` }[k](); };
+        return Talk.X[c[0]].ko(c.slice(2)); const [k, a, b, d, e] = c.split(':'), u = w => ANIMAL.includes(w) ? '마리' : w === 'flower' ? '송이' : w === 'book' ? '권' : w === 'train' || w === 'car' ? '대' : w === 'boat' ? '척' : w === 'letter' ? '통' : w === 'pencil' ? '자루' : '개'; return { w: () => KO[a], n: () => `${KO[b]} ${NUM[a][1]} ${u(b)}`, s: () => `${a === 'big' ? '큰' : '작은'} ${KO[b]}`, c: () => `${COL[a][0]} ${KO[b]}`, m: () => `${COL[b][0]} ${KO[d]} ${NUM[a][1]} ${u(d)}`, p: () => `${ga(KO[b])} ${KO[d]} ${PREP[a]} 있어요`, k: () => `${wa(KO[a])} ${KO[b]}`, r: () => `${KO[b]} ${NUM[a][1]} ${u(b)}${end(u(b)) ? '이' : '가'} ${KO[e]} ${PREP[d]} 있어요`, x: () => `${ga(KO[a])} ${COL[b][0]} ${reul(KO[d])} 가지고 있어요`, l: () => `${ga(KO[b])} ${COL[d][0]} ${KO[e]} ${PREP[a]} 있어요`, a: () => a === 'sleep' ? `${ga(KO[b])} 자고 있어요` : a === 'eat' ? `${ga(KO[b])} ${reul(KO[d])} 먹고 있어요` : `${ga(KO[b])} 책을 읽고 있어요`, h: () => `${ga(KO[a])} ${reul(KO[b])} 가지고 있어요` }[k](); };
     const inner = (w, col) => { let s = window.Art.PICS[w](); if (w === 'moon')
         s = s.replace(/<rect[^>]*>/, ''); if (col)
         BASE[w].forEach((h, i) => { s = s.split(h).join('@' + (i === 0 || i === 3 ? 1 : 2)); }), s = s.replace(/@(\d)/g, (_, i) => COL[col][i]); return s; };
@@ -1936,7 +1952,49 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         k === 'slide' ? el(x, y, 170, 92, '#9fd0f5') + el(x, y - 5, 158, 82, '#d6efff') + s(`M${x - 90} ${y + 10}l60-44M${x - 30} ${y + 34}l90-64M${x + 50} ${y + 36}l46-34`, '#fff', 9) :
             k === 'pop' ? el(x, y, 120, 70, '#ffffff', 'opacity=".25"') + [[-60, 0, 30], [-6, -24, 36], [52, 4, 30], [0, 28, 20]].map(q => c(x + q[0], y + q[1], q[2], '#dff6ff', 'opacity=".75" stroke="#fff" stroke-width="5"')).join('') :
                 el(x, y + 12, 118, 62, '#1d2b45', 'opacity=".13"') + el(x, y, 112, 58, id === 'jelly' ? '#ff8fb0' : id === 'moon' ? '#8f7fd0' : id === 'cloud' ? '#fff' : '#f2a65a') + el(x, y - 10, 104, 50, id === 'jelly' ? '#ffb9d0' : id === 'moon' ? '#b9a8ee' : id === 'cloud' ? '#eaf5ff' : '#ffc98a') + star5(x, y - 8, 30, '#fff');
-    // 바닥: 색 얼룩, 오솔길, 작은 무늬, 가장자리
+    // 섬마다 하나뿐인 큰 볼거리 둘. 땅 위쪽 가운데와 오른쪽 아래에 있고, 바닥 가운데가 (0,0)입니다.
+    const bloomy = (x, y, r, f, m = '#ffd75e') => s(`M${x} ${y}v${r * 2.4}`, '#4f9a5f', 5) + petal(x, y, r, f, m);
+    const MARK = {
+        pond: [() => el(0, 4, 190, 34, '#3f8f6a', 'opacity=".35"') + p('M-150 0q-22-80 30-104 6-62 62-70 40-22 84 0 58 6 66 70 54 22 34 104z', '#8b93a8') + p('M26-180q58 6 66 70 54 22 34 104H70q14-96-44-174z', '#6f7890') + p('M-120-40q4-34 34-44-8 30-34 44zM-84-120q12-28 40-30-10 24-40 30z', '#b7bfce') +
+                p('M-44-172q44-16 84 0 10 90 14 172H-52q0-92 8-172z', '#8fd0f2') + p('M-30-170q12 80 4 166M-2-174q-8 88 2 170M24-170q-4 80 6 164', 'none', 'stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"') + el(0, 2, 112, 26, '#8fd0f2') + el(0, -2, 92, 18, '#c6e9fb') + [[-60, 2, 15], [-30, 8, 18], [4, 8, 20], [36, 6, 17], [62, 0, 13]].map(q => c(q[0], q[1] - 6, q[2], '#fff', 'opacity=".8"')).join('') +
+                p('M-62-176q-4-22 20-22 8-16 26-8 16-14 34 0 22-6 26 12 20 4 14 20-58-12-120-2z', '#6fbf72') + bloomy(-152, -42, 15, '#ffb3cf') + bloomy(-118, -30, 12, '#fff') + bloomy(140, -44, 15, '#ffe08f', '#ff9f4a') + bloomy(110, -28, 11, '#d9c2ff'),
+            () => el(0, 2, 84, 16, '#1d2b45', 'opacity=".14"') + [[-46, -92, 26], [0, -138, 34], [48, -84, 24]].map(q => s(`M${q[0]} ${q[1]}Q${q[0] - 8} ${q[1] / 2} ${q[0]} 0`, '#4f9a5f', 9) + p(`M${q[0]} ${q[1] / 2}q26-22 38 0-18 14-38 0z`, '#67b56f') + Array.from({ length: 12 }, (_, i) => `<ellipse cx="${q[0]}" cy="${q[1] - q[2]}" rx="${q[2] * .26}" ry="${q[2] * .56}" fill="${i % 2 ? '#ffc93c' : '#ffdf70'}" transform="rotate(${i * 30} ${q[0]} ${q[1]})"/>`).join('') + c(q[0], q[1], q[2] * .58, '#8a5a34') + c(q[0] - q[2] * .15, q[1] - q[2] * .15, q[2] * .36, '#a8713d')).join('')],
+        jelly: [() => el(0, 4, 176, 28, '#c26a94', 'opacity=".3"') + [-118, 118].map(x => r0(x - 17, -128, 34, 130, '#fff', 16) + [0, 1, 2, 3].map(i => p(`M${x - 17} ${-96 + i * 30}l34-20v15l-34 20z`, '#f0607f')).join('')).join('') + s('M-118-120Q-112-196 0-198T118-120', '#fff', 34) + s('M-118-120Q-112-196 0-198T118-120', '#f0607f', 34, 'stroke-dasharray="22 34" stroke-linecap="butt"').replace('stroke-linecap="round" ', '') +
+                p('M-58-176q-10-34 20-38 8-24 38-16 30-8 38 16 30 4 20 38-20 20-38 6-20 16-40 0-20 14-38-6z', '#ffb9d6') + c(0, -226, 15, '#ef4b5f') + s('M0-240q4-12 14-14', '#4f9a5f', 5) + heart(0, -186, 15, '#fff') +
+                [[-164, 34, '#8fd6f2', '#5fb4e0'], [166, 30, '#ffd75e', '#eeb02f'], [-62, 24, '#9fe6b0', '#67c481'], [64, 26, '#d9b8ff', '#b28cf0']].map(q => p(`M${q[0] - q[1]} 2q-4-${q[1] * 1.7} ${q[1]}-${q[1] * 1.7}t${q[1]} ${q[1] * 1.7}z`, q[2]) + p(`M${q[0] + 2} ${-q[1] * .83}q${q[1]} 4 ${q[1] - 2} ${q[1] * .83 + 2}h-${q[1] * .6}z`, q[3], 'opacity=".55"') + c(q[0] - q[1] * .4, -q[1] * .5, 4, '#fff')).join(''),
+            () => el(0, 2, 90, 15, '#1d2b45', 'opacity=".13"') + s('M-44 0V-96q0-30 26-30t26 30', '#fff', 19) + s('M-44 0V-96q0-30 26-30t26 30', '#f0607f', 19, 'stroke-dasharray="13 21"').replace('stroke-linecap="round" ', '') + s('M52 0V-70', '#fff', 9) + c(52, -94, 36, '#8fd6f2') + s('M52-94q-10-8 2-15 16 4 10 20-14 12-26-2-4-24 18-30', '#fff', 6) + p('M-30 2q-2-46 26-46T24 2z', '#ffd75e') + c(-12, -24, 4, '#fff')],
+        ice: [() => el(0, 4, 186, 30, '#7fa9d2', 'opacity=".4"') + p('M-136 0q0-148 136-148T136 0z', '#eef7ff') + p('M30-145Q136-130 136 0H70q4-90-40-145z', '#c9def5') + s('M-128-44h256M-106-88h212M-58-128h116M-70-88v44M0-128v40M64-88v44M-104-44V0M104-44V0M-36-44v8M36-88v0', '#a9c9ea', 5) + p('M-62 4v-50q0-46 62-46t62 46V4z', '#dbeafa') + p('M-42 4v-44q0-34 42-34t42 34V4z', '#4a6fa8') + p('M-30 4v-38q0-26 30-26t30 26V4z', '#ffd98a') + c(0, -24, 12, '#fff3c8') +
+                s('M110-112v-62', '#a8713d', 5) + p('M112-174l44 12-44 16z', '#ff8fb0') + [[-172, 30], [172, 34]].map(q => p(`M${q[0] - 40} 4q0-${q[1]} 40-${q[1]}t40 ${q[1]}z`, '#fff')).join('') + spark(-96, -128, 13, '#fff') + spark(70, -160, 11, '#fff'),
+            () => el(0, 2, 90, 15, '#3f6ea8', 'opacity=".18"') + p('M-14 0l-8-116 26-48 26 48-8 116z', '#8fd0fb') + p('M4-164v164h-18l-8-116z', '#d6efff') + p('M-72 0l-4-62 22-30 24 30-4 62z', '#b9a8f5') + p('M-54-92v92h-18l-4-62z', '#ddd2ff') + p('M34 0l2-78 22-34 20 34-4 78z', '#8fe0e8') + p('M58-112V0H34l2-78z', '#d2f6f8') + spark(-54, -70, 9, '#fff') + spark(14, -120, 12, '#fff')],
+        cloud: [() => ['#ff9fb4', '#ffc98a', '#fff0a0', '#a8ecc0', '#a9d2ff', '#d3b9ff'].map((k, i) => s(`M${-150 + i * 15}-14a${150 - i * 15} ${150 - i * 15} 0 0 1 ${300 - i * 30} 0`, k, 16, 'stroke-linecap="butt"').replace('stroke-linecap="round" ', '')).join('') + [-118, 118].map(x => p(`M${x - 78} 14q-22-4-16-28 6-18 26-16 4-30 38-28 28 4 32 28 32-6 32 22 0 22-22 22z`, '#fff') + p(`M${x - 88} 0q14 12 32 4 18 12 40 0 22 10 44-4-2 14-18 14h-82q-12-2-16-14z`, '#cfe2f5')).join('') + star5(0, -40, 26, '#ffd75e') + star5(0, -42, 15, '#fff3b8') + star5(-48, -18, 12, '#fff') + star5(48, -18, 12, '#fff'),
+            () => el(0, 2, 62, 12, '#1d2b45', 'opacity=".1"') + p('M-62-132q0-62 62-62t62 62q0 42-44 82h-36q-44-40-44-82z', '#ff9fb4') + p('M-24-188q-26 20-22 62 4 42 28 76h36q24-34 28-76 4-42-22-62-24-8-48 0z', '#fff') + p('M-9-194q-14 30-12 68 2 42 12 76h18q10-34 12-76 2-38-12-68z', '#8fd0f5') + s('M-17-50l4 22M17-50l-4 22', '#a8713d', 4) + r0(-20, -30, 40, 30, '#d9a066', 7) + s('M-20-18h40', '#b57a42', 4) + c(-28, -160, 7, '#fff8')],
+        deep: [() => el(0, 4, 186, 30, '#2a6f92', 'opacity=".35"') + [[-104, 84, 26], [104, 84, 26], [-58, 122, 30], [58, 122, 30]].map(q => r0(q[0] - q[2], -q[1], q[2] * 2, q[1] + 2, '#ffe3c4', 6) + p(`M${q[0] - q[2] - 7} ${-q[1] + 4}L${q[0]} ${-q[1] - q[2] * 1.9}l${q[2] + 7} ${q[2] * 1.9 + 4}z`, '#ff9aa8') + p(`M${q[0]} ${-q[1] - q[2] * 1.9}l${q[2] + 7} ${q[2] * 1.9 + 4}h-${q[2]}z`, '#e8748a') + r0(q[0] - 7, -q[1] + 20, 14, 22, '#6fb8d8', 7)).join('') + r0(-34, -104, 68, 106, '#fff0dc', 6) + p('M-44-100Q0-196 44-100z', '#ffc86b') + s('M0-146v44M-20-118l8 16M20-118l-8 16', '#eda23c', 5) + p('M-20 2v-40q0-26 20-26t20 26V2z', '#4a90b8') + c(0, -84, 9, '#fff') +
+                s('M-158 0q-16-34 2-60M-158-30q-18-4-20-22M156 0q16-38-4-70M158-34q18-4 20-24', '#ff8f9f', 11) + [-132, -30, 32, 130].map((x, i) => star5(x, 4, 10, i % 2 ? '#ffd75e' : '#ffb08a')).join(''),
+            () => el(0, 2, 92, 15, '#1d4f70', 'opacity=".25"') + p('M-84-30q-6-86 84-92 90 6 84 92-40-30-84-30t-84 30z', '#d6b8f5') + s('M0-120v58M-36-110l12 52M36-110l-12 52M-64-88l18 38M64-88L46-50', '#b48fe0', 5) + p('M-84-30q40-30 84-30t84 30q-4 14-20 16H-64q-16-2-20-16z', '#8f6bb8') + c(0, -34, 21, '#fffaf0') + c(-7, -41, 6, '#fff') + p('M-86-26q40 22 86 22t86-22Q84 4 52 6H-52Q-84 4-86-26z', '#e6cdfb') + s('M-40-8l-6 12M0-4V6M40-8l6 12', '#c4a2ea', 4)],
+        moon: [() => el(0, 6, 180, 32, '#5f4f96', 'opacity=".4"') + el(0, 0, 160, 30, '#a594cc') + el(0, 5, 130, 20, '#8472b4') + p('M-58 0l-26 12 10-52 22-22zM58 0l26 12-10-52-22-22z', '#ef5f78') + p('M-44 4q-20-104 44-184 64 80 44 184z', '#fff') + p('M0-180q64 80 44 184H14q16-96-14-184z', '#dcdcf2') + p('M-26-136Q-14-162 0-180q14 18 26 44-26 12-52 0z', '#ef5f78') + c(0, -92, 21, '#4f7fc4') + c(0, -92, 14, '#a9dcff') + c(-5, -97, 4, '#fff') + s('M-38-36h76', '#ffc64a', 9) + p('M-20 4h40l-8 16h-24z', '#8f90b4') +
+                c(138, -142, 30, '#ffc98a') + p('M138-172q30 2 30 30t-30 30q14-30 0-60z', '#f0a45c') + s('M92-126q46 16 92-32', '#fff3c8', 7) + star5(-130, -140, 14, '#fff3b0') + star5(-96, -178, 8, '#fff') + star5(-158, -96, 8, '#fff'),
+            () => el(0, 2, 90, 16, '#5f4f96', 'opacity=".3"') + p('M-26 2l16-62h20L26 2z', '#9a8cc8') + p('M-70-118q-4 68 70 72 40 0 52-22z', '#f4f4ff') + p('M-70-118q20 62 122 50-26 22-52 22-74-4-70-72z', '#cfcdea') + s('M-12-86l32-44', '#8f90b4', 6) + c(23, -134, 9, '#ef5f78') + s('M38-152q14 4 18 18M44-172q26 6 34 32', '#fff3b0', 5) + el(-66, 0, 24, 7, '#a594cc') + el(68, -2, 20, 6, '#a594cc')]
+    };
+    const r0 = (x, y, w, h, f, q = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`;
+    const marks = id => `<g transform="translate(850 218)${id === 'jelly' ? ' scale(.86)' : ''}">${MARK[id][0]()}</g><g transform="translate(1572 930)">${MARK[id][1]()}</g>`;
+    // 섬을 돌아다니는 작은 생물. [그림, x, y, 가는 거리, 높낮이, 한 바퀴 초, 크기]. 문제에 나오는 낱말은 쓰지 않습니다.
+    const wing = (a, b) => `<g class="flap">${p('M30 26Q12-2 4 12q-4 14 24 16zM30 28Q10 34 14 44q10 6 17-14z', a)}${p('M32 26Q50-2 58 12q4 14-24 16zM32 28q20 6 16 16-10 6-17-14z', b)}</g>${s('M31 20v22M31 20l-6-9M31 20l6-9', '#4a3a5a', 3)}`;
+    const CR = {
+        bfly: () => wing('#ff9cc4', '#ffb9d6'), bfly2: () => wing('#ffd75e', '#ffe79a'), bfly3: () => wing('#a9b8ff', '#c9d2ff'),
+        lady: () => el(30, 46, 20, 4, '#1d2b45', 'opacity=".15"') + c(46, 34, 9, '#3a2f48') + p('M10 42q0-26 21-26t21 26z', '#ef4b4b') + s('M31 17v24', '#3a2f48', 3) + [[20, 30], [24, 38], [40, 26], [42, 37]].map(q => c(q[0], q[1], 3, '#3a2f48')).join('') + s('M50 27l5-7M52 29l8-3', '#3a2f48', 2),
+        bean: () => el(30, 48, 16, 4, '#1d2b45', 'opacity=".14"') + p('M14 32Q10 8 30 8t18 24q-2 16-17 16T14 32z', '#9fe6b0') + s('M20 20q2-7 9-8', '#fff', 4) + c(28, 28, 2.6, '#2b2440') + c(39, 28, 2.6, '#2b2440') + s('M31 33q3 3 6 0', '#2b2440', 2.2) + c(24, 33, 3, '#ff9fb4', 'opacity=".7"'),
+        peng: () => el(30, 54, 17, 4, '#3f6ea8', 'opacity=".2"') + p('M10 36Q8 4 30 4t20 32q-2 18-20 18T10 36z', '#43578c') + p('M16 38q0-24 15-24t15 24q-2 14-15 14t-15-14z', '#fff') + c(26, 22, 2.6, '#1d2b45') + c(38, 22, 2.6, '#1d2b45') + p('M28 27h9l-4.500 6z', '#ffa93c') + p('M18 53h10l-3-5zM34 53h10l-6-5z', '#ffa93c') + p('M14 40q16 8 33 0v5q-17 7-33 0z', '#ff7f9f'),
+        plane: () => p('M4 30L58 8 40 46 28 34z', '#fff') + p('M58 8L28 34l-2 14 8-9z', '#b9d2ee') + s('M2 44h10M0 36h8', '#fff', 3),
+        jfish: () => p('M10 28Q10 4 30 4t20 24q-20 8-40 0z', '#ffb9e0') + p('M30 4q20 0 20 24-6 2-12 3 4-20-8-27z', '#f08fc4') + s('M16 32q-4 8 0 16M26 34q-4 10 0 20M36 34q4 10 0 20M45 32q4 8 0 14', '#ffd0ea', 3.4) + c(24, 20, 2.4, '#4a2a5a') + c(36, 20, 2.4, '#4a2a5a'),
+        shors: () => s('M34 50q12-4 6-14-8-8-4-18', '#ffc24d', 10) + s('M34 50q-10 2-10-6', '#ffc24d', 5) + c(36, 14, 9, '#ffc24d') + s('M43 16h10', '#ffc24d', 6) + c(38, 12, 2.4, '#3a2a40') + p('M28 26q-12 4-8 14 8-2 10-10z', '#ffe08f'),
+        alien: () => el(30, 54, 17, 4, '#3a2f68', 'opacity=".25"') + p('M12 38q0-28 18-28t18 28q0 15-18 15T12 38z', '#9fe6a8') + s('M22 13l-6-9M38 13l6-9', '#9fe6a8', 3) + c(15, 4, 4, '#ffd75e') + c(45, 4, 4, '#ffd75e') + c(30, 27, 9, '#fff') + c(32, 27, 4.4, '#2b2440') + s('M24 42q6 5 12 0', '#2b2440', 2.6),
+        comet: () => p('M2 44L34 10l14 14z', '#fff3b0', 'opacity=".6"') + star5(42, 17, 14, '#ffd75e')
+    };
+    const LIVE = { pond: [['bfly', 420, 520, 260, -90, 17, 54], ['bfly2', 1180, 560, -300, -60, 21, 48], ['bfly3', 760, 320, 240, 60, 19, 46], ['lady', 240, 980, 330, 20, 30, 46]], jelly: [['bean', 260, 560, 260, 10, 22, 52], ['bean', 1400, 960, -280, 20, 26, 46], ['bfly', 700, 400, 280, -40, 18, 50], ['bfly2', 1120, 700, -260, -60, 20, 46]], ice: [['peng', 260, 640, 250, 20, 24, 66], ['peng', 330, 660, 250, 20, 24, 48], ['peng', 1420, 560, -240, 30, 28, 60], ['bfly3', 800, 420, 260, -50, 20, 46]], cloud: [['plane', 300, 420, 520, -90, 20, 60], ['plane', 1400, 620, -480, 70, 25, 52], ['bfly', 600, 600, 220, -70, 18, 48], ['bfly2', 1120, 420, -220, 50, 21, 46]], deep: [['jfish', 340, 620, 160, -110, 20, 66], ['jfish', 1380, 620, -170, -90, 24, 56], ['shors', 700, 470, 260, 40, 22, 54], ['jfish', 1060, 560, 120, -80, 27, 46]], moon: [['alien', 260, 560, 260, 20, 24, 58], ['alien', 1380, 680, -260, 20, 28, 50], ['comet', 500, 420, 620, -140, 16, 56], ['comet', 1300, 420, -520, 90, 23, 44]] };
+    // 밟는 곳의 움직임: 물결, 반짝임, 숨 쉬는 빛, 올라오는 방울
+    const padLive = ([x, y, k]) => k === 'splash' || k === 'jump' ? [0, 1].map(i => `<i class="rip ${k}" style="left:${x}px;top:${y - (k === 'jump' ? 8 : 6)}px;animation-delay:${-i * 1.6}s"></i>`).join('') : [[-70, -10], [10, -34], [66, 14]].map((q, i) => `<i class="${k === 'pop' ? 'rise' : 'glint'}" style="left:${x + q[0]}px;top:${y + q[1]}px;animation-delay:${-i * 1.1}s"></i>`).join('');
+    const live = id => G[id].z.map(padLive).join('') + LIVE[id].map(([k, x, y, dx, dy, t, w], i) => `<i class="crt" style="left:${x}px;top:${y}px;width:${w}px;z-index:${y};--dx:${dx}px;--dy:${dy}px;--d1:${dx < 0 ? -1 : 1};--d2:${dx < 0 ? 1 : -1};animation-duration:${t}s;animation-delay:${-i * 5.3}s"><svg viewBox="0 0 62 58" aria-hidden="true" style="animation-delay:${-i * .4}s">${CR[k]()}</svg></i>`).join('');
+    // 바닥: 색 얼룩, 작은 무늬와 꽃밭, 그 위에 오솔길, 가장자리, 큰 볼거리
     const ground = id => {
         const g = G[id], R = i => { const v = Math.sin(i * 91.7 + id.length * 13.1) * 43758.5; return v - Math.floor(v); };
         const tuft = Array.from({ length: 90 }, (_, i) => { const x = 60 + R(i) * (W - 120), y = 70 + R(i + 200) * (H - 120); return id === 'moon' ? el(x, y, 10 + R(i + 9) * 22, 5 + R(i + 9) * 10, g.dk) : id === 'ice' ? c(x, y, 3 + R(i + 9) * 4, '#fff') : id === 'cloud' ? (i % 2 ? '' : el(x, y, 30 + R(i) * 40, 10 + R(i) * 10, '#fff', 'opacity=".5"')) : id === 'jelly' ? s(`M${x} ${y}l9 5`, ['#ff8fa8', '#ffd75e', '#8fd6f2', '#8fe08a'][i % 4], 6) : id === 'deep' ? s(`M${x} ${y}q10-7 20 0t20 0`, '#ffffff', 3, 'opacity=".35"') : i % 3 ? s(`M${x} ${y}q-3-9-8-12M${x} ${y}q0-9 1-15M${x} ${y}q3-8 8-11`, '#5fae6c', 3.4) : petal(x, y, 6, i % 2 ? '#fff' : '#ffb3cf', '#ffd75e'); }).join('');
@@ -1946,13 +2004,13 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         const way = 'M850 1150Q820 900 850 700T520 520 300 300M850 700q160-60 380-40t260-330M850 700Q620 840 360 900M1180 655q60 160 300 220';
         // 오솔길은 그늘진 가장자리, 흙, 밝은 가운데 세 겹이고 군데군데 징검돌이 있습니다. 꽃밭은 여러 송이씩 모여 핍니다.
         const beds = Array.from({ length: 13 }, (_, i) => { const x = 170 + R(i + 300) * (W - 340), y = 190 + R(i + 330) * (H - 340); return el(x, y + 12, 52, 18, '#1d2b45', 'opacity=".07"') + [[-34, 4], [-16, -9], [2, 7], [20, -7], [38, 5]].map((q, k) => id === 'pond' ? s(`M${x + q[0]} ${y + q[1]}v16`, '#5fae6c', 3.4) + petal(x + q[0], y + q[1], 8, ['#ffb3cf', '#fff', '#ffe08f', '#d9c2ff'][(i + k) % 4], '#ffb92e') : id === 'jelly' ? c(x + q[0], y + q[1], 9, ['#ff8fa8', '#ffd75e', '#8fd6f2', '#8fe08a'][(i + k) % 4]) + c(x + q[0] - 3, y + q[1] - 3, 2.6, '#fff') : id === 'deep' ? star5(x + q[0], y + q[1], 9, ['#ffb08a', '#ffd75e', '#ff9fb8'][(i + k) % 3]) : id === 'moon' ? star5(x + q[0], y + q[1], 7, ['#fff6c4', '#fff'][k % 2]) : spark(x + q[0], y + q[1], 9, id === 'ice' ? '#9fcdf5' : '#fff')).join(''); }).join('');
-        return `<svg class="gr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><radialGradient id="wg" cx=".32" cy=".2" r=".95"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d2b45" stop-opacity=".16"/></radialGradient></defs><path d="M0 0h${W}v${H}H0z" fill="${g.base}"/>${blob}<path d="M0 0h${W}v${H}H0z" fill="url(#wg)"/>${s(way, '#1d2b45', 92, 'opacity=".09"')}${s(way, g.path, 78)}${s(way, '#fff', 44, 'opacity=".3"')}${s(way, '#1d2b45', 9, 'opacity=".1" stroke-dasharray="1 58"')}${tuft}${beds}${g.z.map(z => pad(...z, id)).join('')}${edge}</svg>`;
+        return `<svg class="gr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><radialGradient id="wg" cx=".32" cy=".2" r=".95"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d2b45" stop-opacity=".16"/></radialGradient></defs><path d="M0 0h${W}v${H}H0z" fill="${g.base}"/>${blob}<path d="M0 0h${W}v${H}H0z" fill="url(#wg)"/>${tuft}${beds}${s(way, '#1d2b45', 92, 'opacity=".09"')}${s(way, g.path, 78)}${s(way, '#fff', 44, 'opacity=".3"')}${s(way, '#1d2b45', 9, 'opacity=".1" stroke-dasharray="1 58"')}${g.z.map(z => pad(...z, id)).join('')}${edge}${marks(id)}</svg>`;
     };
     // 놓을 자리: 서로 떨어져 있고 연못 위가 아닌 자리를 섞어 돌려줍니다.
     const slots = id => { const a = []; for (let y = 270; y <= H - 130; y += 165)
         for (let x = 190; x <= W - 180; x += 190) {
             const q = [x + (Math.random() * 70 - 35), y + (Math.random() * 60 - 30)];
-            if (!G[id].z.some(z => Math.hypot(q[0] - z[0], (q[1] - 20 - z[1]) * 1.5) < 190))
+            if (!(q[0] > 1440 && q[1] > 740 && q[1] < 1000) && !(Math.abs(q[0] - 850) < 190 && q[1] < 330) && !G[id].z.some(z => Math.hypot(q[0] - z[0], (q[1] - 20 - z[1]) * 1.5) < 190))
                 a.push(q);
         } return a.sort(() => Math.random() - .5); };
     // 걷는 동안 들리는 말
@@ -1961,7 +2019,7 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
         SAY[k] = Z[k][0];
     const key = t => 'k-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const C = window.Cards, FINDS = ['w', 'c', 's', 'n', 'm'], canFind = x => FINDS.includes(x[0]), find = x => { const t = C.en(x); return `Find ${x[0] === 'w' ? 'the ' + t : /^an? /.test(t) ? t.replace(/^an? /, 'the ') : t}!`; };
-    window.World = { W, H, T, Z, G, ground, slots, SAY, key, canFind, find, all: () => [...new Set([...Object.values(SAY), ...Object.values(T).map(t => t[0]), ...C.ALL.filter(canFind).map(find)])] };
+    window.World = { W, H, T, Z, G, ground, live, slots, SAY, key, canFind, find, all: () => [...new Set([...Object.values(SAY), ...Object.values(T).map(t => t[0]), ...C.ALL.filter(canFind).map(find)])] };
 })();
 //# sourceURL=world.js
 </script><script>/* sets.js */
@@ -4456,7 +4514,8 @@ var _a, _b;
         confetti(14);
         say('~u-rest');
     }
-    $('drGo').onclick = () => { $('dr').close(); hush(); G.i++; show('quiz'); next(); };
+    $('drGo').onclick = () => { if (!$('dr').open)
+        return; $('dr').close(); hush(); G.i++; show('quiz'); next(); };
     $('drX').onclick = () => { $('dr').close(); hush(); G = null; show('home'); };
     $('dr').oncancel = e => { e.preventDefault(); $('drGo').click(); };
     /* ---------- 문제 ---------- */
@@ -5170,6 +5229,28 @@ var _a, _b;
         e.style.top = y + 'px';
         setTimeout(() => e.remove(), 2200);
     }
+    // 터지는 효과: 물방울, 별, 비눗방울, 얼음 반짝이. 발자국: 걸을 때 피어오르는 먼지
+    const still = matchMedia('(prefers-reduced-motion:reduce)'), BST = { splash: ['#8fd0f2', '#c6e9fb', '#fff'], slide: ['#fff', '#cfe8ff', '#a9d2ff'], jump: ['#ffd75e', '#ff9fb4', '#fff'], pop: ['#fff'], star: ['#ffd23f', '#ff8fb0', '#8fd6f2', '#9fe6a8', '#fff'], gem: ['#8fe0ff', '#fff', '#5fc0f5'] };
+    function spurt(x, y, k, n = 10, far = 120) {
+        if (still.matches || $('ww').querySelectorAll('.bst').length > 2)
+            return;
+        const e = document.createElement('div');
+        e.className = 'bst ' + (k === 'jump' || k === 'slide' ? 'star' : k);
+        e.style.left = x + 'px';
+        e.style.top = y + 'px';
+        e.innerHTML = (k === 'star' ? '<u></u>' : '') + Array.from({ length: n }, (_, i) => { const a = i / n * 6.283 + Math.random() * .4, d = far * (.65 + Math.random() * .5); return `<i style="background:${BST[k][i % BST[k].length]};--x:${Math.cos(a) * d | 0}px;--y:${(Math.sin(a) * d * .8 - far * .35) | 0}px"></i>`; }).join('');
+        $('ww').append(e);
+        setTimeout(() => e.remove(), 850);
+    }
+    function dust(x, y) {
+        if (still.matches)
+            return;
+        const e = document.createElement('i');
+        e.className = 'stp';
+        e.style.cssText = `left:${x + Math.random() * 30 - 15}px;top:${y - 2}px;z-index:${(y | 0) - 1}`;
+        $('ww').append(e);
+        setTimeout(() => e.remove(), 720);
+    }
     function put2(o) {
         const e = document.createElement(o.kind === 'zone' ? 'i' : 'button');
         e.className = 'wo ' + o.cls;
@@ -5191,7 +5272,8 @@ var _a, _b;
         show('walk');
         const g = World.G[G.adv], me = fave() || 'p-dasom', pal = ((_a = G.ask) === null || _a === void 0 ? void 0 : _a.f) || pick(FRIENDS.filter(f => f.kind === 'fairy' && stats().met.has(f.id))).id, N = new Set(G.cards.flatMap(c => nouns(en(c))));
         $('walk').dataset.spot = G.adv;
-        $('ww').innerHTML = World.ground(G.adv);
+        $('ww').innerHTML = World.ground(G.adv) + World.live(G.adv);
+        $('ww').style.setProperty('--sc', { pond: '#e9f7d8', jelly: '#fff', ice: '#fff', cloud: '#fff', deep: '#d8f6ff', moon: '#f3ecff' }[G.adv]);
         $('wkS').innerHTML = '<i class="csh"></i><i class="csh b"></i>' + fx(spotOf(G.adv).fx, 9);
         (_b = G.doc).bonus || (_b.bonus = 0);
         M = { me: { x: 850, y: 940 }, to: null, goal: null, cam: { x: 850, y: 900 }, obj: [], free: World.slots(G.adv), pal: { x: 770, y: 960 }, held: null, face: 1, zone: -1, t: 0, last: performance.now(), seek: 0, hint: false, q0: null, got: 0 };
@@ -5388,6 +5470,10 @@ var _a, _b;
                     touch(n);
             } // 물건 위에 멈추면 고른 것입니다.
         }
+        if (moving && now - (M.pf || 0) > 230) {
+            M.pf = now;
+            dust(me.x, me.y);
+        }
         if (moving !== M.mvg) {
             M.mvg = moving;
             M.meEl.classList.toggle('go', moving);
@@ -5411,6 +5497,7 @@ var _a, _b;
                 M.meEl.getBoundingClientRect();
                 M.meEl.classList.add(kd);
                 pop(me.x, me.y - 190, a, b);
+                spurt(me.x, me.y - 20, kd, 12, 130);
                 tone(kd === 'splash' ? [300, 420, 360] : kd === 'slide' ? [700, 600, 500, 420] : [420, 640, 860]);
                 if (!talk)
                     tell2(kk(kd));
@@ -6098,6 +6185,7 @@ var _a, _b;
     function gemAt(x, y) { const a = Math.random() * 6.28, r = 80 + Math.random() * 60; put2({ kind: 'gem', cls: 'gem2', x: Math.max(130, Math.min(World.W - 130, x + Math.cos(a) * r)), y: Math.max(230, Math.min(World.H - 90, y + Math.sin(a) * r * .7)), w: 58, say: 'diamond', born: performance.now() + 450, html: svg('0 0 100 110', DIA) }); }
     function take(o) {
         drop2(o);
+        spurt(o.x, o.y - 30, 'gem', 8, 80);
         G.doc.bonus = (G.doc.bonus || 0) + 1;
         M.got++;
         save(G.id, G.doc);
@@ -6184,6 +6272,7 @@ var _a, _b;
         setTimeout(() => M === null || M === void 0 ? void 0 : M.meEl.classList.remove('joy'), 1300);
         tone([523, 659, 784, 1047]);
         confetti(12);
+        spurt(o.x, o.y - 60, 'star', 14, 170);
         pop(o.x, o.y - 140, q.t, ko(q.c));
         if (!last) {
             gemAt(o.x, o.y);
@@ -6202,6 +6291,8 @@ var _a, _b;
             chest();
         else {
             const go = () => { if (M === mine && cur === 'walk') {
+                if (!G.cards[G.i])
+                    return chest();
                 place2();
                 task();
             } };
@@ -6253,7 +6344,7 @@ var _a, _b;
         b.dataset.r === '2' ? slow(slug(G.q.t)) : G.q.by ? asks(G.q) : tell2(slug(G.q.t)); };
     $('wqO').onclick = e => {
         const b = e.target.closest('.opt');
-        if (!b || b.disabled || G.solved)
+        if (!b || b.disabled || G.solved || G.q.fin)
             return;
         const q = G.q;
         if (q.type !== 'listen' && hearFirst(b, $('wqO'), en(b.dataset.o), q))
@@ -6273,6 +6364,7 @@ var _a, _b;
                         x.classList.add('hint');
             return;
         }
+        q.fin = 1;
         b.classList.add('yes');
         for (const x of $('wqO').children)
             if (x !== b)
@@ -6378,7 +6470,8 @@ var _a, _b;
         note(`${CHAPTERS[i - 1].place} 이야기를 먼저 끝내면 열려!`);
         say('~u-lock');
     } };
-    $('sn').onclick = () => { calm(); if (G.st.i < pages().length - 1) {
+    $('sn').onclick = () => { if (!G || !G.st)
+        return; calm(); if (G.st.i < pages().length - 1) {
         G.st.i++;
         story();
     }
@@ -6402,7 +6495,8 @@ var _a, _b;
         slow(slug(G.q.t)); };
     $('foot').onclick = e => { var _a; if (!e.target.closest('#go'))
         return; hush(); if (sayNow())
-        return along(() => $('go').click()); if (G.doc.done && G.mini) {
+        return along(() => { const g = $('go'); if (g)
+            g.click(); }); if (G.doc.done && G.mini) {
         const w = G.mini, n = stats().know[w] || 0;
         G = null;
         rTab = 'w';
