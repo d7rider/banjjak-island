@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 14:08"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 15:15"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -801,19 +801,25 @@ repeating-linear-gradient(270deg,#f7b2cd 0,#ffdbe8 14%,#fbc3d8 24%,#ee9fbf 33.30
 .ch.wave .mv{animation:awave 1.9s ease-in-out infinite;transform-origin:50% 96%}@keyframes awave{0%,60%,100%{transform:none}12%,36%{transform:rotate(-6deg)}24%,48%{transform:rotate(6deg)}}
 .ch.dance .mv{animation:adance 1.5s calc(var(--i)*-.4s) ease-in-out infinite;transform-origin:50% 96%}@keyframes adance{0%,100%{transform:translateX(-5%) rotate(-6deg)}25%{transform:translateY(-6%)}50%{transform:translateX(5%) rotate(6deg)}75%{transform:translateY(-6%)}}
 /* 영어가 들리는 순간 그 말대로 움직이기 */
-#sg[data-a] .ch .mv{transform-origin:50% 96%;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-delay:calc(var(--i)*.09s)}
-#sg[data-a=jump] .ch .mv{animation-name:ajump;animation-duration:.8s}@keyframes ajump{0%,100%{transform:scale(1.05,.93)}45%{transform:translateY(-19%) scale(.97,1.04)}}
-#sg[data-a=dance] .ch .mv{animation-name:adance;animation-duration:1s}#sg[data-a=clap] .ch .mv{animation-name:aclap;animation-duration:.42s}#sg[data-a=wave] .ch .mv{animation-name:awave;animation-duration:1.5s}
-#sg[data-a=run] .ch .mv{animation-name:arun;animation-duration:.44s}@keyframes arun{0%,100%{transform:rotate(5deg)}50%{transform:translate(4%,-6%) rotate(8deg)}}
-#sg[data-a=fly] .ch .mv{animation-name:afly;animation-duration:1.9s}@keyframes afly{0%,100%{transform:none}50%{transform:translateY(-22%) rotate(-4deg)}}
-#sg[data-a=nap] .ch .mv{animation-name:anap;animation-duration:2.6s}@keyframes anap{0%,100%{transform:none}50%{transform:rotate(7deg) scale(1.02,.97)}}
-#sg[data-a=joy] .ch .mv{animation-name:ajoy;animation-duration:.95s}@keyframes ajoy{0%,100%{transform:none}30%{transform:translateY(-8%) scale(1.04)}60%{transform:scale(1.03,.97)}}
-#sg[data-a=low] .ch .mv{animation-name:alow;animation-duration:1.9s}@keyframes alow{0%,100%{transform:none}50%{transform:scale(1.02,.93) rotate(-2deg)}}
-#sg[data-a=bow] .ch .mv{animation-name:abow;animation-duration:1.9s}@keyframes abow{0%,70%,100%{transform:none}30%,45%{transform:rotate(9deg) scale(1,.96)}}
-#sg[data-a=shiver] .ch .mv{animation-name:ashv;animation-duration:.24s}@keyframes ashv{0%,100%{transform:translateX(-1.5%)}50%{transform:translateX(1.5%)}}
-#sg[data-a=halt] .ch .mv{animation:none}#sg[data-a=slow] .ch .mv{animation-name:adance;animation-duration:2.6s}
-@media(prefers-reduced-motion:reduce){.ch .mv,#sg[data-a] .ch .mv,.gv{animation:none!important}}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 14:08)</div>
+#sg[data-a] .ch .mv,#mtC[data-a] .me3,#trA[data-a]>.itm{transform-origin:50% 96%;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-delay:calc(var(--i)*.09s)}
+#sg[data-a=jump] .ch .mv,#mtC[data-a=jump] .me3.me3.me3,#trA[data-a=jump]>.itm{animation-name:ajump;animation-duration:.8s}@keyframes ajump{0%,100%{transform:scale(1.05,.93)}45%{transform:translateY(-19%) scale(.97,1.04)}}
+#sg[data-a=dance] .ch .mv,#mtC[data-a=dance] .me3.me3.me3,#trA[data-a=dance]>.itm{animation-name:adance;animation-duration:1s}#sg[data-a=clap] .ch .mv,#mtC[data-a=clap] .me3.me3.me3,#trA[data-a=clap]>.itm{animation-name:aclap;animation-duration:.42s}#sg[data-a=wave] .ch .mv,#mtC[data-a=wave] .me3.me3.me3,#trA[data-a=wave]>.itm{animation-name:awave;animation-duration:1.5s}
+#sg[data-a=run] .ch .mv,#mtC[data-a=run] .me3.me3.me3,#trA[data-a=run]>.itm{animation-name:arun;animation-duration:.44s}@keyframes arun{0%,100%{transform:rotate(5deg)}50%{transform:translate(4%,-6%) rotate(8deg)}}
+#sg[data-a=fly] .ch .mv,#mtC[data-a=fly] .me3.me3.me3,#trA[data-a=fly]>.itm{animation-name:afly;animation-duration:1.9s}@keyframes afly{0%,100%{transform:none}50%{transform:translateY(-22%) rotate(-4deg)}}
+#sg[data-a=nap] .ch .mv,#mtC[data-a=nap] .me3.me3.me3,#trA[data-a=nap]>.itm{animation-name:anap;animation-duration:2.6s}@keyframes anap{0%,100%{transform:none}50%{transform:rotate(7deg) scale(1.02,.97)}}
+#sg[data-a=joy] .ch .mv,#mtC[data-a=joy] .me3.me3.me3,#trA[data-a=joy]>.itm{animation-name:ajoy;animation-duration:.95s}@keyframes ajoy{0%,100%{transform:none}30%{transform:translateY(-8%) scale(1.04)}60%{transform:scale(1.03,.97)}}
+#sg[data-a=low] .ch .mv,#mtC[data-a=low] .me3.me3.me3,#trA[data-a=low]>.itm{animation-name:alow;animation-duration:1.9s}@keyframes alow{0%,100%{transform:none}50%{transform:scale(1.02,.93) rotate(-2deg)}}
+#sg[data-a=bow] .ch .mv,#mtC[data-a=bow] .me3.me3.me3,#trA[data-a=bow]>.itm{animation-name:abow;animation-duration:1.9s}@keyframes abow{0%,70%,100%{transform:none}30%,45%{transform:rotate(9deg) scale(1,.96)}}
+#sg[data-a=shiver] .ch .mv,#mtC[data-a=shiver] .me3.me3.me3,#trA[data-a=shiver]>.itm{animation-name:ashv;animation-duration:.24s}@keyframes ashv{0%,100%{transform:translateX(-1.5%)}50%{transform:translateX(1.5%)}}
+#sg[data-a=halt] .ch .mv,#mtC[data-a=halt] .me3.me3.me3,#trA[data-a=halt]>.itm{animation:none}#sg[data-a=slow] .ch .mv,#mtC[data-a=slow] .me3.me3.me3,#trA[data-a=slow]>.itm{animation-name:adance;animation-duration:2.6s}
+@media(prefers-reduced-motion:reduce){.ch .mv,#sg[data-a] .ch .mv,#mtC[data-a] .me3,#trA>.itm,.gv{animation:none!important}}
+/* 선물 상자: 바닥 받침과 여는 순간의 빛 */
+#box,#box.shk{animation:none}#box svg{overflow:visible;animation:gift 2.2s ease-in-out infinite}#box.shk svg{animation:shake .35s,gift 2.2s .35s ease-in-out infinite}
+#box{position:relative;isolation:isolate}#box::before{content:"";position:absolute;left:-12%;right:-12%;bottom:-3%;height:26%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,#fff 55%,#fff7d8 74%,#e9b24d 76% 84%,#e9b24d00 86%)}
+#end.adv #box::before{background:radial-gradient(closest-side,#fff 55%,#eaf3ff 74%,#86abe2 76% 84%,#86abe200 86%)}
+#end.pop::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 42%,#fff 20%,#fffbe0e6 46%,#fff0 78%);animation:popl .75s ease-out forwards}@keyframes popl{from{opacity:1;transform:scale(.5)}35%{opacity:1;transform:scale(1.25)}to{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){#end.pop::after{display:none}#box svg,#box.shk svg{animation:none}}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 15:15)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -4495,7 +4501,8 @@ var _a, _b;
     }
     const bubble = (w, on) => `<span class="wp">${on ? wordPic(w) : '<b>?</b>'}</span><span class="en">${w}</span><small>${on ? gloss(w) : ''}</small>`;
     let timers = [], told = false;
-    const later = (f, ms) => timers.push(setTimeout(f, ms)), calm = () => { timers.forEach(clearTimeout); timers = []; delete $('sg').dataset.a; for (const e of $('sg').querySelectorAll('.talk'))
+    const later = (f, ms) => timers.push(setTimeout(f, ms)), calm = () => { timers.forEach(clearTimeout); timers = []; for (const k of ['sg', 'mtC', 'trA'])
+        delete $(k).dataset.a; for (const e of $('sg').querySelectorAll('.talk'))
         e.classList.remove('talk'); for (const e of $('sx').querySelectorAll('.on'))
         e.classList.remove('on'); };
     // 글에 비, 눈, 한밤이 나오는 쪽에서는 화면에도 내립니다. [장, 몇 번째 이야기, 때, 첫 쪽, 종류]
@@ -4615,8 +4622,8 @@ var _a, _b;
     function speak(t) { return utter(t); }
     // 움직임을 뜻하는 영어가 들리거나 눌리면 인물들이 그 말대로 움직입니다.
     const ACT = { jump: 'jump', dance: 'dance', clap: 'clap', run: 'run', go: 'run', fly: 'fly', sleep: 'nap', 'good night': 'nap', happy: 'joy', smile: 'joy', 'good job': 'joy', sad: 'low', bye: 'wave', hello: 'wave', 'thank you': 'bow', sing: 'dance', song: 'dance', help: 'shiver', stop: 'halt', slow: 'slow' };
-    function act(w) {
-        const g = $('sg'), a = ACT[w];
+    function act(w, g = $('sg')) {
+        const a = ACT[w];
         if (!a || g.querySelector('.hero,.fall,.leave'))
             return;
         delete g.dataset.a;
@@ -5172,7 +5179,7 @@ var _a, _b;
         say('end', ...(G.adv ? ['~u-tre'] : ['gift', '~u-box']));
     }
     // 상자를 연 다음에는 한 번에 하나씩, 큰 그림으로 보여 줍니다. 단추는 마지막에만 나옵니다.
-    function reveal(L) { G.show = L; G.at = -1; $('box').hidden = true; $('newf').hidden = false; $('endR').hidden = true; turnOver(); }
+    function reveal(L) { $('end').classList.remove('pop'); $('end').getBoundingClientRect(); $('end').classList.add('pop'); G.show = L; G.at = -1; $('box').hidden = true; $('newf').hidden = false; $('endR').hidden = true; turnOver(); }
     function turnOver() {
         var _a;
         const s = G.show[++G.at], last = G.at === G.show.length - 1;
@@ -5214,6 +5221,7 @@ var _a, _b;
             $('box').classList.remove('shk');
             $('box').getBoundingClientRect();
             $('box').classList.add('shk');
+            burst($('box'), 'sparks', G.tap);
             tone([392 + G.tap * 130]);
             say(G.tap === 1 ? 'k-one' : 'k-two');
             if (G.adv)
@@ -5762,8 +5770,10 @@ var _a, _b;
             playing = s;
             s.start();
             const E = [...$('mtX2').querySelectorAll('.ew')];
-            at.forEach(([x, y], k) => { later(() => { var _a; if (same())
-                (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.add('on'); }, x * 1000); later(() => { var _a; return (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.remove('on'); }, y * 1000 + 250); });
+            at.forEach(([x, y], k) => { later(() => { var _a, _b; if (same()) {
+                (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.add('on');
+                act((_b = E[k]) === null || _b === void 0 ? void 0 : _b.dataset.w, $('mtC'));
+            } }, x * 1000); later(() => { var _a; return (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.remove('on'); }, y * 1000 + 250); });
             later(() => { if (same())
                 $('mtGo').classList.add('pulse'); }, b.duration * 1000 + 300);
         }
@@ -5880,6 +5890,7 @@ var _a, _b;
         hush();
         (_b = $('mtX2').querySelector('.gl')) === null || _b === void 0 ? void 0 : _b.remove();
         $('mtX2').insertAdjacentHTML('beforeend', `<span class="gl"><b class="en">${w}</b> ${gloss(w)}</span>`);
+        act(w, $('mtC'));
         say('~e-' + wkey(w), '~m-' + wkey(w));
         $('mtGo').classList.add('pulse');
     } };
@@ -6128,8 +6139,10 @@ var _a, _b;
             playing = s;
             s.start();
             const E = [...$('trT').querySelectorAll('.ew')];
-            at.forEach(([x, y], k) => { later(() => { var _a; if (same())
-                (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.add('on'); }, x * 1000); later(() => { var _a; return (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.remove('on'); }, y * 1000 + 250); });
+            at.forEach(([x, y], k) => { later(() => { var _a, _b; if (same()) {
+                (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.add('on');
+                act((_b = E[k]) === null || _b === void 0 ? void 0 : _b.dataset.w, $('trA'));
+            } }, x * 1000); later(() => { var _a; return (_a = E[k]) === null || _a === void 0 ? void 0 : _a.classList.remove('on'); }, y * 1000 + 250); });
             later(() => { if (same())
                 $('trGo').classList.add('pulse'); }, b.duration * 1000 + 300);
         }
@@ -6173,6 +6186,7 @@ var _a, _b;
         if (w) {
             calm();
             hush();
+            act(w, $('trA'));
             $('trG').innerHTML = `<b class="en">${w}</b> ${gloss(w)}`;
             say('~e-' + wkey(w), '~m-' + wkey(w));
             $('trGo').classList.add('pulse');
