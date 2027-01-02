@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="반짝섬">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png"><script>window.__ver="01-02 11:19"</script><script>/* old.js */
+<link rel="icon" href="icon.png"><script>window.__ver="01-02 11:21"</script><script>/* old.js */
 /* 오래된 사파리(아이패드 iPadOS 15 등)에서도 열리게 하는 준비. 이 파일은 옛 문법만 씁니다. */
 (function () {
   var W = window, D = document, errs = [], z = 900, root = D.documentElement;
@@ -751,7 +751,9 @@ dialog .big.alt:active,#endR .big.sub:active{box-shadow:inset 0 0 0 3px #efb6cf,
 #sg:not(.n1):not(.hs24)::before{content:"";position:absolute;left:0;right:0;bottom:0;height:min(100%,calc(var(--cqw)*62));border-radius:50%;background:radial-gradient(closest-side,#fffdf06b 40%,#fffdf040 68%,#fffdf000);pointer-events:none}
 @media(max-width:600px) and (orientation:portrait){#story header{gap:6px}#story .ttl{padding-left:4px;padding-right:4px;flex:1 1 auto;min-width:0}#story #se{white-space:nowrap;font-size:15px;letter-spacing:-.035em;padding-left:0;padding-right:0}#story #skip{padding-left:10px;padding-right:10px;font-size:16px}#story header .x{width:48px;height:48px}}
 @media(orientation:landscape) and (min-width:900px) and (min-height:620px){#rm{width:min(52vw,calc((100vh - 150px)*1.3))}#quiz:has(#opts.p3) #play{grid-template-columns:minmax(0,3fr) minmax(0,8fr)}#quiz.hs25 #play{grid-template-columns:minmax(0,3fr) minmax(0,8fr)}#opts.p3 .opt.p,#opts.p3 .opt:last-child{max-width:min(36vh,300px)}}
-</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 11:19)</div>
+@media(max-width:600px){#byF .big{padding-left:8px;padding-right:8px;min-width:0}#byF .en{font-size:17px;letter-spacing:-.02em}#wkQ .en{font-size:clamp(18px,5.2vw,23px);letter-spacing:-.02em}}
+@media(min-width:700px) and (min-height:620px){#grid .en{font-size:22px}#grid small{font-size:19px}#bkT button{font-size:22px;min-height:54px;padding:0 22px}#bkM{font-size:22px}.sg b{font-size:20px}}
+</style></head><body><div id="wait0" role="status">여는 중이에요. 오래 걸리면 이 화면을 사진으로 보내 주세요. (01-02 11:21)</div>
 <main>
 <section id="home" class="scr hub">
 <div class="bg hbg" aria-hidden="true"></div>
@@ -1991,15 +1993,15 @@ window.SAYT = { "gift": "Tap the present!", "q-build": "Put the words in order."
     const G = {
         pond: { base: '#8fd08a', dk: '#79c078', path: '#e9d9a4', edge: 'tree', ed: '#4f9a5f', d: ['tree', 'mush', 'lily', 'rock'], z: [[520, 330, 'splash'], [1220, 800, 'splash'], [950, 560, 'jump']] },
         jelly: { base: '#ffcfe4', dk: '#ffbcd9', path: '#fff3d6', edge: 'candy', ed: '#c9a8f5', d: ['candy', 'wob', 'cup', 'choc'], z: [[480, 780, 'jump'], [1230, 330, 'jump'], [900, 580, 'jump']] },
-        ice: { base: '#e6f3ff', dk: '#cfe6fb', path: '#ffffff', edge: 'pine', ed: '#8fb8dc', d: ['pine', 'crys', 'snow', 'icef'], z: [[540, 360, 'slide'], [1180, 780, 'slide'], [1250, 300, 'jump']] },
-        cloud: { base: '#bfe5fb', dk: '#a9d9f7', path: '#ffffff', edge: 'puff', ed: '#ffffff', d: ['puff', 'hay', 'rflo', 'star'], z: [[500, 760, 'jump'], [1240, 760, 'jump'], [880, 330, 'jump']] },
+        ice: { base: '#c6dff6', dk: '#abcdee', path: '#ffffff', edge: 'pine', ed: '#8fb8dc', d: ['pine', 'crys', 'snow', 'icef'], z: [[540, 360, 'slide'], [1180, 780, 'slide'], [1250, 300, 'jump']] },
+        cloud: { base: '#a3d5f6', dk: '#8cc6ef', path: '#fffaf0', edge: 'puff', ed: '#ffffff', d: ['puff', 'hay', 'rflo', 'star'], z: [[500, 760, 'jump'], [1240, 760, 'jump'], [880, 330, 'jump']] },
         deep: { base: '#6fc8dc', dk: '#58b5cf', path: '#f0dcae', edge: 'weed', ed: '#3f8fb8', d: ['weed', 'coral', 'shell', 'bub'], z: [[480, 330, 'pop'], [1250, 360, 'pop'], [860, 820, 'pop']] },
         moon: { base: '#cfc3e6', dk: '#bcaedb', path: '#efe6d0', edge: 'mrock', ed: '#8f7fc4', d: ['ball', 'sflo', 'mrock', 'flag'], z: [[520, 780, 'jump'], [1200, 320, 'jump'], [860, 560, 'jump']] }
     };
     const pad = (x, y, k, id) => k === 'splash' ? el(x, y, 150, 84, '#5aaede') + el(x, y - 6, 138, 74, '#8fd0f2') + s(`M${x - 70} ${y - 14}q20-12 40 0t40 0M${x - 20} ${y + 24}q20-12 40 0t40 0`, '#fff', 6) :
         k === 'slide' ? el(x, y, 170, 92, '#9fd0f5') + el(x, y - 5, 158, 82, '#d6efff') + s(`M${x - 90} ${y + 10}l60-44M${x - 30} ${y + 34}l90-64M${x + 50} ${y + 36}l46-34`, '#fff', 9) :
             k === 'pop' ? el(x, y, 120, 70, '#ffffff', 'opacity=".25"') + [[-60, 0, 30], [-6, -24, 36], [52, 4, 30], [0, 28, 20]].map(q => c(x + q[0], y + q[1], q[2], '#dff6ff', 'opacity=".75" stroke="#fff" stroke-width="5"')).join('') :
-                el(x, y + 12, 118, 62, '#1d2b45', 'opacity=".13"') + el(x, y, 112, 58, id === 'jelly' ? '#ff8fb0' : id === 'moon' ? '#8f7fd0' : id === 'cloud' ? '#fff' : '#f2a65a') + el(x, y - 10, 104, 50, id === 'jelly' ? '#ffb9d0' : id === 'moon' ? '#b9a8ee' : id === 'cloud' ? '#eaf5ff' : '#ffc98a') + star5(x, y - 8, 30, '#fff');
+                el(x, y + 12, 118, 62, '#1d2b45', 'opacity=".13"') + el(x, y, 112, 58, id === 'jelly' ? '#ff8fb0' : id === 'moon' ? '#8f7fd0' : id === 'cloud' ? '#fff' : '#f2a65a') + el(x, y - 10, 104, 50, id === 'jelly' ? '#ffb9d0' : id === 'moon' ? '#b9a8ee' : id === 'cloud' ? '#eaf5ff' : '#ffc98a') + star5(x, y - 8, 30, id === 'cloud' ? '#ffc23d' : '#fff');
     // 섬마다 하나뿐인 큰 볼거리 둘. 땅 위쪽 가운데와 오른쪽 아래에 있고, 바닥 가운데가 (0,0)입니다.
     const bloomy = (x, y, r, f, m = '#ffd75e') => s(`M${x} ${y}v${r * 2.4}`, '#4f9a5f', 5) + petal(x, y, r, f, m);
     const MARK = {
